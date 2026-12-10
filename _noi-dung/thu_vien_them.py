@@ -769,3 +769,72 @@ bai("ghosh-2016-oxy-cao-chuyen-hoa", "Tăng oxy hít vào làm tăng chuyển h�
     "16 bệnh nhân tổn thương não cấp thở máy (7 chấn thương sọ não, 8 xuất huyết dưới nhện, 1 xuất huyết não), 24–72 giờ sau tổn thương; FiO2 tăng lên 0,6 rồi 1,0. PbtO2 tăng 30,9 mmHg ở FiO2 1,0; tỷ lệ lactate/pyruvate vi thẩm phân giảm 3,07 và vẫn thấp khi về FiO2 nền; oxy hóa cytochrome c oxidase (đo bằng quang phổ cận hồng ngoại) tăng; CMRO2 ước tính 107,5% so với nền.",
     "Một phần mô não có thể bị giới hạn chuyển hóa do thiếu oxy ngay cả khi PbtO2 trên ngưỡng thiếu máu kinh điển; củng cố giá trị theo dõi PbtO2 đa thông số. Cỡ mẫu nhỏ, can thiệp ngắn; tác giả lưu ý tác hại tiềm tàng của tăng oxy.",
     "https://doi.org/10.1177/0271678X16679171")
+bai("steiner-2002-cppopt", "Theo dõi liên tục phản ứng áp lực mạch não cho phép xác định CPP tối ưu ở bệnh nhân chấn thương sọ não",
+    "Steiner và cộng sự", "Critical Care Medicine", 2002, ["Tự điều hòa và CPPopt"],
+    "114 bệnh nhân chấn thương sọ não (1997–2000), 13.633 giờ dữ liệu MAP và ICP; PRx tính trực tuyến. CPPopt xác định được ở 68 bệnh nhân (60%). Ở bệnh nhân có CPP trung bình dưới CPPopt, kết cục 6 tháng tương quan với khoảng chênh CPP − CPPopt (r = 0,53, p < 0,001); ở nhóm có CPP trên CPPopt, r = −0,40 (p < 0,05).",
+    "Nghiên cứu đầu tiên đưa ra khái niệm CPPopt: bệnh nhân được duy trì CPP gần CPPopt của chính mình có kết cục tốt hơn. Nền tảng cho các nghiên cứu CPPopt và thử nghiệm COGiTATE sau này. Hồi cứu dữ liệu thu thập tiến cứu, một trung tâm; không tìm được CPPopt ở khoảng 40% bệnh nhân.",
+    "https://doi.org/10.1097/00003246-200204000-00002")
+bai("spiotta-2010-pbto2-tbi", "Điều trị theo oxy mô não và kết cục ở bệnh nhân chấn thương sọ não nặng",
+    "Spiotta và cộng sự", "Journal of Neurosurgery", 2010, ["Oxy mô não", "Áp lực nội sọ"],
+    "70 bệnh nhân được theo dõi ICP và PbtO2 (đích ICP < 20 mmHg, CPP > 60 mmHg và PbtO2 > 20 mmHg) so với 53 bệnh nhân chứng lịch sử chỉ theo dõi ICP. Tử vong 25,7% so với 45,3% (p < 0,05); kết cục ngắn hạn thuận lợi 64,3% so với 40% (p = 0,01). Trong nhóm PbtO2, tử vong liên quan PbtO2 trung bình thấp và thời gian PbtO2 dưới 20 và 15 mmHg dài hơn.",
+    "Thêm PbtO2 vào ICP/CPP gắn với tử vong thấp hơn, nhất là khi thiếu oxy mô não được điều chỉnh; một trong các dữ liệu quan sát dẫn tới các thử nghiệm BOOST. Thiết kế so sánh với chứng lịch sử, không ngẫu nhiên.",
+    "https://pure.psu.edu/en/publications/brain-tissue-oxygen-directed-management-and-outcome-in-patients-w/")
+bai("veldeman-2020-inm-sah-nhe", "Điều trị thiếu máu não muộn ở xuất huyết dưới nhện độ nhẹ: vai trò của theo dõi thần kinh xâm lấn",
+    "Veldeman và cộng sự", "Neurocritical Care", 2020, ["Oxy mô não"],
+    "54 trong 135 bệnh nhân xuất huyết dưới nhện Hunt–Hess 1–2 có tiến triển xấu thứ phát; so sánh trước (28) và sau (26) khi áp dụng theo dõi PbtO2 (Neurovent-PTO) và vi thẩm phân. Sau áp dụng: nhồi máu im lặng 7,7% so với 28,6% (p = 0,048); nhồi máu do thiếu máu não muộn giảm (p = 0,027); số lần chụp CT trong giai đoạn nguy cơ 6,1 so với 9,8 (p = 0,003) và số lần vận chuyển bệnh nhân giảm. Chảy máu liên quan đầu dò 11,6%, không di chứng vĩnh viễn.",
+    "Ở bệnh nhân không đánh giá lâm sàng được, theo dõi thần kinh xâm lấn giúp phát hiện và xử trí thiếu máu não muộn với ít chụp CT và vận chuyển hơn, có thể giảm nhồi máu. Phân bố GOSE chung không khác biệt có ý nghĩa; so sánh trước–sau, cỡ mẫu nhỏ, chênh lệch tỷ lệ can thiệp nội mạch giữa hai giai đoạn.",
+    "https://doi.org/10.1007/s12028-020-01169-x")
+bai("citerio-2004-neurovent-bench", "Đánh giá trên bàn thử nghiệm đầu đo ICP Neurovent-P: báo cáo kỹ thuật của nhóm BrainIT",
+    "Citerio và cộng sự (BrainIT)", "Acta Neurochirurgica", 2004, ["Áp lực nội sọ"],
+    "10 đầu đo Neurovent-P thử nghiệm tổng cộng 60 ngày, so với cột áp thủy tĩnh chuẩn. Khi kết nối monitor hồi sức, mọi catheter hiển thị 0 ± 1 mmHg, không cần chỉnh trước khi đặt. Trôi điểm 0 sau 5 ngày trung bình 0,6 ± 0,9 mmHg (khoảng 0–2 mmHg); ở áp suất tĩnh 20 mmHg, giá trị đo 20,6 ± 0,8 mmHg. Thử nghiệm động 5–50 mmHg: R² = 0,997, sai lệch trung bình −0,66 ± 0,85 mmHg (giới hạn 95% từ −2 đến 1 mmHg).",
+    "Đầu đo áp điện đặt nhu mô cho trôi điểm 0 rất nhỏ khi ghi liên tục dài ngày và đáp ứng động tốt trên dải áp lực rộng; là bước tiền đề cho đánh giá lâm sàng đa trung tâm. Kết quả trên bàn thử nghiệm, điều kiện lâm sàng khắt khe hơn.",
+    "https://doi.org/10.1007/s00701-004-0351-z")
+bai("antes-2016-ptel-247", "Theo dõi áp lực nội sọ không dây với Neurovent-P-tel: kinh nghiệm trên 247 bệnh nhân",
+    "Antes và cộng sự", "World Neurosurgery", 2016, ["Áp lực nội sọ"],
+    "247 bệnh nhân được cấy đầu đo nhu mô không dây qua lỗ khoan trán: 123 nghi ngờ và 124 đã biết rối loạn áp lực nội sọ. Hệ thống gồm cảm biến cấy thụ động, ăng-ten chủ động và monitor lưu trữ, ghi 1 Hz hoặc 5 Hz. Ở tần số 5 Hz, phân tích được hồ sơ ICP dài ngày gồm giá trị trung bình, đỉnh dương và âm, sóng chậm bệnh lý và biên độ mạch; giúp xác nhận não úng thủy áp lực bình thường, tăng áp lực nội sọ lành tính, rối loạn chức năng shunt và dẫn lưu quá mức, đồng thời theo dõi sau mổ và chỉnh van shunt.",
+    "Theo dõi ICP không dây dài ngày là công cụ chẩn đoán có giá trị và hiệu quả ở bệnh nhân chọn lọc, nhất là não úng thủy và bệnh nhân mang shunt; có thể đo lặp lại mà không cần đặt lại đầu đo. Báo cáo kinh nghiệm một trung tâm, không có nhóm so sánh.",
+    "https://doi.org/10.1016/j.wneu.2016.03.096")
+
+# ---------- Đợt 20: PbtO2 nhi, nhiệt độ não ----------
+bai("figaji-2009-pbto2-nhi", "Theo dõi oxy mô não ở trẻ em chấn thương sọ não nặng, phần 1: liên quan với kết cục",
+    "Figaji và cộng sự", "Child's Nervous System", 2009, ["Oxy mô não", "Nhi khoa"],
+    "Nghiên cứu quan sát tiến cứu 52 trẻ dưới 15 tuổi chấn thương sọ não nặng, theo dõi liên tục PbtO2 và ICP. 77% kết cục thuận lợi, tử vong 9,6%. Trong phân tích đa biến, các chỉ số PbtO2 liên quan độc lập mạnh nhất với kết cục xấu; PbtO2 dưới 5 mmHg kéo dài trên 1 giờ có OR hiệu chỉnh 27,4 (KTC 95% 1,9–391). Sau khi hiệu chỉnh theo PbtO2, không biến số nào khác liên quan độc lập với tử vong.",
+    "Ở trẻ em, PbtO2 thấp là yếu tố tiên lượng độc lập và mạnh hơn các chỉ số kinh điển như ICP, CPP; cơ sở cho khuyến cáo theo dõi PbtO2 trong hướng dẫn BTF nhi. Cỡ mẫu nhỏ, khoảng tin cậy rất rộng.",
+    "https://doi.org/10.1007/s00381-009-0822-x")
+bai("addis-2021-nhiet-do-nao-sah", "Điều hòa nhiệt độ não ở bệnh nhân xuất huyết dưới nhện độ nặng: nghiên cứu theo dõi thần kinh đa phương thức",
+    "Addis và cộng sự", "Journal of Cerebral Blood Flow & Metabolism", 2021, ["Oxy mô não"],
+    "46 bệnh nhân xuất huyết dưới nhện độ nặng tại Innsbruck, đo nhiệt độ não bằng đầu dò nhu mô NEUROVENT-P-TEMP kèm ICP, nhiệt độ trung tâm qua sonde bàng quang. Nhiệt độ não tương quan chặt với nhiệt độ trung tâm (r = 0,948) và cao hơn trong 73,7% thời gian (chênh trung vị +0,18 °C). Chênh lệch trên 0,2 °C liên quan nguy cơ rối loạn chức năng ty thể thấp hơn (OR 0,2) và kết cục tốt sau 3 tháng (OR hiệu chỉnh 1,6; KTC 95% 1–2,5).",
+    "Chênh nhiệt độ não – trung tâm có thể phản ánh hoạt động chuyển hóa não còn bảo tồn; đo nhiệt độ não trực tiếp bổ sung thông tin ngoài nhiệt độ trung tâm. Một trung tâm, cỡ mẫu nhỏ, chỉ bệnh nhân độ nặng.",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7812508/")
+bai("rossi-2001-nhiet-do-nao-icp", "Nhiệt độ não, nhiệt độ trung tâm và áp lực nội sọ trong tổn thương não cấp",
+    "Rossi, Stocchetti và cộng sự", "Journal of Neurology, Neurosurgery & Psychiatry", 2001, ["Áp lực nội sọ"],
+    "20 bệnh nhân tổn thương não cấp (10 chấn thương sọ não nặng, 8 xuất huyết dưới nhện), đo nhiệt độ não và ICP bằng catheter não thất, nhiệt độ trung tâm ở động mạch phổi. Sốt rất thường gặp: 73% số đo nhiệt độ não ≥ 38 °C so với 57,5% nhiệt độ trung tâm. Nhiệt độ não cao hơn trung tâm trung bình 0,3 °C (tối đa 2,3 °C), chênh lệch tăng từ 0,16 lên 0,41 °C ở đỉnh sốt. Khi nhiệt độ não tăng, ICP tăng từ 14,9 lên 22 mmHg (p < 0,05).",
+    "Nhiệt độ trung tâm có thể đánh giá thấp nhiệt độ não đúng vào lúc nhiệt độ ảnh hưởng ICP nhiều nhất; lý do để theo dõi nhiệt độ não trực tiếp và kiểm soát sốt chủ động. Cỡ mẫu nhỏ, một trung tâm.",
+    "https://doi.org/10.1136/jnnp.71.4.448")
+bai("bogossian-2024-sot-meta", "Ảnh hưởng của sốt lên kết cục bệnh nhân tổn thương não cấp không do thiếu oxy: tổng quan hệ thống và phân tích gộp",
+    "Gouvêa Bogossian, Salvagno và cộng sự", "Critical Care", 2024, ["Áp lực nội sọ"],
+    "180 nghiên cứu (khoảng 460.800 bệnh nhân chấn thương sọ não, đột quỵ, xuất huyết não, xuất huyết dưới nhện). Sốt liên quan kết cục thần kinh xấu (OR gộp 2,37; KTC 95% 2,08–2,71), tử vong (OR 1,31), thiếu máu não muộn (OR 1,96), nhồi máu lớn (OR 2,94) và khối máu tụ lớn (OR 2,38).",
+    "Sốt là yếu tố gây tổn thương thứ phát phổ biến và có hại sau tổn thương não cấp; ủng hộ theo dõi nhiệt độ sát sao trong hồi sức thần kinh. Phần lớn là nghiên cứu hồi cứu, dị biệt rất cao; lợi ích của đích thân nhiệt bình thường cho mọi bệnh nhân cần nghiên cứu riêng.",
+    "https://doi.org/10.1186/s13054-024-05132-6")
+
+# ---------- Đợt 21: điều trị theo đích trong mổ tim, AKI, ICP xuất huyết não thất ----------
+bai("kapoor-2017-gdt-opcab", "Điều trị theo đích cải thiện kết cục bệnh nhân tim nguy cơ cao mổ bắc cầu chủ vành không dùng tuần hoàn ngoài cơ thể",
+    "Kapoor và cộng sự", "Annals of Cardiac Anaesthesia", 2017, ["Huyết động", "Gây mê"],
+    "Thử nghiệm ngẫu nhiên đa trung tâm tại Ấn Độ, bệnh nhân EuroSCORE ≥ 3 mổ OPCAB; phân tích 66 nhóm điều trị theo đích (FloTrac, catheter đo ScvO2 liên tục, nền tảng EV1000) và 76 nhóm chứng. Thời gian nằm viện 5,61 so với 7,42 ngày, nằm ICU 2,53 so với 4,20 ngày (cùng p < 0,001); thời gian dùng thuốc trợ tim ngắn hơn (p = 0,005). ScvO2 và chỉ số tim tương quan nghịch với thời gian nằm viện.",
+    "Tối ưu huyết động theo đích bằng theo dõi cung lượng tim và ScvO2 liên tục rút ngắn nằm viện và nằm ICU ở bệnh nhân mổ tim nguy cơ cao. Tử vong, suy thận và thời gian thở máy không khác biệt có ý nghĩa; không làm mù được, khoảng 13% bệnh nhân bị loại sau phân nhóm.",
+    "https://doi.org/10.4103/0971-9784.197842")
+bai("kapoor-2016-gdt-cabg", "Điều trị theo đích chu phẫu ở bệnh nhân tim nguy cơ cao mổ bắc cầu chủ vành: nghiên cứu kết cục lâm sàng và dấu ấn sinh học",
+    "Kapoor và cộng sự", "Annals of Cardiac Anaesthesia", 2016, ["Huyết động", "Gây mê"],
+    "Thử nghiệm ngẫu nhiên đa trung tâm 130 bệnh nhân EuroSCORE ≥ 3 mổ bắc cầu có tuần hoàn ngoài cơ thể (phân tích 60 mỗi nhóm). Nhóm điều trị theo đích dùng FloTrac theo dõi chỉ số tim và catheter ScvO2 liên tục, với đích CI 2,5–4,2 L/phút/m², SVV dưới 10%, ScvO2 trên 70%. Thời gian thở máy (18,05 so với 19,89 giờ), nằm ICU và nằm viện ngắn hơn có ý nghĩa; lactate giảm sớm từ giờ thứ 6 tại ICU (nhóm chứng đến giờ 12); BNP và NGAL thấp hơn.",
+    "Điều trị theo đích kéo dài từ trong mổ sang ICU giúp phục hồi tưới máu sớm hơn và giảm dấu ấn tổn thương tim, thận. Tử vong và biến chứng khác không khác biệt; nhóm can thiệp được truyền thêm dịch và chỉnh thuốc trợ tim nhiều hơn.",
+    "https://pesquisa.bvsalud.org/gim/resource/ar/sea-180926")
+bai("giglio-2019-gdt-aki", "Điều trị huyết động theo đích và tổn thương thận sau mổ: phân tích gộp cập nhật kèm phân tích tuần tự thử nghiệm",
+    "Giglio và cộng sự", "Critical Care", 2019, ["Huyết động", "Gây mê"],
+    "65 thử nghiệm ngẫu nhiên, 9.308 bệnh nhân phẫu thuật. Tổn thương thận cấp sau mổ 6,84% ở nhóm điều trị theo đích so với 9,01% nhóm chứng (OR 0,64; KTC 95% 0,62–0,87), không dị biệt thống kê; phân tích tuần tự thử nghiệm xác nhận kết quả. Lợi ích rõ ở bệnh nhân nguy cơ cao (OR 0,72), mổ bụng lớn (OR 0,78), mổ chỉnh hình (OR 0,51), khi đích là cung lượng tim hoặc cung cấp oxy và khi phối hợp dịch với thuốc trợ tim (OR 0,73).",
+    "Tối ưu cung lượng tim và cung cấp oxy chu phẫu giảm khoảng một phần ba nguy cơ tổn thương thận, nhất là ở bệnh nhân nguy cơ cao; lý do để theo dõi cung lượng tim liên tục trong mổ lớn. Dị biệt về công cụ theo dõi, đích và định nghĩa AKI giữa các thử nghiệm.",
+    "https://doi.org/10.1186/s13054-019-2516-4")
+bai("ziai-2019-icp-ivh-clear3", "Tăng áp lực nội sọ và giảm CPP ở xuất huyết não thất do tăng huyết áp: tần suất và liên quan với kết cục (CLEAR III)",
+    "Ziai và cộng sự", "Critical Care Medicine", 2019, ["Áp lực nội sọ"],
+    "Phân tích định trước từ thử nghiệm CLEAR III, 499 bệnh nhân dẫn lưu não thất tại 73 trung tâm. 72,8% bệnh nhân có ít nhất một lần ICP trên 20 mmHg. ICP trên 20 mmHg liên quan tử vong ngày 30 (OR 1,48) và ICP trên 30 mmHg (OR 2,47); CPP dưới 60 mmHg liên quan tử vong ngày 30 (OR 2,82), CPP dưới 65 mmHg liên quan tử vong và mRS xấu ngày 180. Cả mức độ và thời gian của các tổn thương này đều liên quan tử vong.",
+    "Tăng ICP và giảm CPP thường gặp ở xuất huyết não thất nặng và liên quan kết cục, trong đó gánh nặng CPP thấp có thể quan trọng hơn ICP; ủng hộ theo dõi liên tục cả ICP lẫn CPP. Quan sát, số đo ngắt quãng mỗi 4 giờ, tác giả xem là kết quả tạo giả thuyết.",
+    "https://doi.org/10.1097/CCM.0000000000003848")
