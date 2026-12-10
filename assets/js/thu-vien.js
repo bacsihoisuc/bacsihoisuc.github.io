@@ -16,7 +16,13 @@
     el.querySelector(".finding").textContent = p.ket_qua;
     el.querySelector(".meaning span").textContent = p.y_nghia;
     el.querySelector("a").href = p.link;
-    el.querySelector(".draft-note").textContent = p.nhap ? "Bản nháp, chờ bác sĩ duyệt" : "";
+    el.querySelector(".draft-note").textContent = p.nhap ? "Bản nháp, chờ bác sĩ duyệt" : (p.ai ? "Claude (AI) hỗ trợ biên soạn" : "");
+    var bai = (window.CATRUC_TIN || []).find(function (t) { return t.id === p.id && t.link === "tin-tuc/" + p.id + "/index.html"; });
+    if (bai) {
+      var r = document.documentElement.getAttribute("data-root") || "./", a2 = document.createElement("a");
+      a2.href = r + bai.link; a2.textContent = "Đọc bài tóm tắt đầy đủ →"; a2.style.fontWeight = "600";
+      el.querySelector(".paper-foot").insertBefore(a2, el.querySelector(".paper-foot").firstChild);
+    }
     return el;
   }
 

@@ -3,7 +3,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
 import {
-  getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, serverTimestamp, writeBatch, Timestamp
+  getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, query, where, serverTimestamp, writeBatch, Timestamp, arrayUnion, arrayRemove
 } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
 
 const app = initializeApp(window.BSHS_FIREBASE);
@@ -18,7 +18,15 @@ const KHUNG = { day_du: "Nghiên cứu · bản đầy đủ", abstract: "Nghiê
 const ST = { nhap: "Nháp", cho_duyet: "Chờ duyệt", da_dang: "Đã đăng", tra_ve: "Trả về Claude", tu_choi: "Từ chối", luu_tru: "Lưu trữ" };
 const ST_LH = { moi: "Mới", da_lien_he: "Đã liên hệ", dang_xu_ly: "Đang xử lý", dong: "Đóng" };
 const VAI = { quan_tri: "Quản trị", nhan_vien: "Nhân viên", claude_bot: "Claude Bot" };
-const HINH = ["prx-cpp", "icp-brain", "ct-ich", "nirs", "pbto2", "alta", "neuro-screen", "sibicc", "pi-spinal", "hpi-wave"];
+const HINH = (window.CatrucHinh && window.CatrucHinh.list) ? window.CatrucHinh.list() : ["prx-cpp", "icp-brain", "ct-ich", "nirs", "pbto2", "alta", "neuro-screen", "sibicc", "pi-spinal", "hpi-wave"];
+const STATIC_IDS = new Set((window.CATRUC_TIN || []).map((x) => x.id));
+/* Tin tĩnh (có sẵn trong mã nguồn web): gỡ/đăng lại bằng danh sách cai_dat/chung.tin_an mà trang công khai đọc được */
+async function syncAn(id, published) {
+  if (!STATIC_IDS.has(id) || !isAdmin()) return;
+  await setDoc(doc(db, "cai_dat", "chung"), { tin_an: published ? arrayRemove(id) : arrayUnion(id) }, { merge: true });
+}
+function chuaNhap(tin) { const have = new Set(tin.map((t) => t.id)); return (window.CATRUC_TIN || []).filter((x) => !have.has(x.id)); }
+const bannerNhap = (tin) => { const n = chuaNhap(tin).length; return n && isAdmin() ? `<div class="panel" style="margin-bottom:16px"><div class="panel-b" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><span><b>${n} bài đang hiện trên web chưa có trong dashboard.</b> Nhập vào để sửa, gỡ hoặc đặt tin chính.</span><a class="btn btn-primary btn-sm" href="#cai-dat">Nhập ngay</a></div></div>` : ""; };
 const CAM = /(báo giá|giá bán|\bgiá\b|vnđ|vnd|triệu đồng|gói thầu|hồ sơ thầu|\bthầu\b|tskt)/i;
 
 let me = null, profile = null, cache = { tin: null, lh: null };
@@ -104,6 +112,7 @@ function viewTongQuan(v, tin, lh) {
   v.innerHTML = `
   <div class="adm-top"><div><div class="sub">${esc(today)}</div><h1>Chào ${esc((me.displayName || "").split(" ").pop() || "anh")}</h1></div>
     <div class="adm-actions"><a class="btn btn-primary" href="#soan/moi">+ Viết tin mới</a></div></div>
+  ${bannerNhap(tin)}
   <div class="kpis">
     <a class="kpi${cho.length ? " warn" : ""}" href="#tin/cho_duyet"><span class="l">Chờ duyệt</span><span class="v">${cho.length}</span><span class="s">${cho.filter((t) => t.tac_gia && t.tac_gia.vai_tro === "claude_bot").length} từ Claude Bot</span></a>
     <div class="kpi"><span class="l">Đã đăng 7 ngày qua</span><span class="v">${dangTuan}</span><span class="s">Mục tiêu 5–8 tin/tuần</span></div>
@@ -112,7 +121,7 @@ function viewTongQuan(v, tin, lh) {
   </div>
   <div class="cols">
     <section class="panel c2"><div class="panel-h"><h2>Chờ anh duyệt</h2><a href="#tin/cho_duyet">Xem tất cả →</a></div>
-      ${cho.length ? cho.slice(0, 6).map(rowTin).join("") : `<p class="empty-s">Không có tin nào chờ duyệt.${tin.length ? "" : " Hệ thống chưa có tin: vào Cài đặt để nhập 10 tin đang có trên web."}</p>`}</section>
+      ${cho.length ? cho.slice(0, 6).map(rowTin).join("") : `<p class="empty-s">Không có tin nào chờ duyệt.${tin.length ? "" : " Hệ thống chưa có tin: vào Cài đặt để nhập các tin đang có trên web."}</p>`}</section>
     <div class="c1" style="display:grid;gap:18px">
       <section class="panel"><div class="panel-h"><h2>Liên hệ mới</h2><a href="#lien-he">Xem →</a></div>
         ${moi.length ? moi.slice(0, 4).map((x) => `<a class="row-item" href="#lien-he/${x.id}"><span class="t"><b style="font-family:var(--font-body);font-size:14px">${esc(x.ten)}${x.khoa ? " · " + esc(x.khoa) : ""}</b><span class="m">${esc(x.nhu_cau || "")} · ${esc(x.benh_vien || "")} · ${fmt(x.tao_luc)}</span></span></a>`).join("") : '<p class="empty-s">Chưa có liên hệ mới.</p>'}</section>
@@ -132,6 +141,7 @@ function viewTin(v, tin) {
   const counts = (k) => (k === "tat-ca" ? tin.filter((t) => t.trang_thai !== "luu_tru").length : tin.filter((t) => t.trang_thai === k).length);
   v.innerHTML = `
   <div class="adm-top"><div><div class="sub">Nội dung</div><h1>Tin đăng</h1></div><a class="btn btn-primary" href="#soan/moi">+ Viết tin mới</a></div>
+  ${bannerNhap(tin)}
   <div class="tabs" role="tablist" aria-label="Trạng thái">${["tat-ca", "cho_duyet", "nhap", "da_dang", "tra_ve", "tu_choi", "luu_tru"].map((k) =>
     `<button type="button" role="tab" data-k="${k}" aria-selected="${k === tab}">${k === "tat-ca" ? "Tất cả" : ST[k]} <span class="n">${counts(k)}</span></button>`).join("")}</div>
   <div class="filters"><label class="visually-hidden" for="q">Tìm tin</label><input type="search" id="q" placeholder="Tìm theo tiêu đề, nguồn, chủ đề">
@@ -261,7 +271,7 @@ async function viewSoan(v, id) {
         others.docs.filter((x) => x.id !== t.id).forEach((x) => batch.update(x.ref, { noi_bat: false }));
         await batch.commit();
       }
-      if (t.id) await updateDoc(doc(db, "tin", t.id), data);
+      if (t.id) { await updateDoc(doc(db, "tin", t.id), data); await syncAn(t.id, status === "da_dang").catch((e) => console.warn(e)); }
       else {
         data.tao_luc = serverTimestamp(); data.tac_gia = { uid: me.uid, ten: me.displayName || me.email, vai_tro: profile.vai_tro };
         const r = await addDoc(collection(db, "tin"), data); t.id = r.id;
@@ -349,8 +359,8 @@ async function viewCaiDat(v) {
         <label class="fld">Dòng minh bạch ở trang Liên hệ<textarea name="minh_bach" rows="2" placeholder="Ví dụ: Bác sĩ Hồi sức do Sơn Bùi sáng lập…">${val(chung, "minh_bach")}</textarea></label>
         <button class="btn btn-primary" type="submit" style="justify-self:start">Lưu thông tin liên hệ</button></form></section>
       <section class="panel"><div class="panel-h"><h2>Dữ liệu</h2></div><div class="panel-b">
-        <span>Hệ thống đang có <b>${tin.length}</b> tin. Trang web đang hiển thị ${tin.some((t) => t.trang_thai === "da_dang") ? "tin từ hệ thống quản trị" : "10 tin có sẵn trong mã nguồn"}.</span>
-        <button class="btn btn-white" type="button" id="import" style="justify-self:start">Nhập ${(window.CATRUC_TIN || []).length} tin có sẵn vào hệ thống</button>
+        <span>Hệ thống đang có <b>${tin.length}</b> tin. Trang web hiển thị cả tin đăng từ đây và ${(window.CATRUC_TIN || []).length} tin có sẵn trong mã nguồn (cùng mã thì bản ở đây được dùng).</span>
+        <button class="btn btn-white" type="button" id="import" style="justify-self:start">Nhập ${chuaNhap(tin).length} tin có sẵn trên web vào hệ thống</button>
         <span class="hint" style="font-size:12px;color:var(--muted)">Tin đã có cùng mã sẽ được giữ nguyên, không ghi đè.</span></div></section>
     </div>
     <section class="c1 panel dark"><form class="panel-b" id="f-bot">
@@ -379,13 +389,14 @@ async function viewCaiDat(v) {
       let n = 0, base = Date.now();
       src.forEach((x, i) => {
         if (have.has(x.id)) return; n++;
-        const when = Timestamp.fromMillis(base - i * 60000);
-        batch.set(doc(db, "tin", x.id), {
-          loai: x.loai, chu_de: x.chu_de || "", khung: x.link ? "ngan" : "day_du", tieu_de: x.tieu_de, tom_tat: x.tom_tat || "", tom_nhanh: [],
-          nguon: x.nguon || "", link: x.link || "", link_goc: "", hinh: x.hinh || "icp-brain", noi_bat: !!x.noi_bat, ai_ho_tro: false,
-          trang_thai: "da_dang", tao_luc: when, cap_nhat_luc: when, dang_luc: when, thu_tu: i,
-          tac_gia: { uid: me.uid, ten: me.displayName || me.email, vai_tro: profile.vai_tro }, nguon_nhap: "tin-tuc.js"
-        });
+        const when = x.ngay ? Timestamp.fromDate(new Date(x.ngay + "T07:00:00+07:00")) : Timestamp.fromMillis(base - i * 60000);
+        const own = x.link === "tin-tuc/" + x.id + "/index.html";
+        const d = { trang_thai: "da_dang", tao_luc: when, cap_nhat_luc: when, dang_luc: when, thu_tu: i,
+          tac_gia: { uid: me.uid, ten: "Claude (biên soạn sẵn)", vai_tro: "claude_bot" }, nguon_nhap: "tin-tuc.js" };
+        ["loai", "chu_de", "tieu_de", "tom_tat", "boi_canh", "thiet_ke", "ket_qua", "y_nghia", "han_che", "noi_dung", "nguon", "link_goc", "nguoi_duyet_cm", "ngay"].forEach((k) => { d[k] = x[k] || ""; });
+        d.khung = x.khung || (own ? "day_du" : "ngan"); d.tom_nhanh = x.tom_nhanh || []; d.link = x.link || ""; d.hinh = x.hinh || "icp-brain";
+        d.noi_bat = !!x.noi_bat; d.ai_ho_tro = !!x.ai_ho_tro;
+        batch.set(doc(db, "tin", x.id), d);
       });
       if (n) await batch.commit();
       cache.tin = null; toast(n ? "Đã nhập " + n + " tin" : "Không có tin mới để nhập"); route();

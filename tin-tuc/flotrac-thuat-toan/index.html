@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi" data-root="../../" data-page="tin-tuc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FloTrac biến mmHg thành mL mỗi nhát bóp như thế nào: giải thích thuật toán trong 3 phút · Bác sĩ Hồi sức</title>
+<meta name="description" content="Từ một catheter động mạch, FloTrac lấy mẫu sóng 100 lần mỗi giây, tính độ lệch chuẩn áp lực rồi nhân với hệ số Khi phản ánh trương lực mạch để ra thể tích nhát bóp, không cần hiệu chuẩn ngoài.">
+<link rel="canonical" href="https://bacsihoisuc.github.io/tin-tuc/flotrac-thuat-toan/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bác sĩ Hồi sức">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="FloTrac biến mmHg thành mL mỗi nhát bóp như thế nào: giải thích thuật toán trong 3 phút">
+<meta property="og:description" content="Từ một catheter động mạch, FloTrac lấy mẫu sóng 100 lần mỗi giây, tính độ lệch chuẩn áp lực rồi nhân với hệ số Khi phản ánh trương lực mạch để ra thể tích nhát bóp, không cần hiệu chuẩn ngoài.">
+<meta property="og:url" content="https://bacsihoisuc.github.io/tin-tuc/flotrac-thuat-toan/">
+<meta property="og:image" content="https://bacsihoisuc.github.io/assets/img/og/chung.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1620">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Literata:opsz,wght@7..72,500;7..72,700;7..72,800&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261211a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"FloTrac biến mmHg thành mL mỗi nhát bóp như thế nào: giải thích thuật toán trong 3 phút","description":"Từ một catheter động mạch, FloTrac lấy mẫu sóng 100 lần mỗi giây, tính độ lệch chuẩn áp lực rồi nhân với hệ số Khi phản ánh trương lực mạch để ra thể tích nhát bóp, không cần hiệu chuẩn ngoài.","inLanguage":"vi","datePublished":"2026-12-11","image":"https://bacsihoisuc.github.io/assets/img/og/chung.png","mainEntityOfPage":"https://bacsihoisuc.github.io/tin-tuc/flotrac-thuat-toan/","publisher":{"@type":"Organization","name":"Bác sĩ Hồi sức","url":"https://bacsihoisuc.github.io/"}}</script>
+</head>
+<body>
+<header id="site-header"></header>
+<main class="wrap">
+  <article class="article" id="bai" data-id="flotrac-thuat-toan">
+<a class="back-link" href="../../tin-tuc/index.html">← Tin tức</a>
+<header class="a-head"><span class="kicker k-sang-tao">Sáng tạo · Huyết động · Công nghệ</span><h1>FloTrac biến mmHg thành mL mỗi nhát bóp như thế nào: giải thích thuật toán trong 3 phút</h1><p class="lead">Từ một catheter động mạch, FloTrac lấy mẫu sóng 100 lần mỗi giây, tính độ lệch chuẩn áp lực rồi nhân với hệ số Khi phản ánh trương lực mạch để ra thể tích nhát bóp, không cần hiệu chuẩn ngoài.</p><p class="byline">Frazier, Hatib · White paper FloTrac (BD Advanced Patient Monitoring) · Đăng 11/12/2026</p><div class="a-tags"><span class="a-tag">Claude (AI) hỗ trợ biên soạn</span></div></header><span class="fig a-fig"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Minh họa: FloTrac biến mmHg thành mL mỗi nhát bóp như thế nào: giải thích thuật toán trong 3 phút"><g stroke="rgba(124,199,255,0.07)" stroke-width="1"><path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360"/></g><path d="M40 240.0 L44 191.7 L48 150.3 L52 121.7 L56 110.1 L60 124.1 L64 138.3 L68 150.8 L72 161.7 L76 171.9 L80 184.8 L84 202.5 L88 209.8 L92 205.2 L96 205.1 L100 208.7 L104 212.5 L108 215.9 L112 218.9 L116 221.5 L120 223.7 L124 225.7 L128 227.5 L132 229.0 L136 230.4 L140 231.5 L144 232.6 L148 233.5 L152 215.4 L156 169.7 L160 134.1 L164 113.7 L168 116.2 L172 131.4 L176 144.7 L180 156.4 L184 166.8 L188 177.6 L192 193.6 L196 208.5 L200 207.7 L204 204.3 L208 206.8 L212 210.7 L216 214.3 L220 217.4 L224 220.2 L228 222.6 L232 224.8 L236 226.6 L240 228.3 L244 229.7 L248 231.0 L252 232.1 L256 233.1 L260 240.0 L264 191.7 L268 150.3 L272 121.7 L276 110.1 L280 124.1 L284 138.3 L288 150.8 L292 161.7 L296 171.9 L300 184.8 L304 202.5 L308 209.8 L312 205.2 L316 205.1 L320 208.7 L324 212.5 L328 215.9 L332 218.9 L336 221.5 L340 223.7 L344 225.7 L348 227.5 L352 229.0 L356 230.4 L360 231.5 L364 232.6 L368 233.5 L372 215.4 L376 169.7 L380 134.1 L384 113.7 L388 116.2 L392 131.4 L396 144.7 L400 156.4 L404 166.8 L408 177.6 L412 193.6 L416 208.5 L420 207.7 L424 204.3 L428 206.8 L432 210.7 L436 214.3 L440 217.4 L444 220.2 L448 222.6 L452 224.8 L456 226.6 L460 228.3 L464 229.7 L468 231.0 L472 232.1 L476 233.1 L480 240.0 L484 191.7 L488 150.3 L492 121.7 L496 110.1 L500 124.1 L504 138.3 L508 150.8 L512 161.7 L516 171.9 L520 184.8 L524 202.5 L528 209.8 L532 205.2 L536 205.1 L540 208.7 L544 212.5 L548 215.9 L552 218.9 L556 221.5 L560 223.7 L564 225.7 L568 227.5 L572 229.0 L576 230.4 L580 231.5 L584 232.6 L588 233.5 L592 215.4 L596 169.7 L600 134.1 " stroke="#ff8a8a" stroke-width="3" fill="none"/><path d="M40 190 H600" stroke="#aebfcc" stroke-width="1.5" stroke-dasharray="5 6"/><path d="M600 130 V250" stroke="#f5b342" stroke-width="3"/><path d="M592 130 H608 M592 250 H608" stroke="#f5b342" stroke-width="3"/><g font-family="JetBrains Mono, monospace" font-size="15"><text x="44" y="60" fill="#6ee7a8">SV = σAP × χ</text><text x="44" y="86" fill="#7cc7ff">CO = PR × SV</text><text x="520" y="120" fill="#f5b342">σAP</text><text x="44" y="320" fill="#8fa3b3">100 Hz · 20 giây</text></g></svg></span><div class="a-body"><section class="a-quick"><h2>Tóm nhanh</h2><ul><li>SV = σAP × Khi; CO = tần số mạch × SV.</li><li>Khi cập nhật mỗi 60 giây; bản 4.0 thêm Khi-fast (20 giây) để theo kịp khi dùng thuốc vận mạch.</li><li>Chất lượng đường truyền áp lực quyết định độ chính xác.</li></ul></section><section class="a-sec"><h2>Bối cảnh</h2><p>Cung lượng tim liên tục từ đường động mạch (APCO) giúp theo dõi lưu lượng mà không cần catheter động mạch phổi. Hiểu nguyên lý giúp đọc đúng con số và biết khi nào cần thận trọng.</p></section><p>Nguyên lý: áp lực mạch tỷ lệ thuận với thể tích nhát bóp và tỷ lệ nghịch với độ giãn nở của động mạch chủ.</p><p>Bước 1: thuật toán lấy mẫu sóng động mạch 100 lần mỗi giây trong 20 giây (2.000 điểm) và tính độ lệch chuẩn của áp lực động mạch (σAP), đại diện cho áp lực mạch.</p><p>Bước 2: σAP được nhân với hệ số chuyển đổi Khi (χ), một phương trình đa thức đa biến phản ánh trương lực mạch, tính từ tần số mạch, MAP, độ giãn nở mạch lớn ước tính theo tuổi, giới, diện tích da, cùng độ lệch (skewness) và độ nhọn (kurtosis) của hình dạng sóng.</p><p>Kết quả: SV = σAP × χ và CO = tần số mạch × SV. Khi được cập nhật mỗi 60 giây; thế hệ thuật toán 4.0 thêm Khi-fast cập nhật mỗi 20 giây và bổ sung dữ liệu bệnh nhân phẫu thuật nguy cơ cao, tình trạng tăng động hoặc giãn mạch.</p><p>Thực hành: kiểm tra chất lượng sóng (test sóng vuông, không nối thêm dây, khóa ba chạc thừa) trước khi tin con số. Nhà sản xuất lưu ý các tình huống khó như hở van động mạch chủ, co mạch ngoại vi nặng khi sốc hoặc hạ thân nhiệt; khi đó có thể cân nhắc đường động mạch đùi hoặc catheter động mạch phổi.</p><p>Có thể tự xem các màn hình FloTrac, Acumen IQ trên simulator HemoSphere Alta của Bác sĩ Hồi sức.</p><section class="a-sec"><h2>Hạn chế</h2><p>Bài giải thích dựa trên tài liệu kỹ thuật (white paper) của nhà sản xuất, không phải nghiên cứu độc lập. Độ chính xác của phương pháp tâm thu động mạch trong từng tình huống lâm sàng cần đối chiếu với các nghiên cứu kiểm định.</p></section><section class="a-more"><h2>Xem thêm trên Bác sĩ Hồi sức</h2><ul><li><a href="../../simulator/hemosphere/index.html">Simulator HemoSphere Alta →</a></li><li><a href="../../san-pham/hemosphere-alta/index.html">Trang sản phẩm HemoSphere Alta →</a></li></ul></section><p class="a-src">Nguồn: <a href="https://www.bd.com/content/dam/bd-assets/na/advanced-patient-monitoring/web-published/eu-assets-for-bd-com/flotrac-algorithm-white-paper.pdf" target="_blank" rel="noopener">Frazier, Hatib · White paper FloTrac (BD Advanced Patient Monitoring) ↗</a></p><p class="a-note">Thông tin dành cho cán bộ y tế, dùng để tham khảo và đào tạo, không thay thế phán đoán lâm sàng và hướng dẫn sử dụng của nhà sản xuất.</p></div>
+  </article>
+  <section class="a-related" id="lien-quan" hidden><div class="sec-head"><h2>Đọc tiếp</h2></div><div class="news-list" id="lq"></div></section>
+</main>
+<footer id="site-footer"></footer>
+<script src="../../assets/data/tin-tuc.js?v=20261211a"></script>
+<script src="../../assets/js/firebase-config.js?v=20261211a"></script>
+<script src="../../assets/js/fs-public.js?v=20261211a"></script>
+<script src="../../assets/js/site.js?v=20261211a"></script>
+<script src="../../assets/js/hinh.js?v=20261211a"></script>
+<script src="../../assets/js/render.js?v=20261211a"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.getElementById("bai"), id = box.getAttribute("data-id"), UI = window.CatrucUI, back = box.querySelector(".back-link").outerHTML;
+  window.BSHS_FS.article(id).then(function (t) {
+    if (!t) { box.innerHTML = back + '<p class="empty">Bài này đã được gỡ. <a href="' + UI.href("tin-tuc/index.html") + '">Xem tin khác</a>.</p>'; return; }
+    if (t.trang_thai) { box.innerHTML = back + UI.article(t); document.title = t.tieu_de + " · Bác sĩ Hồi sức"; }
+  }).catch(function () {});
+  window.BSHS_FS.news().then(function (all) {
+    var me = all.find(function (x) { return x.id === id; }) || {};
+    var same = all.filter(function (x) { return x.id !== id && x.loai === me.loai; }), other = all.filter(function (x) { return x.id !== id && x.loai !== me.loai; });
+    var pick = same.slice(0, 2).concat(other).slice(0, 3);
+    if (!pick.length) return;
+    document.getElementById("lq").innerHTML = pick.map(function (x) { return UI.story(x, { sum: true }); }).join("");
+    document.getElementById("lien-quan").hidden = false;
+  }).catch(function () {});
+});
+</script>
+</body>
+</html>

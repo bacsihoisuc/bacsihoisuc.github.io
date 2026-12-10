@@ -79,8 +79,68 @@
     '<rect x="166" y="184" width="92" height="72" rx="8" fill="rgba(255,138,138,0.2)"/><rect x="270" y="184" width="92" height="72" rx="8" fill="rgba(255,255,255,0.08)"/><rect x="374" y="184" width="100" height="72" rx="8" fill="rgba(245,179,66,0.25)"/>' +
     '<path d="M320 282 V 316 M262 316 H378" stroke="' + T + '" stroke-width="5" stroke-linecap="round"/>';
 
+  /* Hình bổ sung 12/2026 */
+  H["globe"] = grid +
+    '<circle cx="320" cy="180" r="130" fill="rgba(124,199,255,0.06)" stroke="' + B + '" stroke-width="3"/>' +
+    '<ellipse cx="320" cy="180" rx="60" ry="130" fill="none" stroke="' + B + '" stroke-width="1.5" opacity="0.6"/><ellipse cx="320" cy="180" rx="110" ry="130" fill="none" stroke="' + B + '" stroke-width="1.2" opacity="0.4"/>' +
+    '<path d="M190 180 H450 M205 115 H435 M205 245 H435" stroke="' + B + '" stroke-width="1.2" opacity="0.5"/>' +
+    [[262,128],[300,150],[352,118],[388,170],[280,210],[340,236],[410,214],[236,176],[322,190],[372,142],[300,96],[252,236]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="' + G + '"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="12" fill="none" stroke="' + G + '" stroke-width="1.5" opacity="0.5"/>'; }).join("") +
+    '<g ' + F + ' font-size="15"><text x="470" y="80" fill="' + G + '">146 ICU</text><text x="470" y="104" fill="' + T + '">42 quốc gia</text><text x="40" y="330" fill="' + M + '">ICP · 6 tháng</text></g>',
+  H["cppopt-u"] = grid +
+    '<path d="M70 300H610M70 300V40" stroke="#4a6070" stroke-width="1.5" fill="none"/>' +
+    '<rect x="214" y="40" width="250" height="260" fill="rgba(110,231,168,0.08)"/>' +
+    '<path d="M90 70 C 170 200, 240 262, 330 266 S 500 220, 600 96" stroke="' + B + '" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M70 196 H610" stroke="' + A + '" stroke-width="1.5" stroke-dasharray="6 6"/>' +
+    '<path d="M214 40V300M464 40V300" stroke="' + G + '" stroke-width="1.5" stroke-dasharray="4 6"/><path d="M330 40V300" stroke="' + G + '" stroke-width="2.5"/>' +
+    '<g ' + F + ' font-size="14"><text x="338" y="60" fill="' + G + '">CPPopt</text><text x="176" y="60" fill="' + G + '">LLR</text><text x="470" y="60" fill="' + G + '">ULR</text><text x="560" y="190" fill="' + A + '">PRx 0,3</text><text x="22" y="54" fill="' + M + '">PRx</text><text x="520" y="326" fill="' + M + '">CPP mmHg</text></g>',
+  H["sah"] = grid +
+    '<path d="M150 230 C 210 200, 260 210, 320 180 S 430 150, 500 170" stroke="' + R + '" stroke-width="10" fill="none" stroke-linecap="round" opacity="0.85"/>' +
+    '<path d="M320 180 C 330 150, 350 140, 350 120" stroke="' + R + '" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.85"/>' +
+    '<circle cx="356" cy="108" r="24" fill="rgba(255,138,138,0.25)" stroke="' + R + '" stroke-width="4"/>' +
+    '<path d="M120 300 C 200 250, 300 270, 380 240 S 520 250, 600 230 L600 330 L120 330 Z" fill="rgba(255,138,138,0.12)"/>' +
+    '<path d="M60 70 L150 70 L166 40 L186 96 L204 60 L220 70 L300 70" stroke="' + G + '" stroke-width="3" fill="none"/>' +
+    '<g ' + F + ' font-size="14"><text x="392" y="104" fill="' + R + '">phình mạch</text><text x="60" y="56" fill="' + G + '">ICP · PRx</text><text x="430" y="316" fill="' + T + '">máu khoang dưới nhện</text></g>',
+  H["delphi"] = grid +
+    [0,1,2,3,4,5,6,7,8,9,10,11].map(function (i) { var a = i / 12 * Math.PI * 2, x = 320 + Math.cos(a) * 120, y = 180 + Math.sin(a) * 110; return '<path d="M320 180 L' + x.toFixed(0) + " " + y.toFixed(0) + '" stroke="rgba(124,199,255,0.25)" stroke-width="1.5"/><circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="16" fill="#14222e" stroke="' + (i % 3 ? B : G) + '" stroke-width="3"/>'; }).join("") +
+    '<circle cx="320" cy="180" r="38" fill="rgba(110,231,168,0.18)" stroke="' + G + '" stroke-width="3"/>' +
+    '<g ' + F + ' font-size="14" text-anchor="middle"><text x="320" y="186" fill="' + G + '">&gt; 75%</text><text x="560" y="330" fill="' + M + '">Delphi</text></g>',
+  H["ab-matrix"] = grid +
+    '<rect x="150" y="50" width="170" height="130" fill="rgba(245,179,66,0.18)" stroke="' + A + '" stroke-width="2"/><rect x="320" y="50" width="170" height="130" fill="rgba(255,138,138,0.2)" stroke="' + R + '" stroke-width="2"/>' +
+    '<rect x="150" y="180" width="170" height="130" fill="rgba(110,231,168,0.16)" stroke="' + G + '" stroke-width="2"/><rect x="320" y="180" width="170" height="130" fill="rgba(124,199,255,0.18)" stroke="' + B + '" stroke-width="2"/>' +
+    '<g ' + F + ' font-size="44" font-weight="700" text-anchor="middle"><text x="235" y="130" fill="' + A + '">B</text><text x="405" y="130" fill="' + R + '">D</text><text x="235" y="262" fill="' + G + '">A</text><text x="405" y="262" fill="' + B + '">C</text></g>' +
+    '<g ' + F + ' font-size="13" fill="' + T + '"><text x="40" y="120">ICP &gt; 22</text><text x="40" y="250">ICP ≤ 22</text><text x="170" y="336">PbtO2 ≥ 20</text><text x="340" y="336">PbtO2 &lt; 20</text></g>',
+  H["meningitis"] = grid +
+    '<ellipse cx="320" cy="180" rx="150" ry="125" fill="rgba(110,231,168,0.05)" stroke="' + G + '" stroke-width="3"/>' +
+    '<ellipse cx="320" cy="180" rx="168" ry="143" fill="none" stroke="' + A + '" stroke-width="6" stroke-dasharray="3 9" opacity="0.8"/>' +
+    [[230,90],[420,96],[480,200],[200,250],[350,300],[160,170],[452,276]].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5" fill="' + A + '"/><circle cx="' + (p[0] + 9) + '" cy="' + (p[1] + 3) + '" r="5" fill="' + A + '"/>'; }).join("") +
+    '<path d="M300 40 L320 150" stroke="' + B + '" stroke-width="5"/><circle cx="321" cy="154" r="8" fill="' + B + '"/>' +
+    '<g ' + F + ' font-size="14"><text x="40" y="44" fill="' + A + '">màng não</text><text x="330" y="60" fill="' + B + '">ICP</text><text x="470" y="44" fill="' + R + '">tới 93%</text></g>',
+  H["lassen"] = grid +
+    '<path d="M70 300H610M70 300V40" stroke="#4a6070" stroke-width="1.5" fill="none"/>' +
+    '<rect x="200" y="40" width="250" height="260" fill="rgba(110,231,168,0.07)"/>' +
+    '<path d="M80 270 C 140 250, 180 160, 200 150 L450 150 C 480 150, 520 90, 600 60" stroke="' + G + '" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+    '<path d="M80 270 L600 80" stroke="' + R + '" stroke-width="2.5" stroke-dasharray="8 6" opacity="0.8"/>' +
+    '<g ' + F + ' font-size="14"><text x="236" y="136" fill="' + G + '">tự điều hòa còn</text><text x="440" y="250" fill="' + R + '">mất tự điều hòa</text><text x="22" y="54" fill="' + M + '">CBF</text><text x="500" y="326" fill="' + M + '">CPP / MAP</text></g>',
+  H["or-hypo"] = grid +
+    '<path d="M40 200 C 100 196, 140 150, 200 160 S 280 240, 330 236 S 420 150, 480 170 S 560 200, 610 180" stroke="' + R + '" stroke-width="3.5" fill="none"/>' +
+    '<path d="M40 220 H610" stroke="' + A + '" stroke-width="2" stroke-dasharray="8 6"/>' +
+    '<path d="M262 222 C 290 236, 320 240, 350 222 Z" fill="rgba(255,138,138,0.35)"/>' +
+    '<rect x="430" y="40" width="170" height="90" rx="12" fill="rgba(245,179,66,0.16)" stroke="' + A + '" stroke-width="2"/>' +
+    '<g ' + F + '><text x="446" y="72" font-size="14" fill="' + A + '">HPI</text><text x="446" y="116" font-size="40" font-weight="700" fill="' + A + '">85</text><text x="44" y="212" font-size="13" fill="' + A + '">MAP 65</text><text x="250" y="270" font-size="13" fill="' + R + '">tụt huyết áp</text></g>',
+  H["flotrac"] = grid +
+    (function () { var d = ""; for (var x = 40; x <= 600; x += 4) { var p = ((x - 40) % 110) / 110; var y = p < 0.15 ? 240 - 130 * Math.sin(p / 0.15 * Math.PI / 2) : 240 - 130 * Math.exp(-(p - 0.15) * 3.6) + 18 * Math.exp(-Math.pow((p - 0.42) / 0.05, 2)); d += (x === 40 ? "M" : "L") + x + " " + y.toFixed(1) + " "; } return '<path d="' + d + '" stroke="' + R + '" stroke-width="3" fill="none"/>'; })() +
+    '<path d="M40 190 H600" stroke="' + T + '" stroke-width="1.5" stroke-dasharray="5 6"/>' +
+    '<path d="M600 130 V250" stroke="' + A + '" stroke-width="3"/><path d="M592 130 H608 M592 250 H608" stroke="' + A + '" stroke-width="3"/>' +
+    '<g ' + F + ' font-size="15"><text x="44" y="60" fill="' + G + '">SV = σAP × χ</text><text x="44" y="86" fill="' + B + '">CO = PR × SV</text><text x="520" y="120" fill="' + A + '">σAP</text><text x="44" y="320" fill="' + M + '">100 Hz · 20 giây</text></g>',
+  H["cardio-curve"] = grid +
+    '<path d="M70 300H610M70 300V40" stroke="#4a6070" stroke-width="1.5" fill="none"/>' +
+    '<path d="M80 280 C 160 150, 260 100, 600 80" stroke="' + G + '" stroke-width="4" fill="none"/>' +
+    '<path d="M80 290 C 170 220, 280 190, 600 170" stroke="' + B + '" stroke-width="3" fill="none" stroke-dasharray="8 6"/>' +
+    '<g ' + F + ' font-size="14"><text x="440" y="70" fill="' + G + '">SV</text><text x="440" y="164" fill="' + B + '">HA</text><text x="22" y="54" fill="' + M + '">SV · HA</text><text x="470" y="326" fill="' + M + '">thời gian</text></g>';
+
   window.CatrucHinh = {
     has: function (k) { return !!H[k]; },
+    list: function () { return Object.keys(H).filter(function (k) { return k.indexOf("dev-") !== 0; }); },
     svg: function (key, label, slice) {
       var body = H[key] || H["icp-brain"];
       var a11y = label ? ' role="img" aria-label="' + String(label).replace(/"/g, "&quot;") + '"' : ' aria-hidden="true"';

@@ -5,12 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bác sĩ Hồi sức · Hồi sức và Gây mê</title>
 <meta name="description" content="Bác sĩ Hồi sức: tin nghiên cứu, thư viện tóm tắt tiếng Việt và simulator thiết bị theo dõi cho bác sĩ hồi sức tích cực và gây mê hồi sức.">
+<link rel="canonical" href="https://bacsihoisuc.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bác sĩ Hồi sức">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Bác sĩ Hồi sức · Hồi sức và Gây mê">
+<meta property="og:description" content="Bác sĩ Hồi sức: tin nghiên cứu, thư viện tóm tắt tiếng Việt và simulator thiết bị theo dõi cho bác sĩ hồi sức tích cực và gây mê hồi sức.">
+<meta property="og:url" content="https://bacsihoisuc.github.io/">
+<meta property="og:image" content="https://bacsihoisuc.github.io/assets/img/og/chung.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1620">
 <link rel="icon" href="./assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Literata:opsz,wght@7..72,500;7..72,700;7..72,800&display=swap">
-<link rel="stylesheet" href="./assets/css/style.css?v=20261122a">
+<link rel="stylesheet" href="./assets/css/style.css?v=20261211a">
 </head>
 <body>
 <header id="site-header"></header>
@@ -28,7 +39,7 @@
   <section>
     <div class="sec-head"><h2><a href="./guideline/index.html">Guideline &amp; Phác đồ ›</a></h2><span class="sec-mark blue" aria-hidden="true"></span></div>
     <div class="split-even">
-      <a class="story" href="./nghien-cuu/index.html#tl041">
+      <a class="story" href="./quy-trinh/sibicc-icp/index.html">
         <span class="kicker k-guideline">Guideline · Áp lực nội sọ</span>
         <span class="story-title" style="font-size:clamp(1.4rem,1.1rem + 1vw,1.9rem)">SIBICC: xử trí ICP tăng theo ba bậc</span>
         <span class="story-sum">Điều trị khi ICP trên 22 mmHg; ba bậc với nguy cơ tăng dần, được phép bỏ bậc, đánh giá lại mỗi lần chuyển bậc, nghiệm pháp thử thách MAP ở bậc 2.</span>
@@ -102,7 +113,7 @@ document.addEventListener("DOMContentLoaded", function () { window.BSHS_FS.news(
   var gl = papers.filter(function (p) { return p.chu_de.indexOf("Guideline") >= 0 && p.id !== "tl041"; }).slice(0, 3);
   document.getElementById("gl-mini").innerHTML = gl.map(function (p) {
     return '<a class="story" href="' + UI.href("nghien-cuu/index.html#" + p.id) + '"><span class="kicker k-guideline">Guideline</span><span class="story-title">' + UI.esc(p.ten) + '</span><span class="byline">' + UI.esc(p.nguon) + "</span></a>";
-  }).join("") + '<a class="story" href="' + UI.href("quy-trinh/index.html") + '"><span class="kicker k-san-pham">Quy trình – phác đồ</span><span class="story-title">Quy trình đặt và theo dõi ICP</span><span class="byline">Đang biên soạn</span></a>';
+  }).join("") + '<a class="story" href="' + UI.href("quy-trinh/sibicc-icp/index.html") + '"><span class="kicker k-san-pham">Quy trình – phác đồ</span><span class="story-title">Phác đồ SIBICC tiếng Việt: bậc 0 đến bậc 3</span><span class="byline">Trình bày lại từ Intensive Care Medicine 2019</span></a>';
   var research = papers.filter(function (p) { return p.chu_de.indexOf("Guideline") < 0 && p.id !== lead.id; }).slice(0, 5);
   document.getElementById("papers").innerHTML = research.map(UI.paperItem).join("");
   document.getElementById("topics").innerHTML = (window.CATRUC_CHU_DE || []).map(function (t) {
@@ -114,12 +125,12 @@ document.addEventListener("DOMContentLoaded", function () { window.BSHS_FS.news(
 }); });
 </script>
 <footer id="site-footer"></footer>
-<script src="./assets/data/tin-tuc.js?v=20261122a"></script>
-<script src="./assets/js/firebase-config.js?v=20261122a"></script>
-<script src="./assets/js/fs-public.js?v=20261122a"></script>
-<script src="./assets/js/site.js?v=20261122a"></script>
-<script src="./assets/js/hinh.js?v=20261122a"></script>
-<script src="./assets/js/render.js?v=20261122a"></script>
-<script src="./assets/data/nghien-cuu.js?v=20261122a"></script>
+<script src="./assets/data/tin-tuc.js?v=20261211a"></script>
+<script src="./assets/js/firebase-config.js?v=20261211a"></script>
+<script src="./assets/js/fs-public.js?v=20261211a"></script>
+<script src="./assets/js/site.js?v=20261211a"></script>
+<script src="./assets/js/hinh.js?v=20261211a"></script>
+<script src="./assets/js/render.js?v=20261211a"></script>
+<script src="./assets/data/nghien-cuu.js?v=20261211a"></script>
 </body>
 </html>
