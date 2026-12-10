@@ -128,6 +128,22 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "wettervik-2026-psi",
+  "ten": "Theo dõi độ giãn nở nội sọ bằng chỉ số hình dạng sóng (PSI) trong chấn thương sọ não",
+  "tac_gia": "Svedung Wettervik và cộng sự",
+  "nguon": "Critical Care",
+  "nam": 2026,
+  "chu_de": [
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "Hồi cứu 321 bệnh nhân có ít nhất 12 giờ theo dõi ICP/PSI. PSI (chỉ số trí tuệ nhân tạo từ 1 bình thường đến 4 rối loạn) tăng theo ICP, biên độ sóng ICP và RAP; PSI trong giờ trước đó dự báo gánh nặng ICP > 20 mmHg (R² khoảng 30%). Sau hiệu chỉnh, PSI không có giá trị tiên lượng độc lập.",
+  "y_nghia": "Phân tích hình dạng sóng ICP giúp cảnh báo sớm tăng áp lực nội sọ sắp xảy ra và bổ sung thông tin cho ICP trung bình. Cần đánh giá tiến cứu.",
+  "link": "https://doi.org/10.1186/s13054-026-06071-0",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "felippe-2025-hpi-meta",
   "ten": "Hiệu quả HPI trong mổ ngoài tim: tổng quan hệ thống, phân tích gộp và phân tích tuần tự",
   "tac_gia": "Felippe và cộng sự",
@@ -243,6 +259,23 @@ window.CATRUC_NGHIEN_CUU = [
   "y_nghia": "Theo dõi cung lượng tim và oxy não liên tục giúp thấy khác biệt huyết động giữa hai thuốc co mạch mà huyết áp đơn thuần không phản ánh, quan trọng ở người cao tuổi có dự trữ tưới máu não hạn chế. Số liệu chi tiết chủ yếu trình bày dạng biểu đồ.",
   "link": "https://tapchiyhcd.vn/index.php/yhcd/article/download/3196/2768/3102",
   "viet_nam": true,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "shen-2025-nhi-icp",
+  "ten": "Theo dõi ICP liên quan tử vong trong viện thấp hơn ở chấn thương sọ não nặng trẻ em: nghiên cứu đa trung tâm",
+  "tac_gia": "Shen và cộng sự",
+  "nguon": "Intensive Care Medicine – Paediatrics and Neonatal",
+  "nam": 2025,
+  "chu_de": [
+   "Áp lực nội sọ",
+   "Nhi khoa"
+  ],
+  "ket_qua": "431 trẻ chấn thương sọ não nặng tại 23 ICU ở châu Á và Mỹ Latinh (2014–2022), 24,1% được theo dõi ICP. Sau hiệu chỉnh, theo dõi ICP liên quan giảm tử vong trong viện (OR hiệu chỉnh 0,35; KTC 95% 0,14–0,90). Chỉ 7/23 trung tâm theo đúng khuyến cáo theo dõi ICP của BTF.",
+  "y_nghia": "Theo dõi ICP gắn với sống sót cao hơn ở trẻ em tại các nước thu nhập trung bình, chưa thấy khác biệt chức năng ngắn hạn. Quan sát, có thể nhiễu do chỉ định; số liệu OR giữa tóm tắt và toàn văn chưa thống nhất.",
+  "link": "https://doi.org/10.1007/s44253-025-00102-4",
+  "viet_nam": false,
   "nhap": false,
   "ai": true
  },
@@ -541,6 +574,54 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "wettervik-2024-prx-benh",
+  "ten": "Khoảng PRx tối ưu khác nhau theo bệnh: so sánh xuất huyết dưới nhện và chấn thương sọ não",
+  "tac_gia": "Svedung Wettervik và cộng sự",
+  "nguon": "Journal of Clinical Monitoring and Computing",
+  "nam": 2024,
+  "chu_de": [
+   "Tự điều hòa và CPPopt"
+  ],
+  "ket_qua": "487 bệnh nhân xuất huyết dưới nhện và 413 chấn thương sọ não tại Uppsala (2008–2018). Ở xuất huyết dưới nhện, PRx có quan hệ hình chữ U với kết cục: PRx gần 0 (0 đến +0,5) gắn với kết cục thuận lợi, còn PRx rất âm (−1 đến −0,75; OR 0,57) và rất dương (+0,75 đến +1) đều bất lợi. Ở chấn thương sọ não, chỉ PRx rất cao (+0,75 đến +1) liên quan độc lập kết cục xấu (OR 0,91).",
+  "y_nghia": "Cách đọc PRx cần theo bệnh lý: ở xuất huyết dưới nhện, PRx quá âm cũng có thể phản ánh rối loạn. Giả thuyết cần kiểm định ngoài.",
+  "link": "https://doi.org/10.1007/s10877-024-01168-9",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "tol-2024-hpi-tu-tho",
+  "ten": "HPI dự báo tụt huyết áp ở bệnh nhân tự thở, không thở máy tại phòng hồi tỉnh và ICU",
+  "tac_gia": "Tol và cộng sự",
+  "nguon": "Journal of Personalized Medicine",
+  "nam": 2024,
+  "chu_de": [
+   "Huyết động"
+  ],
+  "ket_qua": "282 bệnh nhân (242 ICU, 40 phòng hồi tỉnh) với ít nhất 3 giờ dữ liệu không thở máy. HPI dự báo MAP < 65 mmHg với AUROC 0,94; ở ngưỡng 85: độ nhạy 1,00, độ đặc hiệu 0,79, giá trị dự báo dương 0,85. Bệnh nhân ở trạng thái tụt huyết áp 10,4% thời gian theo dõi.",
+  "y_nghia": "Không có thông khí áp lực dương không làm giảm hiệu năng của HPI; mở rộng khả năng dùng HPI sau mổ và tại ICU. Cần nghiên cứu hiệu quả can thiệp.",
+  "link": "https://doi.org/10.3390/jpm14020210",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "jung-2024-icp-xu-huong-mmi",
+  "ten": "Xu hướng ICP và kết cục sau mở sọ giải ép ở nhồi máu ác tính động mạch não giữa",
+  "tac_gia": "Jung và cộng sự",
+  "nguon": "Annals of Intensive Care",
+  "nam": 2024,
+  "chu_de": [
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "Hồi cứu 66 bệnh nhân có theo dõi ICP sau mở sọ giải ép tại Asan Medical Center. Nhóm ICP tăng dần (+1,0 mmHg/ngày) so với nhóm giảm dần (−0,9 mmHg/ngày): kết cục thuận lợi 3 tháng 29,7% so với 62,1% (OR hiệu chỉnh 0,11), tử vong ICU 40,5% so với 6,9% (OR 6,98). Không có nhiễm khuẩn hay xuất huyết liên quan theo dõi ICP.",
+  "y_nghia": "Theo dõi ICP liên tục sau giải ép giúp nhận diện bệnh nhân có ICP tăng dần, nhóm có nguy cơ tử vong và kết cục xấu cao hơn, dù ICP tuyệt đối có thể chưa vượt ngưỡng. Hồi cứu, một trung tâm.",
+  "link": "https://doi.org/10.1186/s13613-024-01412-0",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "tl010",
   "ten": "Lệch CPP so với CPPopt và oxy mô não sau chảy máu dưới nhện",
   "tac_gia": "Megjhani và cộng sự",
@@ -791,6 +872,106 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "beqiri-2023-llr",
+  "ten": "Giới hạn dưới phản ứng mạch não (LLR) làm đích CPP cá thể hóa trong chấn thương sọ não: phân tích CENTER-TBI",
+  "tac_gia": "Beqiri và cộng sự",
+  "nguon": "Critical Care",
+  "nam": 2023,
+  "chu_de": [
+   "Tự điều hòa và CPPopt"
+  ],
+  "ket_qua": "171 bệnh nhân thuộc nhánh dữ liệu độ phân giải cao của CENTER-TBI. LLR tính được ở 98,8% bệnh nhân; LLR trung bình 7 ngày trên 60 mmHg ở khoảng 48% bệnh nhân. Phần trăm thời gian CPP dưới LLR dự báo tử vong 6 tháng (AUC 0,73); thêm chỉ số này vào mô hình IMPACT nâng AUC từ 0,84 lên 0,88.",
+  "y_nghia": "Gần một nửa bệnh nhân cần CPP trên 60 mmHg để tránh dưới giới hạn tự điều hòa; ủng hộ nghiên cứu đích CPP cá thể hóa, động. LLR cần thêm kiểm định trước khi dùng làm đích lâm sàng.",
+  "link": "https://doi.org/10.1186/s13054-023-04485-8",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "stein-2023-tren-cppopt",
+  "ten": "Thời gian CPP trên CPPopt không liên quan kết cục kém cải thiện trong chấn thương sọ não",
+  "tac_gia": "Stein và cộng sự",
+  "nguon": "Intensive Care Medicine Experimental",
+  "nam": 2023,
+  "chu_de": [
+   "Tự điều hòa và CPPopt"
+  ],
+  "ket_qua": "103 bệnh nhân chấn thương sọ não trung bình – nặng (Winnipeg). Thời gian CPP dưới CPPopt liên quan không cải thiện kết cục từ tháng 1 đến tháng 6, trong khi thời gian CPP trên CPPopt liên quan cải thiện (ví dụ ΔCPPopt theo PAx > 10 mmHg: AUC 0,675).",
+  "y_nghia": "Ủng hộ quan điểm tránh CPP thấp hơn CPPopt; CPP cao hơn CPPopt dường như không gây hại. Cỡ mẫu nhỏ, một trung tâm, ý nghĩa thống kê chưa nhất quán.",
+  "link": "https://doi.org/10.1186/s40635-023-00579-3",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "liu-2023-rso2-nhi-tim",
+  "ten": "Tối ưu bão hòa oxy não vùng trong mổ tim trẻ nhũ nhi và mê sảng sau mổ",
+  "tac_gia": "Liu và cộng sự",
+  "nguon": "Annals of Thoracic and Cardiovascular Surgery",
+  "nam": 2023,
+  "chu_de": [
+   "Oxy mô não",
+   "Nhi khoa"
+  ],
+  "ket_qua": "Hồi cứu 61 trẻ nhũ nhi mổ tim bẩm sinh có tụt rScO2 ≥ 10% so với nền. Nhóm được xử trí khi tụt có tỷ lệ mê sảng sau mổ 25,0% so với 55,2% (p = 0,020), thời gian tụt ngắn hơn (4,5 so với 6,8 phút), thở máy ngắn hơn (4,2 so với 5,0 ngày) và nằm ICU tim ngắn hơn (8,2 so với 9,1 ngày). Xử trí phục hồi rScO2 ở 78,1% trường hợp.",
+  "y_nghia": "Chủ động xử trí tụt bão hòa oxy não trong mổ tim trẻ nhỏ gắn với ít mê sảng và kết cục ngắn hạn tốt hơn. Hồi cứu, một trung tâm, cần nghiên cứu tiến cứu.",
+  "link": "https://doi.org/10.5761/atcs.oa.23-00057",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "barrit-2023-immm-bien-chung",
+  "ten": "Biến chứng của theo dõi đa phương thức trong sọ ở hồi sức thần kinh: tổng quan hệ thống và phân tích gộp",
+  "tac_gia": "Barrit và cộng sự",
+  "nguon": "Neurocritical Care",
+  "nam": 2023,
+  "chu_de": [
+   "Áp lực nội sọ",
+   "Oxy mô não"
+  ],
+  "ket_qua": "22 nghiên cứu, 1.206 bệnh nhân, 1.434 lần đặt đầu dò đa phương thức (ICP, PbtO2, vi thẩm phân), phần lớn qua bolt. Tỷ lệ gộp: xuất huyết sau đặt 4% (xuất huyết có ý nghĩa lâm sàng 1%), đặt sai vị trí 6%, nhiễm khuẩn thần kinh trung ương 0,43%.",
+  "y_nghia": "Theo dõi đa phương thức trong sọ có độ an toàn tương đương các thiết bị nội sọ thường dùng. Định nghĩa biến chứng giữa các nghiên cứu khác nhau, cần báo cáo theo chuẩn thống nhất.",
+  "link": "https://doi.org/10.1007/s12028-023-01885-0",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "rakkar-2023-nhi-pbto2",
+  "ten": "Diễn biến oxy mô não và oxy hệ thống liên quan tử vong sau chấn thương sọ não nặng ở trẻ em",
+  "tac_gia": "Rakkar và cộng sự",
+  "nguon": "Neurocritical Care",
+  "nam": 2023,
+  "chu_de": [
+   "Oxy mô não",
+   "Nhi khoa"
+  ],
+  "ket_qua": "Hồi cứu 138 trẻ có theo dõi ICP, trong đó 71 có PbtO2; tử vong 18%. Trẻ tử vong có PbtO2 thấp hơn ở ngày 1 và ngày 3–5. Ngưỡng phân biệt tối ưu: PbtO2 30 mmHg và tỷ số PbtO2/PaO2 0,12; PbtO2 < 30 mmHg, PaO2 ≥ 300 mmHg và PbtO2/PaO2 < 0,12 liên quan tử vong.",
+  "y_nghia": "Gợi ý ở trẻ em có thể cần ngưỡng PbtO2 cao hơn khuyến cáo hiện tại, đồng thời tránh tăng oxy máu quá mức. Phân tích đơn biến, hồi cứu một trung tâm.",
+  "link": "https://doi.org/10.1007/s12028-022-01602-3",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "vasile-2023-clearsight-mo-lay-thai",
+  "ten": "Theo dõi không xâm lấn trong mổ lấy thai: tỷ lệ tụt huyết áp và ảnh hưởng lên trẻ sơ sinh",
+  "tac_gia": "Vasile và cộng sự",
+  "nguon": "Journal of Clinical Medicine",
+  "nam": 2023,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "Thuần tập tiến cứu 145 sản phụ nguy cơ (nghiệm pháp thay đổi tư thế dương tính) mổ lấy thai dưới gây tê tủy sống, theo dõi ClearSight/EV1000. Tụt MAP < 65 mmHg gặp ở 54,5% và < 60 mmHg ở 42,1%; toan nặng sơ sinh 1,4%; Apgar ≥ 9 ở 95,9% tại phút 1 và 100% tại phút 5.",
+  "y_nghia": "Theo dõi liên tục không xâm lấn phát hiện sớm tụt huyết áp mẹ và cho phép xử trí kịp thời, với kết cục sơ sinh tốt. Quan sát, không có nhóm chứng.",
+  "link": "https://doi.org/10.3390/jcm12237295",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "tl013",
   "ten": "Tự điều hòa áp lực não trong tổn thương não: tổng quan về theo dõi, điều trị và hướng phát triển",
   "tac_gia": "Svedung Wettervik và cộng sự",
@@ -987,6 +1168,57 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "frassanito-2022-hpi-clearsight",
+  "ten": "HPI với sóng huyết áp liên tục không xâm lấn (ClearSight) trong mổ ung thư phụ khoa",
+  "tac_gia": "Frassanito và cộng sự",
+  "nguon": "Journal of Clinical Monitoring and Computing",
+  "nam": 2022,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "Phân tích hồi cứu 28 bệnh nhân mổ ung thư phụ khoa lớn. HPI không xâm lấn dự báo tụt huyết áp trước 5 phút với AUC 0,93 (độ nhạy 0,86, độ đặc hiệu 0,86), trước 10 phút AUC 0,90 và trước 15 phút AUC 0,95; thay đổi MAP đơn thuần dự báo kém (AUC 0,55–0,62).",
+  "y_nghia": "HPI từ vòng bít ngón tay cho dự báo tụt huyết áp chính xác theo thời gian thực. Cỡ mẫu nhỏ, hồi cứu một trung tâm, chưa đánh giá kết cục lâm sàng.",
+  "link": "https://doi.org/10.1007/s10877-021-00763-4",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "lorente-2022-gdht-gay-co-xuong-dui",
+  "ten": "Điều trị huyết động theo đích bằng theo dõi không xâm lấn ở người cao tuổi gãy cổ xương đùi",
+  "tac_gia": "Lorente và cộng sự",
+  "nguon": "Perioperative Medicine",
+  "nam": 2022,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "Nghiên cứu can thiệp không ngẫu nhiên, 551 bệnh nhân > 64 tuổi (279 can thiệp theo thể tích nhát bóp đo bằng ClearSight/EV1000, 272 chứng lịch sử). Nhóm can thiệp ít mất ổn định huyết động trong mổ (28,0% so với 37,5%), ít biến chứng tim mạch (7,2% so với 18,8%), hô hấp (3,6% so với 15,1%), nhiễm khuẩn (3,9% so với 21%), nằm viện ngắn hơn (8 so với 11 ngày) và sống 1 năm cao hơn (HR hiệu chỉnh 0,61).",
+  "y_nghia": "Điều trị theo đích với theo dõi không xâm lấn gắn với ít biến chứng và sống sót tốt hơn ở người cao tuổi gãy xương đùi. Nhóm can thiệp có nhiều biến chứng thận hơn; thiết kế chứng lịch sử hạn chế suy luận nhân quả.",
+  "link": "https://doi.org/10.1186/s13741-022-00277-w",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "koo-2022-hpi-cot-song",
+  "ten": "HPI giúp giảm mất máu trong mổ hàn xương cột sống thắt lưng có hạ huyết áp chỉ huy: thử nghiệm ngẫu nhiên",
+  "tac_gia": "Koo và cộng sự",
+  "nguon": "Journal of Clinical Medicine",
+  "nam": 2022,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "68 bệnh nhân mổ hàn xương cột sống thắt lưng dưới hạ huyết áp chỉ huy (35 có HPI, 33 không). Mất máu trong mổ 299,3 so với 532 mL (p = 0,001); truyền hồng cầu sau mổ 2,9% so với 27,3% (p = 0,021); mức giảm hemoglobin ngày 1 sau mổ 1,2 so với 2,6 g/dL. Lượng thuốc vận mạch và dịch không khác biệt.",
+  "y_nghia": "Thông tin huyết động kịp thời từ HPI giúp kiểm soát hạ huyết áp chỉ huy an toàn hơn, giảm mất máu và truyền máu. Một trung tâm, cỡ mẫu nhỏ, chưa mù hoàn toàn.",
+  "link": "https://doi.org/10.3390/jcm11164646",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "tl022",
   "ten": "Đồng thuận Delphi về tự điều hòa não trong chấn thương sọ não nặng",
   "tac_gia": "Depreitere và cộng sự",
@@ -1148,6 +1380,71 @@ window.CATRUC_NGHIEN_CUU = [
   "ket_qua": "108 bệnh nhân hôn mê sau ngừng tim ngoại viện theo dõi NIRS 48 giờ. 70% có rối loạn phản ứng mạch não (TOx > 0), liên quan tăng huyết áp mạn (OR 2,95). Nhóm kết cục xấu có giới hạn trên MAP thấp hơn (90,5 so với 94,7 mmHg) và khoảng MAP duy trì tự điều hòa hẹp hơn (19 so với 28 mmHg) trong 12 giờ đầu; NfL cao hơn ở nhóm rối loạn (43,0 so với 20,4 pg/mL).",
   "y_nghia": "Theo dõi NIRS phát hiện rối loạn tự điều hòa thường gặp sau ngừng tim, gắn với kết cục thần kinh xấu và tổn thương sợi trục; gợi ý cá thể hóa đích huyết áp. Phân tích quan sát, chỉ tạo giả thuyết.",
   "link": "https://doi.org/10.1186/s13054-021-03764-6",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "fan-2021-prx-dci",
+  "ten": "Giảm tưới máu đánh giá bằng PRx liên quan thiếu máu não muộn sau xuất huyết dưới nhện",
+  "tac_gia": "Fan và cộng sự",
+  "nguon": "Chinese Neurosurgical Journal",
+  "nam": 2021,
+  "chu_de": [
+   "Tự điều hòa và CPPopt"
+  ],
+  "ket_qua": "Hồi cứu 52 bệnh nhân xuất huyết dưới nhện có tính CPPopt. Phần trăm thời gian CPP thấp hơn CPPopt trên 10 mmHg là 22,28% ở nhóm thiếu máu não muộn so với 5,90% ở nhóm chứng (p < 0,001), AUC dự báo 0,909; thời gian giảm tưới máu (PRx > 0,3 kèm CPP dưới CPPopt) 29,23% so với 10,66%. Cả hai chỉ số liên quan độc lập với kết cục xấu 3 tháng.",
+  "y_nghia": "Thời gian CPP thấp hơn CPPopt có thể giúp nhận diện sớm nguy cơ thiếu máu não muộn. Cỡ mẫu nhỏ, thăm dò; cần xác nhận tiến cứu.",
+  "link": "https://doi.org/10.1186/s41016-021-00231-7",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "chow-2021-pac-meta",
+  "ten": "Catheter động mạch phổi ở bệnh nhân sốc tim: tổng quan hệ thống và phân tích gộp",
+  "tac_gia": "Chow và cộng sự",
+  "nguon": "Canadian Journal of Anesthesia",
+  "nam": 2021,
+  "chu_de": [
+   "Huyết động"
+  ],
+  "ket_qua": "19 nghiên cứu quan sát, khoảng 2,7 triệu bệnh nhân sốc tim. Sau hiệu chỉnh, dùng catheter động mạch phổi liên quan giảm tử vong ở thời điểm theo dõi dài nhất (RR 0,72; KTC 95% 0,60–0,87); tử vong 30 ngày chưa khác biệt có ý nghĩa; nằm viện dài hơn 3,5 ngày.",
+  "y_nghia": "Bằng chứng quan sát gợi ý cân nhắc catheter động mạch phổi để đánh giá huyết động trong sốc tim. Chất lượng bằng chứng rất thấp, dị biệt lớn; cần thử nghiệm ngẫu nhiên.",
+  "link": "https://doi.org/10.1007/s12630-021-02083-2",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "wettervik-2021-sah-icp-prx",
+  "ten": "Diễn biến ICP, CPP, PRx và CPPopt theo thời gian trong xuất huyết dưới nhện độ nặng cao và liên quan kết cục",
+  "tac_gia": "Svedung Wettervik và cộng sự",
+  "nguon": "Neurocritical Care",
+  "nam": 2021,
+  "chu_de": [
+   "Áp lực nội sọ",
+   "Tự điều hòa và CPPopt"
+  ],
+  "ket_qua": "242 bệnh nhân theo dõi ICP/CPP suốt 10 ngày đầu (Uppsala). Ngày 1–3, thời gian ICP > 20 mmHg cao hơn ở nhóm kết cục xấu (6% so với 3%) và liên quan độc lập kết cục; giai đoạn co thắt muộn, PRx trung bình 0,22 so với 0,15 và thời gian CPP < 90 mmHg nhiều hơn ở nhóm xấu. Lệch CPP khỏi CPPopt không liên quan kết cục trong nhóm này.",
+  "y_nghia": "Tránh tăng ICP sớm và duy trì CPP cao hơn (trên 70 mmHg) trong giai đoạn co thắt mạch, khi tự điều hòa suy giảm nhất, có thể cải thiện kết cục. Hồi cứu, chưa hiệu chỉnh đa so sánh.",
+  "link": "https://doi.org/10.1007/s12028-020-01162-4",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "vanderven-2021-hpi-icu",
+  "ten": "Hiệu năng thuật toán học máy dự báo tụt huyết áp ở bệnh nhân COVID-19 thở máy tại ICU",
+  "tac_gia": "van der Ven và cộng sự",
+  "nguon": "Journal of Clinical Monitoring and Computing",
+  "nam": 2021,
+  "chu_de": [
+   "Huyết động"
+  ],
+  "ket_qua": "41 bệnh nhân COVID-19 thở máy có catheter động mạch quay tại Amsterdam UMC. HPI dự báo tụt huyết áp với AUC 0,95; ngưỡng 90: độ nhạy 0,91, độ đặc hiệu 0,87, thời gian cảnh báo trung vị 3,93 phút; ngưỡng 85: độ nhạy 0,92, độ đặc hiệu 0,83. 93% bệnh nhân có ít nhất một đợt tụt huyết áp.",
+  "y_nghia": "Kiểm định ngoài đầu tiên của HPI ở ICU cho thấy khả năng phân biệt rất tốt. Cỡ mẫu nhỏ, một trung tâm, Edwards tài trợ một phần; chưa kiểm chứng can thiệp theo HPI ở ICU.",
+  "link": "https://doi.org/10.1007/s10877-021-00778-x",
   "viet_nam": false,
   "nhap": false,
   "ai": true
@@ -1351,6 +1648,23 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "maheshwari-2020-hpi-khong-xam-lan",
+  "ten": "Hiệu năng của HPI với sóng huyết áp không xâm lấn ở bệnh nhân mổ ngoài tim",
+  "tac_gia": "Maheshwari và cộng sự",
+  "nguon": "Journal of Clinical Monitoring and Computing",
+  "nam": 2020,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "Phân tích thứ cấp thử nghiệm ngẫu nhiên, 305 bệnh nhân ASA III–IV có sóng huyết áp từ vòng bít ngón tay ClearSight. Dự báo tụt huyết áp trước 5 phút: độ nhạy và độ đặc hiệu 0,86 (AUC 0,93); trước 10 phút 0,83 (AUC 0,90); trước 15 phút 0,75 (AUC 0,84). Giá trị dự báo dương ở ngưỡng 85 là 0,83; HPI 80–89 cảnh báo trước trung vị 6,0 phút.",
+  "y_nghia": "HPI tính từ sóng huyết áp không xâm lấn dự báo tụt huyết áp khá tốt, mở rộng ứng dụng cho bệnh nhân không đặt catheter động mạch. Độ chính xác thấp hơn đôi chút so với sóng xâm lấn; phân tích hậu kiểm, do Edwards tài trợ.",
+  "link": "https://doi.org/10.1007/s10877-020-00463-5",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "tl041",
   "ten": "SIBICC: thuật toán điều trị khi chỉ theo dõi ICP",
   "tac_gia": "Hawryluk và cộng sự",
@@ -1382,6 +1696,54 @@ window.CATRUC_NGHIEN_CUU = [
   "nhap": false,
   "ai": true,
   "nam": 2019
+ },
+ {
+  "id": "volovici-2019-evd-nhu-mo",
+  "ten": "Dẫn lưu não thất so với catheter nhu mô trong điều trị chấn thương sọ não dựa trên theo dõi ICP: phân tích gộp",
+  "tac_gia": "Volovici và cộng sự",
+  "nguon": "Journal of Neurotrauma",
+  "nam": 2019,
+  "chu_de": [
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "6 nghiên cứu (1 thử nghiệm ngẫu nhiên, 5 thuần tập). Tử vong và kết cục chức năng không khác biệt giữa hai phương pháp (tử vong RR 0,90); dẫn lưu não thất có nhiều biến chứng hơn (RR 2,56; KTC 95% 1,17–5,61), chủ yếu nhiễm khuẩn như viêm màng não.",
+  "y_nghia": "Catheter đo ICP trong nhu mô cho kết cục tương đương với ít biến chứng nhiễm khuẩn hơn dẫn lưu não thất. Chất lượng nghiên cứu gốc thấp.",
+  "link": "https://doi.org/10.1089/neu.2018.6086",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "zeiler-2019-wicp",
+  "ten": "ICP hiệu chỉnh theo dự trữ bù trừ (wICP) so với ICP trong liên quan kết cục chấn thương sọ não: kiểm định CENTER-TBI",
+  "tac_gia": "Zeiler và cộng sự",
+  "nguon": "Acta Neurochirurgica",
+  "nam": 2019,
+  "chu_de": [
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "196 bệnh nhân từ 21 trung tâm châu Âu. wICP = (1 − RAP) × ICP. AUC phân biệt sống/tử vong: wICP 0,712 so với ICP trung bình 0,642; phân biệt kết cục thuận lợi/không thuận lợi: 0,627 so với 0,495 (khác biệt có ý nghĩa, p = 0,002).",
+  "y_nghia": "Kết hợp chỉ số dự trữ bù trừ RAP với ICP cho thông tin tiên lượng tốt hơn ICP đơn thuần. Phân tích đơn biến, còn mang tính thử nghiệm.",
+  "link": "https://doi.org/10.1007/s00701-019-03915-3",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "banos-2019-ptel",
+  "ten": "Theo dõi áp lực nội sọ không dây: loạt ca lâm sàng",
+  "tac_gia": "Banos và cộng sự",
+  "nguon": "Hospital Chronicles",
+  "nam": 2019,
+  "chu_de": [
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "6 bệnh nhân cấy Neurovent-P-tel, tổng 890 giờ ghi. Tăng ICP được xác nhận ở 4/6 (3 được đặt shunt), loại trừ ở 2/6 nghi tăng áp lực nội sọ lành tính. Mọi bệnh nhân tăng ICP đều có đợt tăng về đêm (3–6 giờ sáng, > 25 mmHg). Không có trục trặc kỹ thuật; 1 ca phù quanh catheter không triệu chứng, 1 ca co giật sau rút bolt.",
+  "y_nghia": "Ghi ICP dài hạn không dây giúp xác định chẩn đoán và hướng dẫn điều trị ở bệnh nhân chọn lọc; phát hiện được tăng ICP về đêm mà đo ngắn hạn dễ bỏ sót. Loạt ca rất nhỏ.",
+  "link": "https://core.ac.uk/download/287224103.pdf",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
  },
  {
   "id": "tl007",
@@ -1466,6 +1828,23 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "juri-2018-clearsight-mo-lay-thai",
+  "ten": "Theo dõi huyết áp liên tục không xâm lấn và tụt huyết áp mẹ khi mổ lấy thai: thử nghiệm ngẫu nhiên",
+  "tac_gia": "Juri và cộng sự",
+  "nguon": "Journal of Anesthesia",
+  "nam": 2018,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "40 sản phụ mổ lấy thai dưới gây tê tủy sống, quản lý huyết áp cùng phác đồ theo ClearSight hoặc máy đo dao động. Tụt huyết áp từ khởi tê đến lấy thai 0% so với 45% (p < 0,001); đến hết mổ 20% so với 50%; buồn nôn trong mổ 10% so với 45%. Sai số trung bình của ClearSight −4,3 ± 11,7 mmHg, độ đồng thuận xu hướng khoảng 95%.",
+  "y_nghia": "ClearSight có độ chính xác và khả năng theo xu hướng chấp nhận được trong mổ lấy thai, giúp giảm tụt huyết áp và buồn nôn ở mẹ. Cỡ mẫu nhỏ.",
+  "link": "https://doi.org/10.1007/s00540-018-2560-2",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "tl023",
   "ten": "Cá thể hóa ngưỡng CPP bằng giới hạn tự điều hòa ước tính",
   "tac_gia": "Donnelly và cộng sự",
@@ -1542,6 +1921,39 @@ window.CATRUC_NGHIEN_CUU = [
   "ket_qua": "10 ICU tại Mỹ, 119 bệnh nhân: 62 điều trị theo ICP đơn thuần, 57 theo ICP + PbtO2. Tỷ lệ thời gian PbtO2 < 20 mmHg giảm từ 0,44 xuống 0,15 (p < 0,0001); gánh nặng thiếu oxy mô não giảm 77%. Tử vong 6 tháng 34% so với 25%, tỷ lệ GOS-E thuận lợi cao hơn 11 điểm phần trăm (chưa có ý nghĩa thống kê). Không có xuất huyết hay nhiễm khuẩn liên quan đầu dò.",
   "y_nghia": "Điều trị theo PbtO2 an toàn, khả thi và giảm rõ thiếu oxy mô não; xu hướng kết cục tốt hơn là cơ sở cho thử nghiệm pha III. Nghiên cứu không đủ cỡ mẫu để đánh giá hiệu quả lâm sàng.",
   "link": "https://doi.org/10.1097/CCM.0000000000002619",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "weinberg-2017-gdft-whipple",
+  "ten": "Thuật toán tối ưu dịch hạn chế theo cung lượng tim cải thiện kết cục sau mổ cắt khối tá tụy: thử nghiệm ngẫu nhiên đa trung tâm",
+  "tac_gia": "Weinberg và cộng sự",
+  "nguon": "PLoS ONE",
+  "nam": 2017,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "52 bệnh nhân tại 4 bệnh viện, nhóm can thiệp bù dịch theo chỉ số tim và SVV trên EV1000/FloTrac. Thời gian nằm viện trung vị 9,5 so với 12,5 ngày (p = 0,002); tổng số biến chứng 44 so với 92 (IRR 0,41); truyền máu 0 so với 9 bệnh nhân; lượng dịch trong mổ 2.050 so với 4.088 mL.",
+  "y_nghia": "Bù dịch \"chính xác\" theo cung lượng tim giúp tránh cả thiếu và thừa dịch, rút ngắn nằm viện sau mổ Whipple. Tỷ lệ bệnh nhân có biến chứng không khác biệt có ý nghĩa; cần nghiên cứu lớn hơn.",
+  "link": "https://doi.org/10.1371/journal.pone.0183313",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "picetti-2017-icp-sau-mo-so",
+  "ten": "Theo dõi ICP sau mở sọ giải ép nguyên phát trong chấn thương sọ não",
+  "tac_gia": "Picetti và cộng sự",
+  "nguon": "Acta Neurochirurgica",
+  "nam": 2017,
+  "chu_de": [
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "34 bệnh nhân theo dõi ICP sau mở sọ giải ép nguyên phát, tổng 308 ngày theo dõi. Tăng áp lực nội sọ xảy ra ở 76,5% bệnh nhân và CPP < 60 mmHg ở 64,7%; GOS liên quan với ICP trung bình sau giải ép và CPP tối thiểu (p < 0,04). Tăng ICP dai dẳng được xử trí bằng hôn mê barbiturate, dẫn lưu não thất, mở rộng cửa sổ sọ hoặc lấy máu tụ mới.",
+  "y_nghia": "Tăng ICP và CPP thấp vẫn thường gặp sau mở sọ giải ép và gắn với kết cục xấu; theo dõi ICP giúp hướng dẫn điều trị tiếp. Hồi cứu, cỡ mẫu nhỏ.",
+  "link": "https://www.springermedicine.com/intracranial-pressure-monitoring-after-primary-decompressive-cra/21270378",
   "viet_nam": false,
   "nhap": false,
   "ai": true
@@ -1629,6 +2041,23 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "ruf-2015-nirs-than-nhi",
+  "ten": "NIRS thận trong mổ phát hiện sớm tổn thương thận cấp ở trẻ nhũ nhi mổ tim có chạy tuần hoàn ngoài cơ thể",
+  "tac_gia": "Ruf và cộng sự",
+  "nguon": "Critical Care",
+  "nam": 2015,
+  "chu_de": [
+   "Oxy mô não",
+   "Nhi khoa"
+  ],
+  "ket_qua": "59 trẻ dưới 12 tháng, 48% có tổn thương thận cấp. Điểm thời gian – mức NIRS thận dưới 65% trong mổ: trung vị 598 so với 154 phút·% (p = 0,01); điểm giảm 25% so với nền: 131 so với 0 phút·% (p = 0,001), độ nhạy 67%, độ đặc hiệu 76%. NGAL nước tiểu và huyết tương không khác biệt; cystatin C chỉ tăng ở 24 giờ.",
+  "y_nghia": "NIRS thận bắt đầu từ trong mổ có thể phát hiện tổn hại huyết động và dự báo tổn thương thận sớm hơn chất chỉ điểm sinh học. Ngưỡng cần kiểm định ở nhóm lớn hơn.",
+  "link": "https://doi.org/10.1186/s13054-015-0760-9",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "diedler-2014-ich",
   "ten": "CPP tối ưu ở bệnh nhân chảy máu não: loạt ca quan sát",
   "tac_gia": "Diedler và cộng sự",
@@ -1658,6 +2087,38 @@ window.CATRUC_NGHIEN_CUU = [
   "ket_qua": "Đồng thuận đa chuyên ngành theo GRADE. Khuyến cáo mạnh: theo dõi ICP và CPP như một phần của chăm sóc theo phác đồ ở bệnh nhân có nguy cơ tăng ICP; theo dõi oxy não (PbtO2 hoặc SjvO2) ở bệnh nhân có hoặc có nguy cơ thiếu máu, thiếu oxy não. Ngưỡng PbtO2 < 20 mmHg có thể dùng để bắt đầu điều trị; theo dõi tự điều hòa liên tục tại giường đã khả thi; CPPopt có thể giúp cá thể hóa CPP.",
   "y_nghia": "Văn bản nền tảng cho theo dõi đa phương thức; không dùng ICP đơn độc để tiên lượng.",
   "link": "https://doi.org/10.1007/s12028-014-0077-6",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "lilja-2014-ptel",
+  "ten": "Kinh nghiệm lâm sàng với theo dõi ICP không dây tại một trung tâm phẫu thuật thần kinh Đan Mạch",
+  "tac_gia": "Lilja và cộng sự",
+  "nguon": "Clinical Neurology and Neurosurgery",
+  "nam": 2014,
+  "chu_de": [
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "21 bệnh nhân cấy Neurovent-P-tel (não úng thủy, tăng áp lực nội sọ vô căn, não úng thủy áp lực bình thường). Thời gian lưu cảm biến trung vị 248 ngày; 86 lần ghi đo, trong đó 29 lần dẫn tới mổ chỉnh shunt, 30 lần điều chỉnh acetazolamide hoặc van lập trình, 20 lần không cần can thiệp. Không có biến chứng phẫu thuật ngoài 2 ca nhiễm khuẩn vết mổ muộn.",
+  "y_nghia": "Theo dõi ICP không dây hữu ích ở bệnh nhân rối loạn lưu thông dịch não tủy phức tạp, giúp chỉnh van và phát hiện trục trặc shunt tái diễn. Loạt ca hồi cứu.",
+  "link": "https://test01.ku.dk/:obvius/pureproxy/3974268/en/publications/clinical-experience-with-telemetric-intracranial-pressure-monitor",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "kim-2014-icp-sau-dc",
+  "ten": "Ý nghĩa của theo dõi ICP sau mở sọ giải ép sớm ở chấn thương sọ não nặng",
+  "tac_gia": "Kim và cộng sự",
+  "nguon": "Journal of Korean Neurosurgical Society",
+  "nam": 2014,
+  "chu_de": [
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "Hồi cứu 78 bệnh nhân chấn thương sọ não nặng được mở sọ giải ép sớm: 25 có theo dõi ICP, 53 không. Tử vong 2 tuần 24,0% so với 50,9% (p = 0,025); sau hiệu chỉnh giới, GCS và đồng tử, theo dõi ICP liên quan giảm tử vong (OR 0,22; KTC 95% 0,059–0,790).",
+  "y_nghia": "Theo dõi ICP kết hợp điều trị sau mở sọ giải ép sớm gắn với tử vong ngắn hạn thấp hơn. Cỡ mẫu nhỏ, hồi cứu; cần thử nghiệm ngẫu nhiên và kết cục chức năng dài hạn.",
+  "link": "https://doi.org/10.3340/jkns.2014.55.1.26",
   "viet_nam": false,
   "nhap": false,
   "ai": true
