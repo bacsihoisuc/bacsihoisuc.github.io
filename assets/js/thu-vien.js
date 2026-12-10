@@ -12,7 +12,7 @@
       var s = document.createElement("span"); s.className = "tag" + (t === "Việt Nam" ? " vn" : ""); s.textContent = t; tags.appendChild(s);
     });
     el.querySelector("h3").textContent = p.ten;
-    el.querySelector(".src").textContent = p.tac_gia + " · " + p.nguon;
+    el.querySelector(".src").textContent = p.tac_gia + " · " + p.nguon + (p.nam && String(p.nguon).indexOf(String(p.nam)) < 0 ? ", " + p.nam : "");
     el.querySelector(".finding").textContent = p.ket_qua;
     el.querySelector(".meaning span").textContent = p.y_nghia;
     el.querySelector("a").href = p.link;
@@ -32,7 +32,17 @@
       var list = document.getElementById(opts.list), count = document.getElementById(opts.count);
       var chips = opts.chips && document.getElementById(opts.chips), input = opts.search && document.getElementById(opts.search);
       var params = new URLSearchParams(location.search);
-      var active = params.get("chu-de") || "Tất cả", q = "";
+      var active = params.get("chu-de") || "Tất cả", q = "", nam = "";
+      var yearSel = opts.years && document.getElementById(opts.years);
+      if (yearSel) {
+        yearSel.innerHTML = '<option value="">Mọi năm</option><option value="2024">2024–2026</option><option value="2020">2020–2023</option><option value="2010">2010–2019</option><option value="0">Trước 2010</option>';
+        yearSel.addEventListener("change", function () { nam = this.value; render(); });
+      }
+      function inYear(p) {
+        if (nam === "") return true;
+        var y = p.nam || 0, n = +nam;
+        if (n === 2024) return y >= 2024; if (n === 2020) return y >= 2020 && y < 2024; if (n === 2010) return y >= 2010 && y < 2020; return y < 2010;
+      }
       if (chips) {
         var topics = ["Tất cả", "Nghiên cứu Việt Nam"].concat((window.CATRUC_CHU_DE || []).filter(function (t) { return t !== "Guideline"; }));
         if (topics.indexOf(active) < 0) active = "Tất cả";
@@ -57,6 +67,7 @@
         var shown = data.filter(function (p) {
           if (active === "Nghiên cứu Việt Nam" && !p.viet_nam) return false;
           if (active !== "Tất cả" && active !== "Nghiên cứu Việt Nam" && p.chu_de.indexOf(active) < 0) return false;
+          if (!inYear(p)) return false;
           if (q && norm([p.ten, p.tac_gia, p.nguon, p.ket_qua, p.y_nghia, p.chu_de.join(" ")].join(" ")).indexOf(q) < 0) return false;
           return true;
         });

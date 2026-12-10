@@ -185,12 +185,14 @@ lib = """<main class="wrap">
   <div class="page-head">
     <span class="kicker">Thư viện nghiên cứu</span>
     <h1>Nghiên cứu dịch</h1>
-    <p class="lead">Tóm tắt tiếng Việt do đội ngũ Bác sĩ Hồi sức biên dịch: kết quả chính, ý nghĩa lâm sàng và link bài gốc.</p>
+    <p class="lead">Tóm tắt tiếng Việt các nghiên cứu về áp lực nội sọ, oxy mô não, tự điều hòa não, huyết động và gây mê: kết quả chính kèm số liệu, ý nghĩa lâm sàng và link bài gốc.</p>
   </div>
   <div class="toolbar">
     <label for="q" class="visually-hidden">Tìm kiếm</label>
     <input type="search" id="q" placeholder="Tìm theo tên bài, tác giả, từ khóa (ví dụ: CPPopt, HPI)">
+    <label class="visually-hidden" for="nam">Năm</label><select id="nam" class="year-sel"></select>
   </div>
+  <p class="lib-stats" id="lib-stats"></p>
   <div class="chips" id="chips" style="margin-bottom:12px"></div>
   <p class="byline" id="count" style="margin:4px 0 8px"></p>
   <div class="paper-list" id="list"></div>
@@ -198,7 +200,9 @@ lib = """<main class="wrap">
 </main>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  window.CatrucThuVien.mount({ list: "list", count: "count", chips: "chips", search: "q", filter: function (p) { return !(p.chu_de.length === 1 && p.chu_de[0] === "Guideline"); } });
+  window.CatrucThuVien.mount({ list: "list", count: "count", chips: "chips", search: "q", years: "nam", filter: function (p) { return !(p.chu_de.length === 1 && p.chu_de[0] === "Guideline"); } });
+  var all = window.CATRUC_NGHIEN_CUU || [];
+  document.getElementById("lib-stats").textContent = all.length + " tóm tắt tiếng Việt · " + all.filter(function (p) { return p.viet_nam; }).length + " nghiên cứu Việt Nam · " + all.filter(function (p) { return p.chu_de.indexOf("Guideline") >= 0; }).length + " guideline và đồng thuận";
 });
 </script>"""
 page("nghien-cuu/index.html", "thu-vien", "Nghiên cứu dịch", "Tóm tắt tiếng Việt các nghiên cứu về áp lực nội sọ, tự điều hòa não, oxy mô não, huyết động và gây mê.",
