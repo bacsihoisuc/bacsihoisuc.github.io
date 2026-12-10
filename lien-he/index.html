@@ -53,7 +53,8 @@
       </div>
       <label>Lời nhắn<textarea name="noi_dung" rows="5" maxlength="2500" placeholder="Bạn cần chúng tôi hỗ trợ điều gì?"></textarea></label>
       <label class="hp" aria-hidden="true">Để trống ô này<input name="website" tabindex="-1" autocomplete="off"></label>
-      <p class="byline">Thông tin chỉ dùng để liên hệ lại với bạn. Cần ít nhất điện thoại hoặc email.</p>
+      <label class="consent"><input type="checkbox" name="dong_y" value="co"> <span>Tôi đồng ý để Bác sĩ Hồi sức (VNMEDICA) dùng thông tin trên để liên hệ lại về nội dung tôi đã gửi, theo <a href="../chinh-sach/index.html" target="_blank">chính sách dữ liệu</a>.</span></label>
+      <p class="byline">Cần ít nhất điện thoại hoặc email.</p>
       <button class="btn btn-primary" type="submit">Gửi lời nhắn</button>
       <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
     </form>
@@ -86,10 +87,11 @@ document.addEventListener("DOMContentLoaded", function () {
   var f = document.getElementById("contact-form"), msg = document.getElementById("form-msg");
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var d = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) d[el.name] = el.value.trim(); });
+    var d = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name && el.type !== "checkbox") d[el.name] = el.value.trim(); });
     if (d.website) return;
     if (!d.ten) { msg.textContent = "Vui lòng nhập họ tên."; f.ten.focus(); return; }
     if (!d.dien_thoai && !d.email) { msg.textContent = "Vui lòng nhập điện thoại hoặc email để chúng tôi liên hệ lại."; f.dien_thoai.focus(); return; }
+    if (!f.dong_y.checked) { msg.textContent = "Vui lòng đánh dấu đồng ý để chúng tôi được liên hệ lại."; f.dong_y.focus(); return; }
     var btn = f.querySelector("button"); btn.disabled = true; msg.textContent = "Đang gửi…";
     window.BSHS_FS.createContact({ ten: d.ten, khoa: d.khoa, benh_vien: d.benh_vien, email: d.email, dien_thoai: d.dien_thoai,
       nhu_cau: d.nhu_cau, thiet_bi: d.thiet_bi, noi_dung: d.noi_dung, tao_luc: new Date(), trang_thai: "moi" })

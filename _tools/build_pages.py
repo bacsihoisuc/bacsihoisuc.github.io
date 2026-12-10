@@ -372,11 +372,16 @@ prod_over = """<main class="wrap">
 </main>"""
 page("san-pham/index.html", "san-pham", "Sản phẩm", "Thiết bị theo dõi thần kinh và huyết động: NeuroSmart logO, MPR2 logO, HemoSphere Alta.", prod_over, BASE)
 
-def product(slug, name, maker, art, art_cls, tagline, features, uses, related, sim):
+def product(slug, name, maker, art, art_cls, tagline, features, uses, related, sim, videos=()):
     feats = "".join(f'<div><span class="fnum">{i:02d}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d) in enumerate(features, 1))
     use_li = "".join(f"<li>{u}</li>" for u in uses)
     sim_btn = f'<a class="btn" style="background:#6ee7a8;color:#05221a" href="{{R}}simulator/{sim}/index.html">Thử trên simulator</a>' if sim else ""
     rel = ",".join(f'"{r}"' for r in related)
+    vb = ""
+    if videos:
+        vb = '<section class="page-block"><div class="sec-head"><h2>Video hướng dẫn chính thức</h2></div><div class="video-grid">' + "".join(
+            f'<a class="video-card" href="{u}" target="_blank" rel="noopener"><span class="kicker">{k}</span><span class="story-title">{t}</span><span class="byline">Mở trang gốc ↗</span></a>' for k, t, u in videos) + '</div><p class="byline" style="margin-top:10px"><a href="{R}video/index.html">Xem tất cả video →</a></p></section>'
+
     body = f"""<main class="wrap">
   <a class="back-link" href="../index.html">← Danh mục sản phẩm</a>
   <section class="prod-hero">
@@ -405,6 +410,7 @@ def product(slug, name, maker, art, art_cls, tagline, features, uses, related, s
     </aside>
   </section>
 
+  {{VIDEO_BLOCK}}
   <div class="cta-band page-block">
     <div style="display:grid;gap:6px"><h2>Cần tư vấn, báo giá hoặc demo?</h2><p style="color:var(--muted)">Trang này chỉ giới thiệu tính năng. Thông số chi tiết, cấu hình và báo giá, vui lòng liên hệ.</p></div>
     <a class="btn btn-primary" href="{{R}}lien-he/index.html">Liên hệ</a>
@@ -418,6 +424,7 @@ document.addEventListener("DOMContentLoaded", function () {{
     .map(function (p) {{ return '<a class="list-item" href="' + window.CatrucUI.href("nghien-cuu/index.html#" + p.id) + '"><span class="story-title" style="font-size:1.05rem">' + window.CatrucUI.esc(p.ten) + '</span><span class="byline">' + window.CatrucUI.esc(p.nguon) + "</span></a>"; }}).join("");
 }});
 </script>"""
+    body = body.replace("{VIDEO_BLOCK}", vb)
     page(f"san-pham/{slug}/index.html", "san-pham", name, f"{name}: {tagline}", body, BASE + ["assets/data/nghien-cuu.js"])
 
 product("neurosmart-logo", "NeuroSmart logO", "RAUMEDIC · Theo dõi thần kinh", "dev-neurosmart", "",
@@ -457,7 +464,10 @@ product("hemosphere-alta", "HemoSphere Alta", "BD · Theo dõi huyết động",
   ["<strong>Gây mê phẫu thuật nguy cơ cao</strong><span>Phát hiện sớm nguy cơ tụt huyết áp trong mổ với HPI.</span>",
    "<strong>Hồi sức tích cực</strong><span>Đánh giá đáp ứng dịch, tối ưu huyết động theo đích.</span>",
    "<strong>Đào tạo</strong><span>Luyện đọc màn hình và xử trí trên simulator trước khi dùng thật.</span>"],
-  ["hype", "hype-2", "tl007", "tl038", "tl005"], "hemosphere")
+  ["hype", "hype-2", "tl007", "tl038", "tl005"], "hemosphere",
+  [("BD", "Giới thiệu nền tảng HemoSphere Alta", "https://www.bd.com/en-us/videos/understanding-hemosphere-alta-advanced-monitoring-platform-video"),
+   ("BD · HPI", "Cài đặt phần mềm Acumen HPI", "https://www.bd.com/en-us/videos/acumen-hypotension-prediction-index-hpi-software-on-hemosphere-alta-monitor-setup-video"),
+   ("Ca lâm sàng", "HPI: ca lâm sàng điều trị bằng thuốc vận mạch", "https://www.bd.com/en-us/videos/acumen-hypotension-prediction-index-hpi-software-case-study2")])
 
 # ---------------- Simulation ----------------
 sim = """<main class="wrap">
@@ -513,7 +523,8 @@ contact = """<main class="wrap">
       </div>
       <label>Lời nhắn<textarea name="noi_dung" rows="5" maxlength="2500" placeholder="Bạn cần chúng tôi hỗ trợ điều gì?"></textarea></label>
       <label class="hp" aria-hidden="true">Để trống ô này<input name="website" tabindex="-1" autocomplete="off"></label>
-      <p class="byline">Thông tin chỉ dùng để liên hệ lại với bạn. Cần ít nhất điện thoại hoặc email.</p>
+      <label class="consent"><input type="checkbox" name="dong_y" value="co"> <span>Tôi đồng ý để Bác sĩ Hồi sức (VNMEDICA) dùng thông tin trên để liên hệ lại về nội dung tôi đã gửi, theo <a href="{R}chinh-sach/index.html" target="_blank">chính sách dữ liệu</a>.</span></label>
+      <p class="byline">Cần ít nhất điện thoại hoặc email.</p>
       <button class="btn btn-primary" type="submit">Gửi lời nhắn</button>
       <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
     </form>
@@ -546,10 +557,11 @@ document.addEventListener("DOMContentLoaded", function () {
   var f = document.getElementById("contact-form"), msg = document.getElementById("form-msg");
   f.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var d = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name) d[el.name] = el.value.trim(); });
+    var d = {}; Array.prototype.forEach.call(f.elements, function (el) { if (el.name && el.type !== "checkbox") d[el.name] = el.value.trim(); });
     if (d.website) return;
     if (!d.ten) { msg.textContent = "Vui lòng nhập họ tên."; f.ten.focus(); return; }
     if (!d.dien_thoai && !d.email) { msg.textContent = "Vui lòng nhập điện thoại hoặc email để chúng tôi liên hệ lại."; f.dien_thoai.focus(); return; }
+    if (!f.dong_y.checked) { msg.textContent = "Vui lòng đánh dấu đồng ý để chúng tôi được liên hệ lại."; f.dong_y.focus(); return; }
     var btn = f.querySelector("button"); btn.disabled = true; msg.textContent = "Đang gửi…";
     window.BSHS_FS.createContact({ ten: d.ten, khoa: d.khoa, benh_vien: d.benh_vien, email: d.email, dien_thoai: d.dien_thoai,
       nhu_cau: d.nhu_cau, thiet_bi: d.thiet_bi, noi_dung: d.noi_dung, tao_luc: new Date(), trang_thai: "moi" })
@@ -560,6 +572,56 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>"""
 page("lien-he/index.html", "lien-he", "Liên hệ", "Liên hệ Bác sĩ Hồi sức: demo thiết bị, đào tạo bằng simulator, góp bài cho thư viện.", contact, BASE)
+
+# ---------------- Chính sách ----------------
+cs = """<main class="wrap">
+  <div class="page-head"><span class="kicker">Chính sách</span><h1>Chính sách dữ liệu và miễn trừ</h1>
+  <p class="lead">Bác sĩ Hồi sức tôn trọng dữ liệu cá nhân của bạn và minh bạch về nguồn gốc nội dung.</p></div>
+  <div class="prose">
+    <h2>Ai vận hành trang này</h2>
+    <p>Bác sĩ Hồi sức do VNMEDICA xây dựng. VNMEDICA là nhà phân phối thiết bị theo dõi thần kinh RAUMEDIC và theo dõi huyết động BD tại Việt Nam. Các trang sản phẩm giới thiệu thiết bị do VNMEDICA phân phối.</p>
+    <h2>Dữ liệu chúng tôi thu thập</h2>
+    <ul><li>Khi bạn gửi form Liên hệ: họ tên, khoa, bệnh viện, điện thoại, email, nội dung cần trao đổi và lời nhắn.</li>
+      <li>Chúng tôi không dùng cookie quảng cáo và không bán hay chia sẻ dữ liệu cho bên thứ ba vì mục đích thương mại.</li></ul>
+    <h2>Mục đích và thời gian lưu</h2>
+    <p>Thông tin chỉ dùng để liên hệ lại về nội dung bạn đã gửi (tư vấn, báo giá, demo, đào tạo, góp bài). Dữ liệu lưu trên hạ tầng Google Firebase, chỉ người được phân quyền trong đội ngũ mới xem được, và được lưu không quá 24 tháng kể từ lần liên hệ cuối, trừ khi bạn yêu cầu xóa sớm hơn.</p>
+    <h2>Quyền của bạn</h2>
+    <p>Theo Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân, bạn có quyền được biết, đồng ý, truy cập, chỉnh sửa, xóa và rút lại sự đồng ý. Gửi yêu cầu qua <a href="{R}lien-he/index.html">trang Liên hệ</a>, ghi rõ “Yêu cầu về dữ liệu”.</p>
+    <h2>Về nội dung chuyên môn</h2>
+    <ul><li>Nội dung dành cho cán bộ y tế, chỉ dùng để tham khảo và đào tạo, không thay thế phán đoán lâm sàng, quy trình của bệnh viện và hướng dẫn sử dụng của nhà sản xuất.</li>
+      <li>Tóm tắt nghiên cứu được biên soạn với hỗ trợ của Claude (AI) từ bài gốc, có ghi nguồn, đường dẫn bài gốc và hạn chế của nghiên cứu. Nếu phát hiện sai sót, vui lòng báo qua trang Liên hệ để chúng tôi sửa.</li>
+      <li>Simulator là mô phỏng phục vụ đào tạo, không dùng cho bệnh nhân.</li>
+      <li>Tên thương mại, nhãn hiệu thuộc về chủ sở hữu tương ứng. Hình trên trang là hình minh họa trừ khi ghi rõ là ảnh sản phẩm.</li></ul>
+  </div>
+</main>"""
+page("chinh-sach/index.html", "", "Chính sách dữ liệu và miễn trừ", "Chính sách dữ liệu cá nhân và miễn trừ trách nhiệm nội dung của Bác sĩ Hồi sức.", cs, BASE)
+
+# ---------------- Video ----------------
+VIDEOS = [
+ ("Huyết động · BD", "Giới thiệu nền tảng HemoSphere Alta", "Tính năng chính, ứng dụng lâm sàng và cách điều hướng màn hình.", "https://www.bd.com/en-us/videos/understanding-hemosphere-alta-advanced-monitoring-platform-video"),
+ ("Huyết động · BD", "Cài đặt phần mềm Acumen HPI trên HemoSphere Alta", "Hướng dẫn từng bước thiết lập chỉ số dự báo tụt huyết áp.", "https://www.bd.com/en-us/videos/acumen-hypotension-prediction-index-hpi-software-on-hemosphere-alta-monitor-setup-video"),
+ ("Ca lâm sàng · HPI", "HPI: ca lâm sàng điều trị bằng thuốc vận mạch", "Tình huống minh họa dùng thông tin HPI để quyết định thuốc vận mạch.", "https://www.bd.com/en-us/videos/acumen-hypotension-prediction-index-hpi-software-case-study2"),
+ ("Ca lâm sàng · HPI", "HPI: ca lâm sàng bù dịch", "Tình huống minh họa dùng thông tin HPI để hướng dẫn bolus dịch.", "https://www.bd.com/en-us/videos/acumen-hypotension-prediction-index-hpi-software-case-study3"),
+ ("Huyết động · BD", "Thông số huyết động từ sóng động mạch", "Các thông số dẫn xuất từ sóng huyết áp động mạch: HPI, Ea dyn, dP/dt.", "https://www.bd.com/en-us/videos/clinical-insights-arterial-based-hemodynamic-monitoring"),
+ ("Cài đặt · BD", "Cảm biến Acumen IQ trên HemoSphere Alta", "Lắp đặt, kết nối và cài đặt cảm biến Acumen IQ.", "https://www.bd.com/en-us/videos/setup-video-for-acumen-iq-sensor-on-hemosphere-alta-monitor"),
+ ("Cài đặt · BD", "Băng đo ngón tay không xâm lấn trên HemoSphere Alta", "Kết nối và cài đặt băng đo ngón tay.", "https://www.bd.com/en-us/videos/noninvasive-finger-cuff-with-hemosphere-alta-monitor-setup-video"),
+ ("Cài đặt · BD", "Cảm biến oxy mô ForeSight trên HemoSphere Alta", "Kết nối, cấu hình cảm biến ForeSight để theo dõi oxy mô.", "https://www.bd.com/en-us/videos/foresight-sensor-on-hemosphere-alta-monitor-setup-video"),
+ ("Cài đặt · BD", "Theo dõi SvO2 với catheter Swan-Ganz trên HemoSphere Alta", "Thiết lập theo dõi SvO2 bằng catheter động mạch phổi.", "https://www.bd.com/en-us/videos/svo2-monitoring-with-swan-ganz-catheter-and-hemosphere-alta-moni"),
+ ("Thần kinh · Podcast ESICM", "Practicalities of Neuromonitoring", "ESICM Talk: Chiara Robba bàn về chỉ định và công cụ theo dõi thần kinh ở bệnh nhân có và không có tổn thương não.", "https://player.captivate.fm/episode/59854545-ddc7-4345-b947-bcfa4156fc75"),
+ ("Thần kinh · Cambridge", "Theo dõi tự điều hòa sau chấn thương sọ não", "Trang giải thích PRx, Mx, ORx, TOx và CPPopt của nhóm phát triển phần mềm ICM+, Đại học Cambridge.", "https://icmplus.neurosurg.cam.ac.uk/home/applications/traumatic-brain-injury/traumatic-brain-injury/optimal-cerebral-perfusion-pressure-cppopt/"),
+]
+PLAY = '<span class="vc-play"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#6ee7a8"/></svg></span>'
+vcards = "".join(f'<a class="video-card" href="{u}" target="_blank" rel="noopener">{PLAY}<span class="kicker">{k}</span><span class="story-title">{t}</span><span class="story-sum">{d}</span><span class="byline">Mở trang gốc ↗</span></a>' for k, t, d, u in VIDEOS)
+vid = """<main class="wrap">
+  <div class="page-head"><span class="kicker k-simulation">Simulation</span><h1>Video &amp; webinar</h1>
+  <p class="lead">Video hướng dẫn chính thức của nhà sản xuất và tài nguyên học tập về theo dõi thần kinh, huyết động. Video phát trên trang gốc, phần lớn bằng tiếng Anh.</p></div>
+  <section class="sim-band" style="margin-bottom:28px"><div style="display:grid;gap:10px"><span class="kicker">Tự thao tác</span><h2>Muốn bấm thử thay vì xem?</h2>
+    <p>Simulator màn hình cảm ứng NeuroSmart logO và HemoSphere Alta có kịch bản lâm sàng và chế độ tự học.</p>
+    <div class="sim-links"><a class="g" href="{R}simulator/neurosmart/index.html">NeuroSmart logO ›</a><a class="r" href="{R}simulator/hemosphere/index.html">HemoSphere Alta ›</a></div></div></section>
+  <div class="video-grid">""" + vcards + """</div>
+  <p class="byline page-block">Bạn có video bài giảng, webinar muốn giới thiệu? <a href="{R}lien-he/index.html">Gửi cho Bác sĩ Hồi sức</a>.</p>
+</main>"""
+page("video/index.html", "simulator", "Video & webinar", "Video hướng dẫn chính thức HemoSphere Alta, HPI và tài nguyên học tập về theo dõi thần kinh, tự điều hòa não.", vid, BASE)
 
 # ---------------- Bài viết ----------------
 article = """<main class="wrap">

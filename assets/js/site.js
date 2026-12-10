@@ -12,6 +12,8 @@
     zalo: ""
   };
   window.CATRUC_LIEN_HE = LIEN_HE;
+  /* Dòng minh bạch mặc định ở chân trang; sửa trong Dashboard › Cài đặt (trường minh_bach) sẽ thay dòng này */
+  var MINH_BACH = "Bác sĩ Hồi sức do VNMEDICA, nhà phân phối thiết bị theo dõi thần kinh RAUMEDIC và theo dõi huyết động BD tại Việt Nam, xây dựng và biên soạn nội dung.";
 
   var NAV = [
     { id: "home", href: "index.html", label: "Trang chủ" },
@@ -40,7 +42,8 @@
       { href: "simulator/neurosmart/index.html", label: "NeuroSmart logO" },
       { href: "simulator/hemosphere/index.html", label: "HemoSphere Alta" },
       { sep: true },
-      { href: "simulator/index.html", label: "Tất cả simulator" }
+      { href: "simulator/index.html", label: "Tất cả simulator" },
+      { href: "video/index.html", label: "Video & webinar" }
     ] }
   ];
 
@@ -181,6 +184,8 @@
       '<a href="' + root + 'san-pham/mpr2-logo/index.html">MPR2 logO</a>' +
       '<a href="' + root + 'san-pham/hemosphere-alta/index.html">HemoSphere Alta</a></div>' +
       '<div class="f-col"><strong>Liên hệ</strong>' + contactLines + "</div>" +
-      "</div>";
+      "</div>" +
+      '<div class="wrap f-legal"><p id="f-minh-bach">' + esc(MINH_BACH) + '</p><p>Thông tin trên trang dành cho cán bộ y tế. Tóm tắt nghiên cứu được biên soạn với hỗ trợ của Claude (AI), có nguồn và hạn chế đi kèm; tên thương mại thuộc về nhà sản xuất. <a href="' + root + 'chinh-sach/index.html">Chính sách dữ liệu và miễn trừ</a></p></div>';
+    if (window.BSHS_FS && window.BSHS_FS.chung) window.BSHS_FS.chung().then(function (c) { if (c && c.minh_bach) document.getElementById("f-minh-bach").textContent = c.minh_bach; });
   }
 })();
