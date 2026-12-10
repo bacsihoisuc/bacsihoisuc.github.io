@@ -651,3 +651,77 @@ bai("purins-2014-pto-vi-tham-phan", "Oxy mô não và kiểu chuyển hóa não 
     "23 bệnh nhân chấn thương sọ não nặng tại Uppsala theo dõi bằng đầu dò Neurovent-PTO (ICP, PbtO2, nhiệt độ) kèm vi thẩm phân, trung bình 199 giờ. Khi PbtO2 < 5 mmHg, đáp ứng chuyển hóa khác nhau theo loại tổn thương và vị trí đầu dò: glutamate tăng rõ nhất ở tổn thương sợi trục lan tỏa (78,2 µmol/L); PbtO2 < 10 mmHg chiếm khoảng 5,8–11,4% số mẫu tùy nhóm.",
     "Theo dõi PbtO2 bổ sung thông tin quan trọng cho ICP và CPP, và bổ trợ chứ không thay thế vi thẩm phân. Cỡ mẫu nhỏ, chưa phân tích đa biến.",
     "https://doi.org/10.3389/fneur.2014.00064")
+
+# ---------- Đợt 16: liều áp lực – thời gian, ngưỡng ICP, ECMO ----------
+bai("guiza-2015-icp-thoi-gian", "Trực quan hóa gánh nặng áp lực – thời gian của tăng áp lực nội sọ ở người lớn và trẻ em chấn thương sọ não",
+    "Güiza và cộng sự", "Intensive Care Medicine", 2015, ["Áp lực nội sọ", "Tự điều hòa và CPPopt", "Nhi khoa"],
+    "261 người lớn và 99 trẻ em (dữ liệu từng phút, nhiều trung tâm châu Âu). Ranh giới giữa đợt ICP gắn với kết cục xấu có dạng gần hàm mũ: ở người lớn, ICP 15, 20, 25, 30 mmHg trở nên bất lợi sau lần lượt 223, 37, 12 và 8 phút; ở trẻ em, ICP 15 và 20 mmHg bất lợi sau 48 và 8 phút. Khi tự điều hòa còn, đợt ICP > 20 mmHg được dung nạp khoảng 233 phút so với 19 phút khi tự điều hòa suy giảm.",
+    "ICP càng cao thì thời gian an toàn càng ngắn; trẻ em tổn thương ở ngưỡng thấp hơn, và tự điều hòa quyết định khả năng chịu đựng ICP cao. Nghiên cứu thăm dò, chưa phải khuyến cáo điều trị trực tiếp.",
+    "https://doi.org/10.1007/s00134-015-3806-1")
+bai("akerlund-2020-icp-lieu", "Thời gian và mức tăng ICP với kết cục chấn thương sọ não nặng: phân tích dữ liệu độ phân giải cao CENTER-TBI",
+    "Åkerlund và cộng sự", "PLoS ONE", 2020, ["Áp lực nội sọ", "Tự điều hòa và CPPopt"],
+    "227 người lớn. ICP khoảng 18 ± 4 mmHg là ngưỡng cường độ gắn với kết cục xấu; ICP > 22 mmHg kéo dài trên 5 phút hoặc > 16 mmHg trên 60 phút liên quan kết cục xấu với độ chắc chắn cao. Khi PRx > 0,3 (24,9% thời gian theo dõi) không tìm được ngưỡng ICP an toàn. Liều áp lực – thời gian trên 20 mmHg cao hơn ở nhóm kết cục xấu (232,9 so với 35,1 mmHg·giờ).",
+    "Kết quả phù hợp ngưỡng 22 mmHg của BTF và cho thấy khả năng chịu đựng ICP phụ thuộc tự điều hòa, ủng hộ theo dõi PRx cùng ICP. Liên quan quan sát, không phải nhân quả.",
+    "https://doi.org/10.1371/journal.pone.0243427")
+bai("nourallah-2018-nguong-icp", "Ngưỡng ICP tới hạn thay đổi theo thời gian ở bệnh nhân chấn thương sọ não không mở sọ giải ép",
+    "Nourallah và cộng sự", "Acta Neurochirurgica", 2018, ["Áp lực nội sọ"],
+    "Hồi cứu 355 bệnh nhân tại Cambridge (2005–2016). Ngưỡng ICP chung cho tử vong 21,3 mmHg và cho kết cục xấu 20,5 mmHg; ngày 1 ngưỡng tử vong 24,7 mmHg, từ ngày 2 giảm xuống khoảng 15–20 mmHg. Ở người trên 55 tuổi, ngưỡng tử vong 14,7 mmHg so với 20,7 mmHg ở người trẻ hơn.",
+    "Ngưỡng ICP gây hại có thể thấp hơn 22 mmHg sau ngày đầu và ở người cao tuổi, gợi ý cá thể hóa ngưỡng theo thời gian và bệnh nhân. Tác giả nhấn mạnh kết quả sơ bộ, chưa nên thay đổi ngưỡng điều trị hiện hành.",
+    "https://doi.org/10.1007/s00701-018-3555-3")
+bai("schneck-2020-hpi-khop-hang", "Quản lý huyết động theo phác đồ dựa trên HPI giảm tụt huyết áp trong thay khớp háng",
+    "Schneck và cộng sự", "Journal of Clinical Monitoring and Computing", 2020, ["Huyết động", "Gây mê"],
+    "Thử nghiệm ngẫu nhiên khả thi, 99 bệnh nhân thay khớp háng (25 HPI, 24 chứng đồng thời, 50 chứng lịch sử). Tỷ lệ bệnh nhân tụt huyết áp 48% so với 87,5% và 80%; số đợt trung vị 0 so với 5 và 2; tỷ lệ thời gian tụt huyết áp trung vị 0% so với 6% và 7% thời gian gây mê (p < 0,001).",
+    "HPI kết hợp phác đồ điều trị theo đích giảm cả tần suất và thời gian tụt huyết áp trong mổ thay khớp háng. Nghiên cứu khả thi một trung tâm, có nhóm chứng lịch sử.",
+    "https://doi.org/10.1007/s10877-019-00433-6")
+bai("pozzebon-2018-nirs-ecmo", "NIRS não ở bệnh nhân người lớn chạy ECMO tĩnh mạch – động mạch",
+    "Pozzebon và cộng sự", "Neurocritical Care", 2018, ["Oxy mô não"],
+    "Hồi cứu 56 bệnh nhân VA-ECMO theo dõi bằng FORE-SIGHT Elite. Tụt bão hòa oxy não (rSO2 < 60% trên 5% thời gian theo dõi) gặp ở 74%; tụt bão hòa liên quan độc lập tử vong trong viện (OR 7,93) và gặp ở 94% bệnh nhân có biến chứng não cấp. rSO2 thấp nhất 52% dự báo biến chứng não với độ nhạy 71%, độ đặc hiệu 72%.",
+    "Theo dõi rSO2 là công cụ hữu ích để giám sát não bệnh nhân VA-ECMO, phát hiện nhóm nguy cơ biến chứng thần kinh và tử vong. Hồi cứu, cỡ mẫu nhỏ; chưa chứng minh điều trị theo NIRS cải thiện kết cục.",
+    "https://doi.org/10.1007/s12028-018-0512-1")
+bai("lealnoval-2006-truyen-mau-pbto2", "Truyền hồng cầu làm tăng oxy mô não ở mức độ khác nhau ở bệnh nhân chấn thương sọ não nặng",
+    "Leal-Noval và cộng sự", "Intensive Care Medicine", 2006, ["Oxy mô não"],
+    "60 bệnh nhân chấn thương sọ não nặng thiếu máu (Hb < 100 g/L) được truyền 1–2 đơn vị hồng cầu, theo dõi PtiO2. Sau 3 giờ PtiO2 tăng ở 78,3% bệnh nhân (đỉnh tăng trung bình 26,2%), sau 24 giờ còn tăng ở 50%. Mọi bệnh nhân có PtiO2 nền < 15 mmHg đều tăng PtiO2 so với 74,5% nhóm nền ≥ 15 mmHg.",
+    "Truyền máu cải thiện oxy mô não ở mức khác nhau giữa bệnh nhân; PbtO2 nền thấp giúp chọn người hưởng lợi nhiều nhất. Nghiên cứu quan sát, sơ bộ, chưa đo lưu lượng máu não.",
+    "https://doi.org/10.1007/s00134-006-0376-2")
+bai("dhar-2017-truyen-mau-sah", "Truyền hồng cầu cải thiện cung cấp oxy não trong xuất huyết dưới nhện",
+    "Dhar và cộng sự", "Critical Care Medicine", 2017, ["Oxy mô não"],
+    "52 bệnh nhân xuất huyết dưới nhện có nguy cơ thiếu máu não muộn, truyền 1 đơn vị hồng cầu, chụp PET 15O trước và sau. Hb tăng từ 9,6 lên 10,8 g/dL; cung cấp oxy não toàn bộ tăng 10%; ở vùng dễ tổn thương tăng 16% và phân suất tách oxy giảm từ 0,49 xuống 0,44; số vùng dễ tổn thương giảm từ 9 xuống 4.",
+    "Truyền máu cải thiện cung cấp oxy, ưu tiên vùng não dễ tổn thương, gợi ý chiến lược truyền máu hạn chế đồng loạt có thể chưa phù hợp với xuất huyết dưới nhện. Nghiên cứu sinh lý, hiệu ứng khiêm tốn, chưa chứng minh lợi ích lâm sàng.",
+    "https://doi.org/10.1097/CCM.0000000000002266")
+bai("agrawal-2016-icp-an-do", "Phân tích điểm xu hướng về tác động của theo dõi ICP xâm lấn lên kết cục sau chấn thương sọ não nặng",
+    "Agrawal và cộng sự", "Journal of Neurotrauma", 2016, ["Áp lực nội sọ"],
+    "Sổ bộ chấn thương sọ não nặng tại Ấn Độ, 1.345 bệnh nhân (497 có theo dõi ICP). Sau hiệu chỉnh điểm xu hướng, xác suất tử vong trong viện 0,247 khi có theo dõi ICP so với 0,320 khi không (chênh −0,073; p = 0,003); kết quả tương tự khi loại bệnh nhân mở sọ giải ép sớm. Kết cục chức năng 6 tháng ở người sống không khác biệt có ý nghĩa.",
+    "Ở một nước thu nhập trung bình, theo dõi ICP gắn với giảm tử vong trong viện, bổ sung góc nhìn ngoài thử nghiệm BEST TRIP. Quan sát, chỉ 52% người sống có dữ liệu 6 tháng.",
+    "https://doi.org/10.1089/neu.2015.4015")
+bai("farahvar-2012-icp-tu-vong", "Tăng tử vong ở bệnh nhân chấn thương sọ não nặng được điều trị mà không theo dõi ICP",
+    "Farahvar và cộng sự", "Journal of Neurosurgery", 2012, ["Áp lực nội sọ"],
+    "Cơ sở dữ liệu 22 trung tâm chấn thương bang New York (2000–2009), 2.134 bệnh nhân; trong 1.446 bệnh nhân được điều trị hạ ICP, 1.202 có đầu đo ICP và 244 không. Sau hiệu chỉnh tuổi, GCS, tụt huyết áp và CT, nhóm có theo dõi ICP có tử vong 2 tuần thấp hơn (p = 0,02).",
+    "Khi đã điều trị hạ áp lực nội sọ, điều trị nên được hướng dẫn bằng số đo ICP thay vì điều trị mù. Nghiên cứu quan sát.",
+    "https://doi.org/10.3171/2012.7.JNS111816")
+bai("dawes-2015-icp-ghep-cap", "Theo dõi ICP và tử vong trong viện ở chấn thương sọ não nặng: phân tích ghép cặp điểm xu hướng",
+    "Dawes và cộng sự", "Journal of Trauma and Acute Care Surgery", 2015, ["Áp lực nội sọ"],
+    "844 bệnh nhân chấn thương sọ não nặng tại 14 trung tâm (2009–2010), 46,0% được đặt đầu đo ICP. Tử vong chưa hiệu chỉnh 30,7% so với 45,7% (p < 0,001); sau ghép cặp điểm xu hướng, theo dõi ICP liên quan giảm 8,3 điểm phần trăm tử vong hiệu chỉnh.",
+    "Theo dõi ICP còn được dùng dưới một nửa số bệnh nhân đủ chỉ định và gắn với tử vong thấp hơn sau hiệu chỉnh. Quan sát; cần xác định nhóm hưởng lợi nhiều nhất.",
+    "https://stanfordhealthcare.org/publications/799/799117.html")
+bai("lorente-2023-predict-h", "Tối ưu huyết động bằng HPI so với điều trị theo đích trong mổ bụng lớn: thử nghiệm ngẫu nhiên đa trung tâm Predict-H",
+    "Lorente và cộng sự", "Frontiers in Anesthesiology", 2023, ["Huyết động", "Gây mê"],
+    "80 bệnh nhân tại 5 bệnh viện Tây Ban Nha (40 HPI, 40 điều trị theo đích chuẩn), mù kép. TWA MAP < 65 mmHg trung vị 0 so với 0,06 mmHg (p = 0,015); thời gian MAP < 65 mmHg 0 so với 4,6 phút (p = 0,008); số đợt tụt huyết áp 0 so với 1. Biến chứng sau mổ 22,5% so với 32,5% (chưa có ý nghĩa thống kê); oxy mô và nguy cơ tổn thương thận không khác biệt.",
+    "Phác đồ dựa trên HPI giảm thời gian và mức độ tụt huyết áp so với điều trị theo đích chuẩn. Kết cục phụ chưa đủ cỡ mẫu; cần thử nghiệm lớn hơn.",
+    "https://doi.org/10.3389/fanes.2023.1193886")
+
+# ---------- Đợt 17: nghiên cứu Việt Nam ----------
+bai("phuong-2025-tap-huan-dd-icp", "Hiệu quả chương trình tập huấn điều dưỡng chăm sóc người bệnh có đặt thiết bị theo dõi áp lực nội sọ xâm lấn",
+    "Đặng Lê Phương và cộng sự", "Tạp chí Y học Thành phố Hồ Chí Minh, tập 28, số 12", 2025, ["Áp lực nội sọ"],
+    "Nghiên cứu bán thực nghiệm trước – sau trên 47 điều dưỡng Khoa Ngoại Thần kinh, Bệnh viện Đại học Y Dược TP.HCM (5/2024), chương trình 4 đợt theo Thông tư 26/2020/TT-BYT. Tỷ lệ điều dưỡng đạt chuẩn kiến thức tăng từ 15% lên 85%; tỷ lệ tự tin tăng từ 60% lên 95% (p < 0,001); mức hài lòng chung 87%.",
+    "Tập huấn chuẩn hóa giúp điều dưỡng chăm sóc người bệnh có đầu đo ICP an toàn và tự tin hơn; bộ công cụ đánh giá dùng được trong đào tạo lâm sàng. Chưa có nhóm chứng, chưa đo trực tiếp thực hành.",
+    "https://doi.org/10.32895/hcjm.m.2025.12.19", vn=True)
+bai("duc-2025-tut-ha-khoi-me-bach-mai", "Các yếu tố tiên lượng tụt huyết áp sau khởi mê ở bệnh nhân cao tuổi phẫu thuật tiêu hóa",
+    "Lê Hồng Đức và cộng sự", "Tạp chí Y học Việt Nam, số 2", 2025, ["Huyết động", "Gây mê"],
+    "Thuần tập tiến cứu 321 bệnh nhân trên 60 tuổi gây mê toàn thân mổ tiêu hóa tại Bệnh viện Bạch Mai (4–9/2024). Tỷ lệ tụt huyết áp sau khởi mê 64,5%. Các yếu tố tiên lượng: ASA III, nhịn ăn uống trước mổ ≥ 5 giờ, Hb trước mổ ≥ 114 g/L, tiền sử tăng huyết áp, tiền sử bệnh gan.",
+    "Gần hai phần ba bệnh nhân cao tuổi tụt huyết áp sau khởi mê, cho thấy nhu cầu theo dõi sát và chủ động phòng tụt huyết áp ở nhóm này tại Việt Nam. Trang công bố chưa nêu giá trị OR từng yếu tố.",
+    "https://sti.vista.gov.vn/publication/view/d8f905389035e2e0a665af31bdf2d5f8-c5f2f9cd69162fa66d2e867f1d188e25-406559.html", vn=True)
+bai("duat-2024-scvo2-nhi-tw", "Thay đổi ScvO2 ở trẻ em sau phẫu thuật tim mở tim bẩm sinh tại Bệnh viện Nhi Trung ương",
+    "Trần Nhân Duật và cộng sự", "Tạp chí Y học Việt Nam, tập 536, số 2", 2024, ["Huyết động", "Nhi khoa"],
+    "Nghiên cứu tiến cứu 117 trẻ dưới 5 tuổi sau mổ tim mở (4–9/2023). ScvO2 khi vào hồi sức 57,26 ± 14,42%, thấp nhất sau 6 giờ (54,42 ± 12,76%), tăng dần ở 12 giờ (59,06%) và 24 giờ (63,80%). Trẻ dưới 5 kg (61,5%) và nhóm RACHS-1 ≥ 3 có ScvO2 thấp hơn.",
+    "Giai đoạn 6 giờ đầu sau mổ là thời điểm cung cấp oxy dễ mất cân bằng nhất, nhất là ở trẻ nhỏ cân và phẫu thuật phức tạp; gợi ý giá trị của theo dõi bão hòa oxy tĩnh mạch liên tục. Cỡ mẫu giữa phần tóm tắt tiếng Việt và tiếng Anh chưa khớp.",
+    "https://nsti.vista.gov.vn/publication/download/hE/qFnsXCjqFCjqF.html", vn=True)
