@@ -223,3 +223,129 @@ bai("kouz-2023-hyprotect", "Tụt huyết áp trong mổ khi dùng phần mềm 
     "702 bệnh nhân mổ lớn ngoài tim tại 12 trung tâm, 5 nước châu Âu. TWA MAP < 65 mmHg trung vị 0,03 mmHg; 285 bệnh nhân (41%) không có cơn MAP < 65 mmHg nào ≥ 1 phút; thời gian dưới 65 mmHg trung vị 2 phút.",
     "Dùng HPI trong thực hành thường quy đi kèm mức tụt huyết áp rất thấp. Là sổ đăng ký quan sát, không có nhóm chứng song song.",
     "https://doi.org/10.1016/j.bjao.2023.100140")
+
+# ---------- Đợt 6: tụt huyết áp, điều trị theo đích, NIRS ----------
+bai("gregory-2020-ioh", "Tụt huyết áp trong mổ liên quan biến cố tim mạch – mạch não sau mổ ngoài tim",
+    "Gregory và cộng sự", "Anesthesia & Analgesia", 2020, ["Huyết động", "Gây mê"],
+    "Thuần tập hồi cứu đa trung tâm 368.222 ca mổ ngoài tim. Mỗi 5 mmHg MAP giảm sâu hơn dưới 65 mmHg làm tăng 17% nguy cơ biến cố tim mạch – mạch não 30 ngày (OR 1,17); dưới 55 mmHg tăng 26% (OR 1,26).",
+    "Tụt huyết áp trong mổ gắn với biến cố nặng theo kiểu phụ thuộc liều ở mọi nhóm tuổi; cơ sở để chủ động phòng tụt huyết áp.",
+    "https://doi.org/10.1213/ANE.0000000000005250")
+bai("mathis-2020-aki", "Nguy cơ trước mổ và liên quan giữa tụt huyết áp với tổn thương thận cấp sau mổ",
+    "Mathis và cộng sự", "Anesthesiology", 2020, ["Huyết động", "Gây mê"],
+    "138.021 ca mổ ngoài tim tại 8 bệnh viện; tổn thương thận cấp 9,0%. Ở nhóm nguy cơ cao nhất, MAP 55–59 mmHg liên quan tổn thương thận (OR 1,34); ở nhóm nguy cơ trung bình, MAP < 50 mmHg liên quan mạnh (OR 2,62).",
+    "Tụt huyết áp tuyệt đối là yếu tố nguy cơ độc lập của tổn thương thận cấp, nhất là ở bệnh nhân nguy cơ cao; phân tầng nguy cơ giúp chọn bệnh nhân cần theo dõi chặt.",
+    "https://doi.org/10.1097/ALN.0000000000003063")
+bai("jessen-2022-gdht", "Điều trị huyết động theo đích trong gây mê toàn thân mổ ngoài tim: phân tích gộp 76 thử nghiệm",
+    "Jessen và cộng sự", "British Journal of Anaesthesia", 2022, ["Huyết động", "Gây mê"],
+    "76 thử nghiệm ngẫu nhiên, 9.081 bệnh nhân. Điều trị theo đích giảm viêm phổi (OR 0,69), nhiễm khuẩn vết mổ (OR 0,54), rò miệng nối (OR 0,61) với mức chắc chắn trung bình; thời gian nằm viện giảm 0,72 ngày; tử vong OR 0,84 (chưa có ý nghĩa).",
+    "Điều trị huyết động theo đích có thể giảm biến chứng và thời gian nằm viện; hiệu quả lớn hơn ở mổ bụng, mổ nguy cơ rất cao và khi dùng chỉ số biến thiên theo hô hấp.",
+    "https://doi.org/10.1016/j.bja.2021.10.046")
+bai("deng-2018-gdft", "Điều trị dịch theo đích dựa trên chỉ số động: cần kết hợp đích cung lượng tim",
+    "Deng và cộng sự", "Critical Care", 2018, ["Huyết động", "Gây mê"],
+    "37 thử nghiệm ngẫu nhiên, 2.910 bệnh nhân phẫu thuật. Khi kết hợp chỉ số động với đích cung lượng tim/chỉ số tim: tử vong ngắn hạn OR 0,45, biến chứng chung OR 0,41, viêm phổi OR 0,4, nhồi máu cơ tim OR 0,35; dùng chỉ số động đơn thuần không cải thiện kết cục.",
+    "Tối ưu hóa đáp ứng dịch cần đi kèm đích lưu lượng (CO/CI) để cải thiện tưới máu mô và kết cục.",
+    "https://doi.org/10.1186/s13054-018-2251-2")
+bai("dushianthan-2020-gdht-phoi", "Điều trị huyết động theo đích và biến chứng phổi sau mổ: phân tích gộp",
+    "Dushianthan và cộng sự", "Perioperative Medicine", 2020, ["Huyết động", "Gây mê"],
+    "66 thử nghiệm, 9.548 người. Điều trị theo đích giảm tổng biến chứng phổi (OR 0,74), viêm phổi (OR 0,72) và phù phổi (OR 0,47); lợi ích thấy khi phối hợp dịch với thuốc tăng co bóp/vận mạch (OR 0,62), không thấy khi chỉ dùng dịch.",
+    "Ủng hộ điều trị theo đích có dùng thuốc vận mạch, tăng co bóp dựa trên thông số lưu lượng; chất lượng bằng chứng trung bình.",
+    "https://doi.org/10.1186/s13741-020-00161-5")
+bai("cecconi-2013-gdt", "Điều trị theo đích ở bệnh nhân phẫu thuật: hiệu quả theo nhóm nguy cơ",
+    "Cecconi và cộng sự", "Critical Care", 2013, ["Huyết động", "Gây mê"],
+    "32 thử nghiệm ngẫu nhiên, 2.808 bệnh nhân mổ nguy cơ cao ngoài tim. Điều trị theo đích giảm biến chứng (OR 0,45) ở mọi nhóm nguy cơ và giảm tử vong (OR 0,52), rõ nhất ở nhóm nguy cơ cực cao (OR 0,20).",
+    "Bệnh nhân nguy cơ tử vong cao nhất hưởng lợi nhiều nhất từ tối ưu huyết động theo đích.",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3679445/")
+bai("tian-2022-nirs-tim", "Theo dõi oxy não trong mổ tim và mê sảng, suy giảm nhận thức sau mổ: phân tích gộp cập nhật",
+    "Tian và cộng sự", "Frontiers in Cardiovascular Medicine", 2022, ["Oxy mô não", "Gây mê"],
+    "12 thử nghiệm ngẫu nhiên, 1.868 bệnh nhân mổ tim. Can thiệp theo oxy não giảm mê sảng sau mổ (OR 0,28) và suy giảm nhận thức (OR 0,38), rút ngắn nằm ICU 0,22 ngày; tụt bão hòa oxy não liên quan mê sảng (OR 2,02).",
+    "Theo dõi NIRS kèm phác đồ can thiệp có thể giảm biến chứng thần kinh sau mổ tim; tác giả coi là bằng chứng tạo giả thuyết.",
+    "https://doi.org/10.3389/fcvm.2021.814313")
+bai("robba-2023-synapse-til", "Điều trị tăng áp lực nội sọ ở bệnh nhân tổn thương não cấp: mức độ, thời điểm và kết cục (SYNAPSE-ICU)",
+    "Robba và cộng sự", "Intensive Care Medicine", 2023, ["Áp lực nội sọ"],
+    "2.320 bệnh nhân tổn thương não cấp. Tuần đầu: 16,5% không/điều trị cơ bản, 70,8% mức nhẹ – trung bình, 12,7% mức tích cực nhất. So với điều trị tích cực, nhóm không/điều trị cơ bản có tử vong 6 tháng cao hơn (HR 1,61).",
+    "Điều trị hạ ICP rất phổ biến và khác nhau giữa các trung tâm, chưa theo đúng tiếp cận bậc thang của hướng dẫn; ở bệnh nhân nặng, điều trị tích cực gắn với tử vong thấp hơn.",
+    "https://doi.org/10.1007/s00134-022-06937-1")
+
+# ---------- Đợt 7: ICP không dây (telemetric), SAH, nhồi máu ác tính ----------
+bai("baggiani-2023-synapse-sah", "Theo dõi ICP trong xuất huyết dưới nhện do vỡ phình: thực hành, điều trị và kết cục (SYNAPSE-ICU)",
+    "Baggiani và cộng sự", "Neurocritical Care", 2023, ["Áp lực nội sọ"],
+    "Phân tích dưới nhóm định trước của SYNAPSE-ICU: 423 bệnh nhân từ 92 trung tâm, 32 quốc gia. 69,7% được đặt ICP, tỷ lệ dao động 4,7–79,9% giữa các nước. Ở bệnh nhân nặng, theo dõi ICP liên quan giảm kết cục thần kinh xấu 6 tháng (OR 0,14; KTC 95% 0,02–0,53) và giảm tử vong 6 tháng (HR 0,25; KTC 95% 0,13–0,49).",
+    "Ở xuất huyết dưới nhện nặng, theo dõi ICP gắn với kết cục tốt hơn và điều trị tích cực hơn. Nghiên cứu quan sát nên chỉ cho thấy liên quan, chưa chứng minh nhân quả.",
+    "https://doi.org/10.1007/s12028-022-01651-8")
+bai("alhamdan-2025-mca", "Áp lực nội sọ, tự điều hòa và tưới máu não sau mở sọ giải ép ở nhồi máu não ác tính động mạch não giữa",
+    "Alhamdan và cộng sự", "Acta Neurochirurgica", 2025, ["Áp lực nội sọ", "Tự điều hòa và CPPopt"],
+    "Thuần tập hồi cứu 70 bệnh nhân có theo dõi ICP ≥ 12 giờ. ICP trên khoảng 15 mmHg và CPP dưới khoảng 80 mmHg liên quan kết cục xấu; PRx > 0 liên quan kết cục xấu dần, PRx > 0,5 luôn bất lợi. CPPopt tính được trong 54% thời gian theo dõi; di lệch đường giữa lớn sau mổ tương quan ICP (r = 0,28) và PRx (r = 0,29).",
+    "Theo dõi ICP và PRx sau mở sọ giải ép mang thông tin tiên lượng, ngưỡng đặc thù bệnh có thể thấp hơn ngưỡng chuẩn. Mức tương quan yếu, một trung tâm, cần nghiên cứu đa trung tâm.",
+    "https://doi.org/10.1007/s00701-025-06537-0")
+bai("pennacchietti-2020-tel", "Kinh nghiệm một trung tâm với đo ICP không dây ở bệnh nhân rối loạn lưu thông dịch não tủy",
+    "Pennacchietti và cộng sự", "Acta Neurochirurgica", 2020, ["Áp lực nội sọ"],
+    "21 bệnh nhân nhi và người trẻ tại Charité Berlin (2010–2018): 8 dùng Neurovent-P-tel, 13 dùng Sensor Reservoir. Điều chỉnh van dựa trên đo ICP không dây cải thiện triệu chứng ở 6 bệnh nhân mỗi nhóm; ở 6 bệnh nhân chưa đặt shunt, kết quả đo hỗ trợ chỉ định shunt ở 4. Sống không mổ lại shunt 68,3% sau 77,9 tháng.",
+    "Đo ICP không dây hữu ích trong quản lý não úng thủy phức tạp có shunt và hỗ trợ chẩn đoán chỉ định shunt. Loạt ca hồi cứu, cỡ mẫu nhỏ; ghi nhận một ca nhiễm khuẩn mỗi nhóm.",
+    "https://doi.org/10.1007/s00701-020-04421-7")
+bai("velazquez-2021-iih", "Theo dõi ICP không dây dài hạn trong chẩn đoán và tối ưu điều trị tăng áp lực nội sọ vô căn",
+    "Velazquez Sanchez và cộng sự", "BMC Neurology", 2021, ["Áp lực nội sọ"],
+    "Thuần tập hồi cứu 20 bệnh nhân nghi tăng áp lực nội sọ vô căn (2014–2020), xác định chẩn đoán ở 18. Tổng 48 lần chỉnh van sau mổ; số lần khám ngoại trú trung bình 3,16 ở nhóm theo dõi từ xa so với 4,37 ở nhóm theo dõi tại nhà; thời gian lưu cảm biến trung vị 129,5 ngày. Không có biến chứng lớn.",
+    "Theo dõi ICP dài hạn giúp cài đặt van shunt hợp lý ở ca phức tạp và giảm số lần tái khám. Cỡ mẫu nhỏ, cần thêm nghiên cứu.",
+    "https://doi.org/10.1186/s12883-021-02349-8")
+bai("yangi-2025-tel-review", "Theo dõi ICP không dây ở bệnh nhân não úng thủy: tổng quan hệ thống",
+    "Yangi và cộng sự", "Frontiers in Pediatrics", 2025, ["Áp lực nội sọ"],
+    "Tổng quan theo PRISMA, 52 nghiên cứu đưa vào. Neurovent-P-tel (RAUMEDIC) là thiết bị được nghiên cứu nhiều nhất. Thời gian hoạt động trung bình khoảng 338 ngày (Pedersen 2024) và trung vị 556 ngày (Norager 2018); một nghiên cứu ghi nhận 0,27 lần mổ lại shunt mỗi bệnh nhân ở nhóm có cảm biến so với 0,71 ở nhóm chứng.",
+    "Theo dõi ICP không dây là công cụ liên tục, giúp giảm nhập viện và thủ thuật xâm lấn trong quản lý não úng thủy. Chi phí ban đầu và trôi số cảm biến là các thách thức.",
+    "https://doi.org/10.3389/fped.2025.1632216")
+
+# ---------- Đợt 8: PbtO2 (thử nghiệm, phân tích gộp), nhi khoa, huyết áp liên tục ----------
+bai("okonkwo-2017-boost2", "BOOST-II: theo dõi và điều trị theo oxy mô não trong chấn thương sọ não nặng (thử nghiệm ngẫu nhiên pha II)",
+    "Okonkwo và cộng sự", "Critical Care Medicine", 2017, ["Oxy mô não"],
+    "10 ICU tại Mỹ, 119 bệnh nhân: 62 điều trị theo ICP đơn thuần, 57 theo ICP + PbtO2. Tỷ lệ thời gian PbtO2 < 20 mmHg giảm từ 0,44 xuống 0,15 (p < 0,0001); gánh nặng thiếu oxy mô não giảm 77%. Tử vong 6 tháng 34% so với 25%, tỷ lệ GOS-E thuận lợi cao hơn 11 điểm phần trăm (chưa có ý nghĩa thống kê). Không có xuất huyết hay nhiễm khuẩn liên quan đầu dò.",
+    "Điều trị theo PbtO2 an toàn, khả thi và giảm rõ thiếu oxy mô não; xu hướng kết cục tốt hơn là cơ sở cho thử nghiệm pha III. Nghiên cứu không đủ cỡ mẫu để đánh giá hiệu quả lâm sàng.",
+    "https://doi.org/10.1097/CCM.0000000000002619")
+bai("shen-2024-pbto2-meta", "Theo dõi PbtO2 và tiên lượng bệnh nhân chấn thương sọ não: phân tích gộp",
+    "Shen và cộng sự", "Neurosurgical Review", 2024, ["Oxy mô não"],
+    "11 nghiên cứu (9 thuần tập, 2 thử nghiệm ngẫu nhiên), 37.492 bệnh nhân. Theo dõi PbtO2 liên quan giảm tử vong (OR 0,73; KTC 95% 0,56–0,96) và giảm ICP trung bình ngày 1,93 mmHg; CPP không khác biệt có ý nghĩa; thời gian nằm viện dài hơn 2,03 ngày.",
+    "Bổ sung PbtO2 vào theo dõi ICP/CPP gắn với giảm tử vong ở chấn thương sọ não nặng. Phần lớn là nghiên cứu hồi cứu, cần thử nghiệm chất lượng cao.",
+    "https://doi.org/10.1007/s10143-024-02439-4")
+bai("santana-2024-pbto2-meta", "PbtO2 kết hợp ICP so với ICP đơn thuần trong chấn thương sọ não: phân tích gộp cập nhật",
+    "Santana và cộng sự", "Neurological Sciences", 2024, ["Oxy mô não"],
+    "16 nghiên cứu, 37.820 bệnh nhân (2.222 có thêm PbtO2). Ở thời điểm 6 tháng: giảm tử vong (OR 0,57; KTC 95% 0,37–0,89), tăng kết cục thuận lợi (OR 2,28; KTC 95% 1,66–3,14), giảm kết cục xấu (OR 0,51). Tử vong trong viện không khác biệt có ý nghĩa; thời gian nằm viện dài hơn 2,35 ngày.",
+    "Thêm PbtO2 vào theo dõi ICP gắn với giảm tử vong và phục hồi chức năng tốt hơn ở 6 tháng.",
+    "https://doi.org/10.1007/s10072-024-07392-0")
+bai("bogossian-2022-pbto2-meta", "Ảnh hưởng của điều trị theo oxy mô não xâm lấn lên kết cục chấn thương sọ não: tổng quan hệ thống và phân tích gộp",
+    "Gouvêa Bogossian và cộng sự", "Neurocritical Care", 2022, ["Oxy mô não"],
+    "15 nghiên cứu (4 thử nghiệm ngẫu nhiên), 37.245 bệnh nhân, 2.184 được điều trị theo PbtO2. So với điều trị theo ICP, điều trị theo PbtO2 + ICP liên quan kết cục thần kinh thuận lợi (OR 2,21; KTC 95% 1,72–2,84) và sống sót khi ra viện (OR 1,15; KTC 95% 1,04–1,28); sống sót 6 tháng chưa khác biệt có ý nghĩa.",
+    "Điều trị theo PbtO2 có thể cải thiện kết cục thần kinh và sống sót trong viện. Chất lượng bằng chứng thấp – trung bình; đang chờ các thử nghiệm pha III.",
+    "https://doi.org/10.1007/s12028-022-01613-0")
+bai("norager-2018-ptel", "Thời gian hoạt động và trôi số của cảm biến ICP không dây Neurovent-P-tel",
+    "Norager và cộng sự", "Acta Neurochirurgica", 2018, ["Áp lực nội sọ"],
+    "119 cảm biến cấy ghép (2011–2017). Tháo bỏ do tổn thương da 4,2%, nhiễm khuẩn vết mổ 2,5%, dị ứng ethylene oxide 1,7%; không có biến chứng khác. Thời gian sử dụng lâm sàng trung vị 208 ngày, thời gian hoạt động kỹ thuật trung vị 556 ngày; trôi số đường nền của cảm biến đã tháo trung vị 2,5 mmHg.",
+    "Cảm biến ICP không dây cho số đo tin cậy trong đa số trường hợp và dùng được dài hạn; cần cân nhắc trôi số khi đọc giá trị tuyệt đối sau thời gian dài.",
+    "https://doi.org/10.1007/s00701-018-3691-9")
+bai("wettervik-2023-nhi-insult", "ICP, PRx, CPP và ΔCPPopt ở chấn thương sọ não trẻ em: tác động kết hợp của cường độ và thời gian tổn thương",
+    "Svedung Wettervik và cộng sự", "Child's Nervous System", 2023, ["Áp lực nội sọ", "Tự điều hòa và CPPopt", "Nhi khoa"],
+    "61 trẻ chấn thương sọ não nặng tại Uppsala (2007–2018). ICP > 25 mmHg chỉ vài phút, hoặc 20–25 mmHg kéo dài khoảng 20 phút, liên quan kết cục xấu; PRx > 0,25 ngắn hạn liên quan kết cục xấu; ΔCPPopt dưới −10 mmHg là điểm chuyển rõ sang kết cục xấu. 85% kết cục thuận lợi; CPPopt tính được trong 53% thời gian.",
+    "Ở trẻ em cần tránh ICP cao và CPP thấp kéo dài; PRx và CPPopt gợi ý vai trò của điều trị theo tự điều hòa. Phân tích mô tả, một trung tâm.",
+    "https://doi.org/10.1007/s00381-023-05982-5")
+bai("velle-2024-nhi-cmd", "Tình trạng tự điều hòa áp lực não, mức CPP và chuyển hóa não ở chấn thương sọ não trẻ em",
+    "Velle và cộng sự", "Acta Neurochirurgica", 2024, ["Tự điều hòa và CPPopt", "Nhi khoa"],
+    "21 trẻ có theo dõi ICP và vi thẩm phân não. PRx ≥ 0,1 liên quan lactate cao hơn (4,57 so với 4,00 mM) và tỷ lệ lactate/pyruvate cao hơn (28,33 so với 26,54), p < 0,001; CPP cao hơn CPPopt trên 10 mmHg cũng liên quan lactate và LPR cao hơn.",
+    "Rối loạn tự điều hòa và CPP vượt giới hạn trên tự điều hòa gắn với rối loạn chuyển hóa não; điều trị theo CPPopt là hướng hứa hẹn. Cỡ mẫu nhỏ, chưa phân tích đa biến.",
+    "https://doi.org/10.1007/s00701-024-06085-z")
+bai("wettervik-2025-starship", "Tổn thương tự điều hòa ở chấn thương sọ não trẻ em trung bình – nặng: phân tích thứ cấp nghiên cứu đa trung tâm STARSHIP",
+    "Svedung Wettervik và cộng sự", "Critical Care", 2025, ["Tự điều hòa và CPPopt", "Nhi khoa"],
+    "98 trẻ 1–16 tuổi tại 10 PICU Vương quốc Anh (2018–2023). Trung vị ICP 14 mmHg, PRx −0,16, CPP 65 mmHg. PRx > 0 kéo dài và ΔCPPopt dưới −20 mmHg kéo dài liên quan kết cục xấu 12 tháng; PRx > +0,50 luôn bất lợi, nhất là khi kèm ICP > 20 mmHg hoặc CPP < 60 mmHg.",
+    "Rối loạn tự điều hòa và lệch khỏi CPPopt gắn với kết cục xấu ở trẻ em; PRx có thể giúp cá thể hóa đích CPP. Phân tích thăm dò, cần thử nghiệm tiến cứu.",
+    "https://doi.org/10.1186/s13054-025-05568-4")
+bai("monnet-2016-fluid", "Dự đoán đáp ứng bù dịch: cập nhật",
+    "Monnet và cộng sự", "Annals of Intensive Care", 2016, ["Huyết động"],
+    "Tổng quan: nâng chân thụ động có độ nhạy gộp 85% và độ đặc hiệu 91% (21 nghiên cứu, khoảng 1.000 bệnh nhân) với ngưỡng tăng cung lượng tim ≥ 10%, cần đo trực tiếp cung lượng tim. Biến thiên áp lực mạch: độ nhạy 88%, độ đặc hiệu 89%, ngưỡng khoảng 12%. Nghiệm pháp tắc cuối thì thở ra 15 giây: tăng cung lượng tim > 5%.",
+    "Áp lực tĩnh mạch trung tâm không dự đoán tốt đáp ứng dịch; các nghiệm pháp động bổ sung cho nhau và cần thiết bị đo cung lượng tim chính xác. Quyết định bù dịch còn phải cân nhắc nguy cơ quá tải dịch.",
+    "https://doi.org/10.1186/s13613-016-0216-7")
+bai("maheshwari-2018-clearsight", "Thử nghiệm ngẫu nhiên theo dõi huyết áp liên tục không xâm lấn trong mổ ngoài tim",
+    "Maheshwari và cộng sự", "Anesthesia & Analgesia", 2018, ["Huyết động", "Gây mê"],
+    "316 bệnh nhân ASA III–IV mổ nguy cơ trung bình – cao, đều đặt ClearSight; một nửa được xem số đo liên tục. TWA MAP < 65 mmHg 0,05 so với 0,11 mmHg (p = 0,039); thời gian MAP < 65 mmHg trung vị khoảng 2 so với 4 phút.",
+    "Theo dõi huyết áp liên tục không xâm lấn giảm gần một nửa lượng tụt huyết áp trong mổ. Chưa thiết kế để đánh giá kết cục sau mổ; nghiên cứu được Edwards tài trợ.",
+    "https://doi.org/10.1213/ANE.0000000000003482")
+bai("frassanito-2023-hpi-gyn", "Điều trị theo đích có HPI và lượng tụt huyết áp trong mổ ung thư phụ khoa lớn: thử nghiệm ngẫu nhiên",
+    "Frassanito và cộng sự", "Journal of Clinical Monitoring and Computing", 2023, ["Huyết động", "Gây mê"],
+    "60 bệnh nhân (30 HPI, 30 điều trị theo đích chuẩn). TWA MAP < 65 mmHg 0,14 so với 0,77 mmHg (p < 0,001); thời gian tụt huyết áp trung vị 7 so với 35 phút (2,7% so với 13,7% thời gian theo dõi); 20 phút đầu sau khởi mê TWA 0,53 so với 2,15 mmHg.",
+    "Kết hợp HPI với phác đồ điều trị theo đích giảm tụt huyết áp, kể cả giai đoạn khởi mê. Nhóm HPI có nhiều đợt tăng huyết áp > 110 mmHg hơn; chưa đủ cỡ mẫu cho kết cục lâm sàng.",
+    "https://doi.org/10.1007/s10877-023-01017-1")
