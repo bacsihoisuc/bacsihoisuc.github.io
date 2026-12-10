@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", function () { window.BSHS_FS.news(
 }); });
 </script>"""
 page("index.html", "home", "Trang chủ", "Bác sĩ Hồi sức: tin nghiên cứu, thư viện tóm tắt tiếng Việt và simulator thiết bị theo dõi cho bác sĩ hồi sức tích cực và gây mê hồi sức.",
-     home, BASE + ["assets/data/nghien-cuu.js"])
+     home, BASE + ["assets/data/nghien-cuu.js"], extra_head='''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://bacsihoisuc.github.io/#web","url":"https://bacsihoisuc.github.io/","name":"Bác sĩ Hồi sức","inLanguage":"vi","description":"Tóm tắt nghiên cứu tiếng Việt, quy trình và mô phỏng lâm sàng cho bác sĩ hồi sức tích cực và gây mê hồi sức.","publisher":{"@id":"https://bacsihoisuc.github.io/#org"}},{"@type":"Organization","@id":"https://bacsihoisuc.github.io/#org","name":"VNMEDICA","url":"https://bacsihoisuc.github.io/","logo":"https://bacsihoisuc.github.io/assets/img/og/chung.png"}]}</script>''')
 
 # ---------------- Tin tức ----------------
 news = """<main class="wrap">
