@@ -111,6 +111,86 @@
         questions: [
           { t: 420, q: "Theo nghiên cứu của Bögli (2025), CPP lệch về phía nào so với CPPopt liên quan kết cục xấu hơn?", opts: ["Thấp hơn CPPopt", "Cao hơn CPPopt", "Cả hai như nhau", "Không liên quan"], a: 0, why: "Bệnh nhân dễ bị tổn thương khi CPP thấp hơn CPPopt; CPP cao hơn CPPopt nhìn chung không liên quan kết cục xấu. Tác giả đề xuất dùng CPPopt làm giới hạn dưới." }
         ]
+      },
+      {
+        id: "ns-pbto2-thap",
+        name: "Thiếu oxy mô não dù ICP bình thường",
+        desc: "Chấn thương sọ não nặng ngày 3. ICP và CPP trong ngưỡng nhưng pO2 mô não giảm dần sau khi tăng thông khí và Hb giảm.",
+        duration: 720,
+        cppopt: 75,
+        p: function (t) {
+          return { icp: kf([[0, 12], [720, 13]], t), ratio: 0.85, map: 88, pp: 46, hr: kf([[0, 82], [720, 90]], t), pbBase: kf([[0, 25], [200, 23], [450, 15], [720, 13]], t), prxBase: -0.15, temp: 37.6 };
+        },
+        notes: [
+          [0, "ICP khoảng 12 mmHg, CPP khoảng 76 mmHg: theo ICP/CPP đơn thuần, bệnh nhân “ổn”."],
+          [300, "pO2 mô não đang giảm dù ICP bình thường. Nghiên cứu Cambridge 2023 cho thấy phần lớn thời gian PbtO2 < 20 mmHg không trùng với ICP cao hay CPP thấp."],
+          [460, "pO2 mô não dưới 20 mmHg: đây là kiểu “ICP bình thường, PbtO2 thấp” trong phác đồ SIBICC. Rà soát PaO2, PaCO2 (tăng thông khí?), Hb, nhiệt độ và CPP."],
+          [560, "Thử “Tăng MAP 10 mmHg”: khi tự điều hòa còn, tăng CPP có thể cải thiện PbtO2 ở bệnh nhân có PbtO2 nền thấp."]
+        ],
+        questions: [
+          { t: 470, q: "ICP 13 mmHg, CPP 75 mmHg, PbtO2 15 mmHg. Nhận định nào đúng?", opts: ["Thiếu oxy mô não cần tìm nguyên nhân dù ICP bình thường", "Bệnh nhân ổn vì ICP và CPP đạt đích", "Đầu đo PbtO2 chắc chắn hỏng", "Cần hạ ICP ngay"], a: 0, why: "Thiếu oxy mô não thường xảy ra độc lập với ICP và CPP. Phác đồ SIBICC cho trường hợp ICP bình thường, PbtO2 thấp yêu cầu rà soát oxy hóa máu, PaCO2, hemoglobin, nhiệt độ và tưới máu." },
+          { t: 600, q: "Ngưỡng PbtO2 thường dùng để can thiệp trong phác đồ SIBICC là?", opts: ["Dưới 20 mmHg", "Dưới 40 mmHg", "Dưới 5 mmHg", "Dưới 60 mmHg"], a: 0, why: "SIBICC và đa số nghiên cứu dùng ngưỡng PbtO2 < 20 mmHg để định nghĩa thiếu oxy mô não cần xử trí." }
+        ]
+      },
+      {
+        id: "ns-plateau",
+        name: "Sóng plateau (Lundberg A)",
+        desc: "ICP đột ngột tăng lên trên 40 mmHg trong vài phút rồi tự giảm. Bài tập nhận biết và xử trí sóng plateau.",
+        duration: 720,
+        cppopt: 78,
+        p: function (t) {
+          var icp = kf([[0, 18], [220, 19], [250, 38], [300, 44], [430, 45], [470, 21], [720, 19]], t);
+          return { icp: icp, ratio: clamp(1.0 + (icp - 18) * 0.02, 1.0, 1.5), map: 92, pp: 48, hr: 84, pbBase: 25, prxBase: -0.05, temp: 37.5 };
+        },
+        notes: [
+          [0, "ICP nền 18 mmHg, sóng ICP có P2 gần bằng P1: độ giãn nở nội sọ đã giảm."],
+          [260, "ICP tăng vọt trên 40 mmHg trong khi MAP không đổi: sóng plateau. CPP giảm mạnh và pO2 mô não giảm theo."],
+          [340, "Sóng plateau thường gặp khi độ giãn nở thấp và mạch não còn phản ứng: CPP giảm gây giãn mạch, tăng thể tích máu não, ICP tăng thêm. Thử “Tăng MAP 10 mmHg” để cắt vòng xoắn."],
+          [480, "ICP trở về nền. Ghi nhận thời gian và biên độ sóng plateau; sóng lặp lại là dấu hiệu dự trữ nội sọ rất thấp."]
+        ],
+        questions: [
+          { t: 330, q: "Đặc điểm của sóng plateau (Lundberg A) là gì?", opts: ["ICP tăng đột ngột lên rất cao, kéo dài vài phút đến hàng chục phút rồi giảm", "Dao động nhỏ theo nhịp thở", "ICP âm khi đứng", "Sóng do nhiễu điện"], a: 0, why: "Sóng plateau là đợt ICP tăng đột ngột lên mức cao (thường 40–50 mmHg trở lên), duy trì vài phút đến hơn chục phút rồi giảm nhanh, phản ánh độ giãn nở nội sọ rất thấp." },
+          { t: 440, q: "Biện pháp nào phù hợp với cơ chế giãn mạch của sóng plateau?", opts: ["Nâng CPP bằng tăng MAP", "Hạ MAP", "Tăng PEEP", "Ngừng an thần"], a: 0, why: "Trong vòng xoắn giãn mạch, CPP giảm làm mạch não giãn và ICP tăng thêm. Nâng CPP giúp mạch co lại, giảm thể tích máu não và ICP." }
+        ]
+      },
+      {
+        id: "ns-sot",
+        name: "Sốt làm tăng ICP",
+        desc: "Nhiệt độ não tăng dần lên 39 °C, ICP tăng theo. Liên hệ giữa nhiệt độ não, ICP và nhu cầu oxy.",
+        duration: 720,
+        cppopt: 76,
+        p: function (t) {
+          var temp = kf([[0, 37.4], [600, 39.2], [720, 39.3]], t);
+          return { icp: kf([[0, 15], [600, 24], [720, 25]], t), ratio: 0.95, map: 90, pp: 46, hr: kf([[0, 84], [720, 108]], t), pbBase: kf([[0, 25], [720, 19]], t), prxBase: -0.08, temp: temp };
+        },
+        notes: [
+          [0, "Nhiệt độ não 37,4 °C. NeuroSmart đo nhiệt độ não trực tiếp từ đầu dò đa thông số."],
+          [250, "Nhiệt độ não tăng, ICP tăng theo: sốt làm tăng chuyển hóa và lưu lượng máu não."],
+          [400, "SIBICC định nghĩa sốt là nhiệt độ trung tâm trên 38 °C. Nhiệt độ não có thể cao hơn nhiệt độ trung tâm, chênh lệch tới khoảng 1 °C hoặc hơn."],
+          [560, "Kiểm soát sốt là một biện pháp bậc 1 trong phác đồ SIBICC khi ICP tăng."]
+        ],
+        questions: [
+          { t: 420, q: "Vì sao nên theo dõi nhiệt độ não trực tiếp ở bệnh nhân chấn thương sọ não nặng?", opts: ["Nhiệt độ trung tâm không phản ánh tin cậy nhiệt độ não", "Nhiệt độ não luôn thấp hơn", "Để hiệu chuẩn ICP", "Không cần thiết"], a: 0, why: "Tổng quan của Childs (2013) cho thấy chênh lệch não – trung tâm dao động khoảng −0,8 đến +1,4 °C, nên nhiệt độ trung tâm không thay thế tin cậy cho nhiệt độ não." }
+        ]
+      },
+      {
+        id: "ns-sah-co-that",
+        name: "Co thắt mạch sau xuất huyết dưới nhện",
+        desc: "Xuất huyết dưới nhện ngày 7. PRx tăng và pO2 mô não giảm dần trước khi có biểu hiện thiếu máu não muộn.",
+        duration: 720,
+        cppopt: 88,
+        p: function (t) {
+          return { icp: kf([[0, 12], [720, 14]], t), ratio: 0.9, map: kf([[0, 100], [720, 96]], t), pp: 50, hr: 80, pbBase: kf([[0, 26], [300, 23], [720, 16]], t), prxBase: kf([[0, -0.05], [720, 0.22]], t), temp: 37.8 };
+        },
+        notes: [
+          [0, "Xuất huyết dưới nhện ngày 7, giai đoạn nguy cơ co thắt mạch. CPPopt của bệnh nhân khoảng 88 mmHg, cao hơn ngưỡng chung."],
+          [260, "PRx tăng dần, pO2 mô não giảm dù ICP bình thường. Mất phản ứng mạch não và rối loạn chuyển hóa có thể xuất hiện trước giảm tưới máu hơn 24 giờ."],
+          [420, "CPP đang thấp hơn CPPopt. Nghiên cứu xuất huyết dưới nhện cho thấy thời gian CPP thấp hơn CPPopt liên quan thiếu máu não muộn."],
+          [540, "Thử “Tăng MAP 10 mmHg” (tương tự nâng huyết áp chỉ huy) và quan sát PRx, pO2 mô não."]
+        ],
+        questions: [
+          { t: 430, q: "Trong giai đoạn co thắt mạch, dấu hiệu nào trên NeuroSmart gợi ý nguy cơ thiếu máu não muộn?", opts: ["PRx tăng và PbtO2 giảm", "ICP âm", "Nhiệt độ não giảm", "PRx âm sâu ổn định"], a: 0, why: "Các nghiên cứu theo dõi đa phương thức cho thấy PRx tăng và PbtO2 giảm thường xuất hiện trước khi giảm tưới máu và nhồi máu muộn." }
+        ]
       }
     ],
     hemosphere: [
@@ -163,6 +243,58 @@
         ],
         questions: [
           { t: 310, q: "Nghiên cứu của Hatib (2018) cho thấy thuật toán HPI dự báo tụt huyết áp trước bao lâu?", opts: ["Đến 15 phút", "Đến 2 giờ", "Đúng lúc tụt", "Sau khi tụt 5 phút"], a: 0, why: "Thuật toán học máy dự báo tụt huyết áp trước 15 phút với độ nhạy và độ đặc hiệu khoảng 87–88%, càng gần thời điểm tụt càng chính xác." }
+        ]
+      },
+      {
+        id: "hs-sepsis",
+        name: "Sốc giãn mạch (nhiễm khuẩn)",
+        desc: "Bệnh nhân viêm phúc mạc mổ cấp cứu. CO cao, SVR thấp, SVV không cao: tụt huyết áp do giãn mạch, ít đáp ứng dịch.",
+        duration: 720,
+        p: function (t) {
+          return { map: kf([[0, 72], [240, 66], [480, 60], [720, 58]], t), pp: 52, co: kf([[0, 7.2], [720, 7.6]], t), svv: kf([[0, 9], [720, 10]], t), hr: kf([[0, 108], [720, 118]], t), hpi: kf([[0, 55], [200, 82], [300, 90], [720, 98]], t), cvp: 9, responsive: false, vasoplegia: true };
+        },
+        notes: [
+          [0, "MAP 72 mmHg, nhịp tim nhanh. Quan sát CO và SVR."],
+          [220, "HPI vượt 80: nguy cơ tụt huyết áp. CO cao, SVR thấp, SVV khoảng 9–10%: bức tranh giãn mạch."],
+          [380, "Bù dịch ít tác dụng khi SVV thấp và Eadyn thấp. Mở Clinical Tools › Hypotension Prediction Index để xem các thông số phụ, rồi thử Vasopressor."],
+          [560, "So sánh: thử “Bù dịch 250 ml” và “Vasopressor” để thấy khác biệt đáp ứng."]
+        ],
+        questions: [
+          { t: 400, q: "CO 7,4 L/phút, SVR thấp, SVV 10%, MAP 62 mmHg. Can thiệp ưu tiên?", opts: ["Thuốc co mạch", "Bù dịch nhanh 1 lít", "Thuốc tăng co bóp", "Hạ liều an thần là đủ"], a: 0, why: "CO cao, SVR thấp và SVV không cao gợi ý tụt huyết áp do giãn mạch, ít đáp ứng dịch. Thuốc co mạch phù hợp hơn bù dịch." }
+        ]
+      },
+      {
+        id: "hs-co-thap",
+        name: "Cung lượng tim thấp",
+        desc: "Sau mổ bắc cầu chủ vành. CO thấp, SVR cao, SVV thấp: tụt huyết áp do suy bơm, không do thiếu dịch.",
+        duration: 720,
+        p: function (t) {
+          return { map: kf([[0, 74], [300, 68], [720, 64]], t), pp: 32, co: kf([[0, 3.6], [300, 3.0], [720, 2.8]], t), svv: kf([[0, 7], [720, 6]], t), hr: kf([[0, 88], [720, 96]], t), hpi: kf([[0, 40], [300, 72], [720, 88]], t), cvp: 14, responsive: false };
+        },
+        notes: [
+          [0, "CO 3,6 L/phút và đang giảm, nhịp tim tăng dần."],
+          [300, "CO thấp, SVR cao, SVV thấp: bức tranh giảm co bóp. Bù dịch ít lợi ích và có thể gây quá tải."],
+          [450, "Thử Events & Intervention › Inotrope để thấy SV, dP/dt tăng."]
+        ],
+        questions: [
+          { t: 320, q: "CO 3,0 L/phút, SVR cao, SVV 7%, MAP 68 mmHg. Hướng xử trí hợp lý?", opts: ["Thuốc tăng co bóp", "Bù dịch nhanh", "Thuốc co mạch liều cao đơn thuần", "Theo dõi, không can thiệp"], a: 0, why: "CO thấp với SVR cao và SVV thấp gợi ý suy bơm, không phải thiếu dịch. Thuốc tăng co bóp nhắm vào nguyên nhân." }
+        ]
+      },
+      {
+        id: "hs-tuy-song",
+        name: "Gây tê tủy sống mổ lấy thai",
+        desc: "Sau gây tê tủy sống, huyết áp giảm nhanh do giãn mạch. Theo dõi huyết áp liên tục giúp xử trí sớm.",
+        duration: 600,
+        p: function (t) {
+          return { map: kf([[0, 90], [60, 88], [150, 74], [240, 64], [600, 62]], t), pp: 46, co: kf([[0, 6.4], [240, 6.0], [600, 5.8]], t), svv: kf([[0, 9], [600, 12]], t), hr: kf([[0, 88], [240, 104], [600, 106]], t), hpi: kf([[0, 30], [100, 70], [160, 88], [600, 96]], t), cvp: 6, responsive: true, vasoplegia: true };
+        },
+        notes: [
+          [0, "Vừa gây tê tủy sống. MAP 90 mmHg."],
+          [120, "HPI tăng nhanh trước khi MAP tụt. Đo huyết áp ngắt quãng mỗi 2–5 phút dễ bỏ sót giai đoạn này."],
+          [260, "MAP dưới 65 mmHg. Thử Vasopressor (co mạch) và quan sát HPI giảm."]
+        ],
+        questions: [
+          { t: 200, q: "Theo thử nghiệm của Juri (2018), quản lý huyết áp bằng theo dõi liên tục ClearSight trong mổ lấy thai giúp gì?", opts: ["Giảm tụt huyết áp và buồn nôn ở mẹ", "Tăng tụt huyết áp", "Không thay đổi gì", "Chỉ giảm thời gian mổ"], a: 0, why: "Tụt huyết áp từ khởi tê đến lấy thai 0% so với 45%, buồn nôn 10% so với 45% khi dùng theo dõi liên tục." }
         ]
       }
     ]

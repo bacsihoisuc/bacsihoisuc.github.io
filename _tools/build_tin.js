@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const SITE = path.resolve(__dirname, "..");
 const URL = "https://bacsihoisuc.github.io/";
-const VER = process.env.VER || "20261211a";
+const VER = process.env.VER || "20261211b";
 const FONTS = "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Literata:opsz,wght@7..72,500;7..72,700;7..72,800&display=swap";
 const LOAI = {
   "nghien-cuu": "Nghiên cứu",

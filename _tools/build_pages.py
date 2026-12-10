@@ -2,7 +2,7 @@
 """Sinh các trang HTML của Bác sĩ Hồi sức theo giao diện E."""
 import os, sys
 SITE = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VER = "20261211a"
+VER = "20261211b"
 URL = "https://bacsihoisuc.github.io/"
 FONTS = "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Literata:opsz,wght@7..72,500;7..72,700;7..72,800&display=swap"
 
