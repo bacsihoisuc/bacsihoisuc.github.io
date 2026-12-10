@@ -1321,6 +1321,23 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "greenberg-2022-aha-ich",
+  "ten": "Hướng dẫn AHA/ASA 2022 về quản lý xuất huyết não tự phát: theo dõi thần kinh xâm lấn và ICP",
+  "tac_gia": "Greenberg và cộng sự",
+  "nguon": "Stroke",
+  "nam": 2022,
+  "chu_de": [
+   "Guideline",
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "Mục 5.5: dẫn lưu não thất cho bệnh nhân xuất huyết não hoặc xuất huyết não thất có não úng thủy làm giảm ý thức để giảm tử vong (COR 1, LOE B-NR); ở bệnh nhân xuất huyết não trung bình – nặng có giảm ý thức (GCS ≤ 8), có thể cân nhắc theo dõi và điều trị ICP để giảm tử vong và cải thiện kết cục (COR 2b, LOE B-NR); liệu pháp thẩm thấu liều bolus có thể cân nhắc để hạ ICP tạm thời; không dùng corticoid để điều trị tăng ICP.",
+  "y_nghia": "Hướng dẫn hiện hành của Mỹ xếp theo dõi và điều trị ICP vào nhóm có thể cân nhắc ở xuất huyết não hôn mê, bổ sung cho các dữ liệu quan sát như SYNAPSE-ICU. Mức bằng chứng còn từ nghiên cứu không ngẫu nhiên.",
+  "link": "https://doi.org/10.1161/STR.0000000000000407",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "tl022",
   "ten": "Đồng thuận Delphi về tự điều hòa não trong chấn thương sọ não nặng",
   "tac_gia": "Depreitere và cộng sự",
@@ -1899,6 +1916,40 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "kochanek-2019-btf-nhi",
+  "ten": "Hướng dẫn quản lý chấn thương sọ não nặng trẻ em, phiên bản 3 (Brain Trauma Foundation 2019)",
+  "tac_gia": "Kochanek và cộng sự",
+  "nguon": "Pediatric Critical Care Medicine",
+  "nam": 2019,
+  "chu_de": [
+   "Guideline",
+   "Áp lực nội sọ",
+   "Nhi khoa"
+  ],
+  "ket_qua": "Cập nhật từ 48 nghiên cứu mới, 22 khuyến cáo (9 mới hoặc sửa đổi). Gợi ý theo dõi ICP để cải thiện kết cục (mức III); điều trị nhắm ICP dưới 20 mmHg; duy trì CPP tối thiểu 40 mmHg; nếu theo dõi oxy mô não, duy trì PbtO2 trên 10 mmHg. Kèm thuật toán điều trị hai bậc dựa trên đồng thuận.",
+  "y_nghia": "Hướng dẫn chuẩn cho hồi sức chấn thương sọ não nặng ở trẻ em, khẳng định vai trò theo dõi ICP và đưa PbtO2 vào nhóm theo dõi nâng cao. Phần lớn khuyến cáo ở mức III do bằng chứng còn hạn chế.",
+  "link": "https://doi.org/10.1097/PCC.0000000000001736",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "ostadal-2019-dpdt-suy-tim",
+  "ten": "dP/dtmax động mạch đo liên tục để theo dõi co bóp thất trái ở bệnh nhân suy tim cấp",
+  "tac_gia": "Ostadal và cộng sự",
+  "nguon": "Critical Care",
+  "nam": 2019,
+  "chu_de": [
+   "Huyết động"
+  ],
+  "ket_qua": "Nghiên cứu tiến cứu thí điểm 48 bệnh nhân suy tim cấp tại hồi sức tim mạch. dP/dtmax động mạch quay (nền tảng EV1000 với phần mềm HPI) tương quan với dP/dtmax thất trái đo bằng siêu âm Doppler dòng hở hai lá: r = 0,70 (KTC 95% 0,51–0,82). Tương quan chặt hơn khi sức cản mạch hệ thống cao (r = 0,91) và khi cung lượng tim thấp dưới 6 L/phút (r = 0,81).",
+  "y_nghia": "Chỉ số dP/dt trên ống động mạch có thể dùng theo dõi xu hướng co bóp thất trái, nhất là trong tình huống cung lượng thấp, sức cản cao như sốc tim. Tương quan yếu khi cung lượng tim hoặc thể tích nhát bóp cao; cỡ mẫu nhỏ, đo một thời điểm, tác giả đề nghị thử nghiệm lớn hơn.",
+  "link": "https://doi.org/10.1186/s13054-019-2654-8",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "tl007",
   "ten": "Thuật toán học máy dự báo tụt huyết áp từ sóng huyết áp động mạch (HPI)",
   "tac_gia": "Hatib và cộng sự",
@@ -2042,6 +2093,39 @@ window.CATRUC_NGHIEN_CUU = [
   "ket_qua": "Hồi cứu 56 bệnh nhân VA-ECMO theo dõi bằng FORE-SIGHT Elite. Tụt bão hòa oxy não (rSO2 < 60% trên 5% thời gian theo dõi) gặp ở 74%; tụt bão hòa liên quan độc lập tử vong trong viện (OR 7,93) và gặp ở 94% bệnh nhân có biến chứng não cấp. rSO2 thấp nhất 52% dự báo biến chứng não với độ nhạy 71%, độ đặc hiệu 72%.",
   "y_nghia": "Theo dõi rSO2 là công cụ hữu ích để giám sát não bệnh nhân VA-ECMO, phát hiện nhóm nguy cơ biến chứng thần kinh và tử vong. Hồi cứu, cỡ mẫu nhỏ; chưa chứng minh điều trị theo NIRS cải thiện kết cục.",
   "link": "https://doi.org/10.1007/s12028-018-0512-1",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "wesselink-2018-ioh-review",
+  "ten": "Tụt huyết áp trong mổ và nguy cơ kết cục bất lợi sau mổ: tổng quan hệ thống",
+  "tac_gia": "Wesselink và cộng sự",
+  "nguon": "British Journal of Anaesthesia",
+  "nam": 2018,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "Tổng quan 42 nghiên cứu về các định nghĩa tụt huyết áp tuyệt đối và tương đối sau mổ ngoài tim. Nguy cơ tổn thương cơ quan tăng khi MAP < 80 mmHg kéo dài ≥ 10 phút và khi MAP < 70 mmHg trong thời gian ngắn hơn; nguy cơ tăng theo thời gian với MAP < 65–60 mmHg và với bất kỳ phơi nhiễm nào dưới 55–50 mmHg.",
+  "y_nghia": "Tổn thương cơ quan có thể bắt đầu ở mức huyết áp cao hơn ngưỡng 65 mmHg thường dùng, và nguy cơ tăng dần khi huyết áp càng thấp; cơ sở cho theo dõi liên tục và phòng tụt huyết áp chủ động. Các nghiên cứu gốc hồi cứu, định nghĩa không đồng nhất.",
+  "link": "https://researchinformation.umcutrecht.nl/en/publications/intraoperative-hypotension-and-the-risk-of-postoperative-adverse-/",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "monge-garcia-2018-dpdt-dong-vat",
+  "ten": "So sánh dP/dtmax thất trái và động mạch trong đánh giá chức năng tâm thu dưới các điều kiện tải và co bóp khác nhau",
+  "tac_gia": "Monge García và cộng sự",
+  "nguon": "Critical Care",
+  "nam": 2018,
+  "chu_de": [
+   "Huyết động"
+  ],
+  "ket_qua": "Nghiên cứu trên 10 lợn gây mê, thay đổi lần lượt hậu tải, tiền tải và co bóp (esmolol, dobutamine). Độ đàn hồi cuối tâm thu (Ees) là yếu tố chính quyết định cả dP/dtmax thất trái lẫn dP/dtmax động mạch đùi và quay. Esmolol giảm dP/dtmax thất trái 53%, dobutamine tăng 83%; dP/dtmax động mạch thấp hơn thất trái (chênh 625 mmHg/s ở động mạch quay) nhưng thay đổi cùng chiều.",
+  "y_nghia": "Cơ sở sinh lý cho việc dùng dP/dtmax động mạch như chỉ số theo dõi xu hướng co bóp theo thời gian thực. Nghiên cứu trên động vật khỏe, chưa đánh giá sốc nhiễm khuẩn hay bệnh van động mạch chủ; giá trị tuyệt đối khác giá trị thất trái.",
+  "link": "https://doi.org/10.1186/s13054-018-2260-1",
   "viet_nam": false,
   "nhap": false,
   "ai": true
@@ -2194,6 +2278,23 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "futier-2017-inpress",
+  "ten": "INPRESS: quản lý huyết áp cá thể hóa so với chuẩn và rối loạn chức năng cơ quan sau mổ lớn ở bệnh nhân nguy cơ cao",
+  "tac_gia": "Futier và cộng sự",
+  "nguon": "JAMA",
+  "nam": 2017,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "Thử nghiệm ngẫu nhiên đa trung tâm tại 9 bệnh viện Pháp, 292 bệnh nhân phân tích. Nhóm cá thể hóa (huyết áp tâm thu trong khoảng 10% so với giá trị nền, truyền noradrenaline liên tục) có tỷ lệ SIRS kèm rối loạn chức năng cơ quan đến ngày 7 là 38,1% so với 51,7% (RR hiệu chỉnh 0,73); rối loạn chức năng cơ quan đến ngày 30 46,3% so với 63,4% (HR 0,66); rối loạn chức năng thận 32,7% so với 49,0%.",
+  "y_nghia": "Giữ huyết áp gần mức nền của từng bệnh nhân giảm biến chứng cơ quan sau mổ lớn; muốn làm được cần theo dõi huyết áp liên tục và xử trí sớm. Tử vong 30 ngày và thời gian nằm viện không khác biệt; hiệu quả nhỏ hơn mức thử nghiệm dự kiến.",
+  "link": "https://doi.org/10.1001/jama.2017.14172",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "tl024",
   "ten": "Guideline Brain Trauma Foundation phiên bản 4",
   "tac_gia": "Brain Trauma Foundation",
@@ -2270,6 +2371,22 @@ window.CATRUC_NGHIEN_CUU = [
   "ket_qua": "Sổ bộ chấn thương sọ não nặng tại Ấn Độ, 1.345 bệnh nhân (497 có theo dõi ICP). Sau hiệu chỉnh điểm xu hướng, xác suất tử vong trong viện 0,247 khi có theo dõi ICP so với 0,320 khi không (chênh −0,073; p = 0,003); kết quả tương tự khi loại bệnh nhân mở sọ giải ép sớm. Kết cục chức năng 6 tháng ở người sống không khác biệt có ý nghĩa.",
   "y_nghia": "Ở một nước thu nhập trung bình, theo dõi ICP gắn với giảm tử vong trong viện, bổ sung góc nhìn ngoài thử nghiệm BEST TRIP. Quan sát, chỉ 52% người sống có dữ liệu 6 tháng.",
   "link": "https://doi.org/10.1089/neu.2015.4015",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "ghosh-2016-oxy-cao-chuyen-hoa",
+  "ten": "Tăng oxy hít vào làm tăng chuyển hóa ái khí sau tổn thương não cấp",
+  "tac_gia": "Ghosh, Highton và cộng sự",
+  "nguon": "Journal of Cerebral Blood Flow & Metabolism",
+  "nam": 2016,
+  "chu_de": [
+   "Oxy mô não"
+  ],
+  "ket_qua": "16 bệnh nhân tổn thương não cấp thở máy (7 chấn thương sọ não, 8 xuất huyết dưới nhện, 1 xuất huyết não), 24–72 giờ sau tổn thương; FiO2 tăng lên 0,6 rồi 1,0. PbtO2 tăng 30,9 mmHg ở FiO2 1,0; tỷ lệ lactate/pyruvate vi thẩm phân giảm 3,07 và vẫn thấp khi về FiO2 nền; oxy hóa cytochrome c oxidase (đo bằng quang phổ cận hồng ngoại) tăng; CMRO2 ước tính 107,5% so với nền.",
+  "y_nghia": "Một phần mô não có thể bị giới hạn chuyển hóa do thiếu oxy ngay cả khi PbtO2 trên ngưỡng thiếu máu kinh điển; củng cố giá trị theo dõi PbtO2 đa thông số. Cỡ mẫu nhỏ, can thiệp ngắn; tác giả lưu ý tác hại tiềm tàng của tăng oxy.",
+  "link": "https://doi.org/10.1177/0271678X16679171",
   "viet_nam": false,
   "nhap": false,
   "ai": true
@@ -2567,6 +2684,23 @@ window.CATRUC_NGHIEN_CUU = [
   "ket_qua": "Cơ sở dữ liệu 22 trung tâm chấn thương bang New York (2000–2009), 2.134 bệnh nhân; trong 1.446 bệnh nhân được điều trị hạ ICP, 1.202 có đầu đo ICP và 244 không. Sau hiệu chỉnh tuổi, GCS, tụt huyết áp và CT, nhóm có theo dõi ICP có tử vong 2 tuần thấp hơn (p = 0,02).",
   "y_nghia": "Khi đã điều trị hạ áp lực nội sọ, điều trị nên được hướng dẫn bằng số đo ICP thay vì điều trị mù. Nghiên cứu quan sát.",
   "link": "https://doi.org/10.3171/2012.7.JNS111816",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "sorrentino-2012-nguong-prx",
+  "ten": "Ngưỡng tới hạn của phản ứng mạch não sau chấn thương sọ não",
+  "tac_gia": "Sorrentino và cộng sự",
+  "nguon": "Neurocritical Care",
+  "nam": 2012,
+  "chu_de": [
+   "Tự điều hòa và CPPopt",
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "Cơ sở dữ liệu Cambridge, 459 bệnh nhân. Ngưỡng phân tách tốt nhất: PRx 0,25 cho sống/tử vong và 0,05 cho kết cục thuận lợi; CPP 70 mmHg và ICP 22 mmHg cho cả hai kết cục. Ngưỡng ICP cho kết cục thuận lợi thấp hơn (18 mmHg) ở nữ và người trên 55 tuổi. Tuổi, GCS, ICP và PRx liên quan độc lập với tử vong và kết cục xấu.",
+  "y_nghia": "Nghiên cứu nền cho các ngưỡng PRx dùng rộng rãi hiện nay (0,25 và 0,05) và cho ngưỡng ICP 22 mmHg của BTF 2016; gợi ý nhóm cao tuổi và nữ dễ tổn thương hơn với tăng ICP. Một trung tâm, hồi cứu.",
+  "link": "https://doi.org/10.1007/s12028-011-9630-8",
   "viet_nam": false,
   "nhap": false,
   "ai": true
