@@ -361,11 +361,6 @@ bai("benes-2010-svv", "Tối ưu dịch trong mổ theo biến thiên thể tíc
     "120 bệnh nhân mổ bụng nguy cơ cao, nhóm can thiệp bù dịch theo SVV đo bằng Vigileo. Biến chứng 30 ngày 30% so với 58,3% (p = 0,0033), tổng biến chứng 34 so với 77; số đợt tụt huyết áp trong mổ trung vị 2 so với 3,5 (p = 0,0001); lactate cuối mổ 1,78 so với 2,25 mmol/L.",
     "Bù dịch theo SVV giúp huyết động ổn định hơn, lactate thấp hơn và ít biến chứng sau mổ. Một trung tâm, cần thử nghiệm đa trung tâm.",
     "https://doi.org/10.1186/cc9070")
-bai("megjhani-2022-cppopt-sah", "CPP tối ưu và oxy mô não trong xuất huyết dưới nhện do vỡ phình",
-    "Megjhani và cộng sự", "Stroke", 2022, ["Tự điều hòa và CPPopt", "Oxy mô não"],
-    "131 bệnh nhân tại hai trung tâm (Columbia, Aachen). PbtO2 trung vị 23,6 mmHg khi CPP thấp hơn CPPopt so với 25,0 mmHg khi CPP ≥ CPPopt (p < 0,001); PRx cao hơn khi CPP dưới CPPopt (0,11 so với 0,06). Thiếu oxy mô não (PbtO2 < 20 mmHg) chiếm khoảng 34,7% số đo, hơn một nửa xảy ra khi CPP dưới CPPopt; CPPopt trung vị 81,8 mmHg.",
-    "PbtO2 ổn định khi CPP ở mức hoặc trên CPPopt và giảm khi CPP thấp hơn; tác giả khuyến nghị kết hợp CPPopt để đặt đích áp lực và PbtO2 để phát hiện giảm tưới máu khu trú. Phân tích quan sát ở mức nhóm.",
-    "https://doi.org/10.1161/STROKEAHA.122.040339")
 bai("dallagiacoma-2022-synapse-ich", "Theo dõi ICP ở bệnh nhân xuất huyết não tự phát: kết quả từ SYNAPSE-ICU",
     "Dallagiacoma và cộng sự", "Neurology", 2022, ["Áp lực nội sọ"],
     "587 bệnh nhân xuất huyết não tự phát nằm ICU, 47,9% được theo dõi ICP; 46,6% bệnh nhân có ít nhất một đợt ICP ≥ 20 mmHg trong tuần đầu. Sau hiệu chỉnh bằng điểm xu hướng, theo dõi ICP liên quan giảm tử vong 6 tháng (HR 0,49; KTC 95% 0,35–0,71); kết cục thần kinh không khác biệt có ý nghĩa.",
@@ -457,16 +452,6 @@ bai("jiang-2026-ich-icp", "Điều trị dựa trên theo dõi ICP ở bệnh nh
     "https://doi.org/10.3389/fneur.2026.1943765")
 
 # ---------- Đợt 12: HPI không xâm lấn, CPPopt/LLR, nhi khoa ----------
-bai("maheshwari-2020-hpi-khong-xam-lan", "Hiệu năng của HPI với sóng huyết áp không xâm lấn ở bệnh nhân mổ ngoài tim",
-    "Maheshwari và cộng sự", "Journal of Clinical Monitoring and Computing", 2020, ["Huyết động", "Gây mê"],
-    "Phân tích thứ cấp thử nghiệm ngẫu nhiên, 305 bệnh nhân ASA III–IV có sóng huyết áp từ vòng bít ngón tay ClearSight. Dự báo tụt huyết áp trước 5 phút: độ nhạy và độ đặc hiệu 0,86 (AUC 0,93); trước 10 phút 0,83 (AUC 0,90); trước 15 phút 0,75 (AUC 0,84). Giá trị dự báo dương ở ngưỡng 85 là 0,83; HPI 80–89 cảnh báo trước trung vị 6,0 phút.",
-    "HPI tính từ sóng huyết áp không xâm lấn dự báo tụt huyết áp khá tốt, mở rộng ứng dụng cho bệnh nhân không đặt catheter động mạch. Độ chính xác thấp hơn đôi chút so với sóng xâm lấn; phân tích hậu kiểm, do Edwards tài trợ.",
-    "https://doi.org/10.1007/s10877-020-00463-5")
-bai("frassanito-2022-hpi-clearsight", "HPI với sóng huyết áp liên tục không xâm lấn (ClearSight) trong mổ ung thư phụ khoa",
-    "Frassanito và cộng sự", "Journal of Clinical Monitoring and Computing", 2022, ["Huyết động", "Gây mê"],
-    "Phân tích hồi cứu 28 bệnh nhân mổ ung thư phụ khoa lớn. HPI không xâm lấn dự báo tụt huyết áp trước 5 phút với AUC 0,93 (độ nhạy 0,86, độ đặc hiệu 0,86), trước 10 phút AUC 0,90 và trước 15 phút AUC 0,95; thay đổi MAP đơn thuần dự báo kém (AUC 0,55–0,62).",
-    "HPI từ vòng bít ngón tay cho dự báo tụt huyết áp chính xác theo thời gian thực. Cỡ mẫu nhỏ, hồi cứu một trung tâm, chưa đánh giá kết cục lâm sàng.",
-    "https://doi.org/10.1007/s10877-021-00763-4")
 bai("beqiri-2023-llr", "Giới hạn dưới phản ứng mạch não (LLR) làm đích CPP cá thể hóa trong chấn thương sọ não: phân tích CENTER-TBI",
     "Beqiri và cộng sự", "Critical Care", 2023, ["Tự điều hòa và CPPopt"],
     "171 bệnh nhân thuộc nhánh dữ liệu độ phân giải cao của CENTER-TBI. LLR tính được ở 98,8% bệnh nhân; LLR trung bình 7 ngày trên 60 mmHg ở khoảng 48% bệnh nhân. Phần trăm thời gian CPP dưới LLR dự báo tử vong 6 tháng (AUC 0,73); thêm chỉ số này vào mô hình IMPACT nâng AUC từ 0,84 lên 0,88.",
@@ -497,11 +482,6 @@ bai("chow-2021-pac-meta", "Catheter động mạch phổi ở bệnh nhân sốc
     "19 nghiên cứu quan sát, khoảng 2,7 triệu bệnh nhân sốc tim. Sau hiệu chỉnh, dùng catheter động mạch phổi liên quan giảm tử vong ở thời điểm theo dõi dài nhất (RR 0,72; KTC 95% 0,60–0,87); tử vong 30 ngày chưa khác biệt có ý nghĩa; nằm viện dài hơn 3,5 ngày.",
     "Bằng chứng quan sát gợi ý cân nhắc catheter động mạch phổi để đánh giá huyết động trong sốc tim. Chất lượng bằng chứng rất thấp, dị biệt lớn; cần thử nghiệm ngẫu nhiên.",
     "https://doi.org/10.1007/s12630-021-02083-2")
-bai("wettervik-2021-sah-icp-prx", "Diễn biến ICP, CPP, PRx và CPPopt theo thời gian trong xuất huyết dưới nhện độ nặng cao và liên quan kết cục",
-    "Svedung Wettervik và cộng sự", "Neurocritical Care", 2021, ["Áp lực nội sọ", "Tự điều hòa và CPPopt"],
-    "242 bệnh nhân theo dõi ICP/CPP suốt 10 ngày đầu (Uppsala). Ngày 1–3, thời gian ICP > 20 mmHg cao hơn ở nhóm kết cục xấu (6% so với 3%) và liên quan độc lập kết cục; giai đoạn co thắt muộn, PRx trung bình 0,22 so với 0,15 và thời gian CPP < 90 mmHg nhiều hơn ở nhóm xấu. Lệch CPP khỏi CPPopt không liên quan kết cục trong nhóm này.",
-    "Tránh tăng ICP sớm và duy trì CPP cao hơn (trên 70 mmHg) trong giai đoạn co thắt mạch, khi tự điều hòa suy giảm nhất, có thể cải thiện kết cục. Hồi cứu, chưa hiệu chỉnh đa so sánh.",
-    "https://doi.org/10.1007/s12028-020-01162-4")
 bai("vanderven-2021-hpi-icu", "Hiệu năng thuật toán học máy dự báo tụt huyết áp ở bệnh nhân COVID-19 thở máy tại ICU",
     "van der Ven và cộng sự", "Journal of Clinical Monitoring and Computing", 2021, ["Huyết động"],
     "41 bệnh nhân COVID-19 thở máy có catheter động mạch quay tại Amsterdam UMC. HPI dự báo tụt huyết áp với AUC 0,95; ngưỡng 90: độ nhạy 0,91, độ đặc hiệu 0,87, thời gian cảnh báo trung vị 3,93 phút; ngưỡng 85: độ nhạy 0,92, độ đặc hiệu 0,83. 93% bệnh nhân có ít nhất một đợt tụt huyết áp.",
@@ -512,11 +492,6 @@ bai("liu-2023-rso2-nhi-tim", "Tối ưu bão hòa oxy não vùng trong mổ tim 
     "Hồi cứu 61 trẻ nhũ nhi mổ tim bẩm sinh có tụt rScO2 ≥ 10% so với nền. Nhóm được xử trí khi tụt có tỷ lệ mê sảng sau mổ 25,0% so với 55,2% (p = 0,020), thời gian tụt ngắn hơn (4,5 so với 6,8 phút), thở máy ngắn hơn (4,2 so với 5,0 ngày) và nằm ICU tim ngắn hơn (8,2 so với 9,1 ngày). Xử trí phục hồi rScO2 ở 78,1% trường hợp.",
     "Chủ động xử trí tụt bão hòa oxy não trong mổ tim trẻ nhỏ gắn với ít mê sảng và kết cục ngắn hạn tốt hơn. Hồi cứu, một trung tâm, cần nghiên cứu tiến cứu.",
     "https://doi.org/10.5761/atcs.oa.23-00057")
-bai("wettervik-2024-prx-benh", "Khoảng PRx tối ưu khác nhau theo bệnh: so sánh xuất huyết dưới nhện và chấn thương sọ não",
-    "Svedung Wettervik và cộng sự", "Journal of Clinical Monitoring and Computing", 2024, ["Tự điều hòa và CPPopt"],
-    "487 bệnh nhân xuất huyết dưới nhện và 413 chấn thương sọ não tại Uppsala (2008–2018). Ở xuất huyết dưới nhện, PRx có quan hệ hình chữ U với kết cục: PRx gần 0 (0 đến +0,5) gắn với kết cục thuận lợi, còn PRx rất âm (−1 đến −0,75; OR 0,57) và rất dương (+0,75 đến +1) đều bất lợi. Ở chấn thương sọ não, chỉ PRx rất cao (+0,75 đến +1) liên quan độc lập kết cục xấu (OR 0,91).",
-    "Cách đọc PRx cần theo bệnh lý: ở xuất huyết dưới nhện, PRx quá âm cũng có thể phản ánh rối loạn. Giả thuyết cần kiểm định ngoài.",
-    "https://doi.org/10.1007/s10877-024-01168-9")
 bai("tol-2024-hpi-tu-tho", "HPI dự báo tụt huyết áp ở bệnh nhân tự thở, không thở máy tại phòng hồi tỉnh và ICU",
     "Tol và cộng sự", "Journal of Personalized Medicine", 2024, ["Huyết động"],
     "282 bệnh nhân (242 ICU, 40 phòng hồi tỉnh) với ít nhất 3 giờ dữ liệu không thở máy. HPI dự báo MAP < 65 mmHg với AUROC 0,94; ở ngưỡng 85: độ nhạy 1,00, độ đặc hiệu 0,79, giá trị dự báo dương 0,85. Bệnh nhân ở trạng thái tụt huyết áp 10,4% thời gian theo dõi.",
@@ -599,3 +574,80 @@ bai("vasile-2023-clearsight-mo-lay-thai", "Theo dõi không xâm lấn trong m�
     "Thuần tập tiến cứu 145 sản phụ nguy cơ (nghiệm pháp thay đổi tư thế dương tính) mổ lấy thai dưới gây tê tủy sống, theo dõi ClearSight/EV1000. Tụt MAP < 65 mmHg gặp ở 54,5% và < 60 mmHg ở 42,1%; toan nặng sơ sinh 1,4%; Apgar ≥ 9 ở 95,9% tại phút 1 và 100% tại phút 5.",
     "Theo dõi liên tục không xâm lấn phát hiện sớm tụt huyết áp mẹ và cho phép xử trí kịp thời, với kết cục sơ sinh tốt. Quan sát, không có nhóm chứng.",
     "https://doi.org/10.3390/jcm12237295")
+bai("veelo-2017-gdt-thuc-quan", "Điều trị theo đích và kết cục sau mổ thực quản: nghiên cứu cải tiến chất lượng",
+    "Veelo và cộng sự", "PLoS ONE", 2017, ["Huyết động", "Gây mê"],
+    "Nghiên cứu trước – sau tại Amsterdam, 199 bệnh nhân (100 điều trị theo thể tích nhát bóp với FloTrac/EV1000). Tổng biến chứng không khác biệt (54% so với 56%), nhưng viêm phổi giảm từ 29% xuống 15%, áp xe trung thất từ 12% xuống 3%, hoại tử ống dạ dày từ 5% xuống 0% và nằm ICU/hồi tỉnh > 48 giờ từ 28% xuống 12%; cân bằng dịch trong mổ thấp hơn.",
+    "Bù dịch theo thể tích nhát bóp gắn với giảm biến chứng hô hấp và biến chứng đặc thù mổ thực quản. Thiết kế trước – sau có nguy cơ sai lệch; cần thử nghiệm ngẫu nhiên lớn.",
+    "https://doi.org/10.1371/journal.pone.0172806")
+bai("flechet-2019-nirs-aki-nhi", "Đo oxy não bằng NIRS dự báo tổn thương thận cấp nặng ở trẻ sau mổ tim",
+    "Flechet và cộng sự", "Critical Care Explorations", 2019, ["Oxy mô não", "Nhi khoa"],
+    "Nghiên cứu tiến cứu mù 156 trẻ dưới 12 tuổi sau mổ tim bẩm sinh tại Leuven; 35% có tổn thương thận cấp nặng. Độ biến thiên tín hiệu NIRS não (RMSSD) dự báo trước 6 giờ với AUROC 0,68; kết hợp với mô hình lâm sàng nâng AUROC từ 0,75 lên 0,79 (p < 0,001).",
+    "Thông tin biến thiên từ NIRS não bổ sung giá trị cho dữ liệu lâm sàng thường quy trong dự báo tổn thương thận sau mổ tim trẻ em. Một trung tâm, cần kiểm định ngoài.",
+    "https://doi.org/10.1097/CCE.0000000000000063")
+bai("gist-2016-nirs-than-nhi", "Giảm NIRS thận trong mổ và kết cục bất lợi ở trẻ sau phẫu thuật tim",
+    "Gist và cộng sự", "Pediatric Critical Care Medicine", 2016, ["Oxy mô não", "Nhi khoa"],
+    "106 trẻ ≤ 4 tuổi hoặc ≤ 15 kg mổ tim có chạy tuần hoàn ngoài cơ thể. Giảm NIRS thận ≥ 20% kéo dài 20 phút (11,3% trẻ) liên quan thở máy dài hơn (58 so với 26 giờ), nằm ICU dài hơn (11 so với 5 ngày) và nằm viện dài hơn (22 so với 10 ngày); không liên quan tổn thương thận cấp (phần lớn mức nhẹ).",
+    "Theo dõi NIRS thận theo thời gian thực có thể giúp dự báo diễn biến hậu phẫu nặng ở trẻ mổ tim. Nhóm có biến cố NIRS nhiều tim một thất và thời gian chạy máy dài hơn; cần nghiên cứu đa trung tâm.",
+    "https://doi.org/10.1097/PCC.0000000000000674")
+bai("ko-2011-ich-cpp-pbto2", "Theo dõi đa phương thức để tối ưu CPP ở bệnh nhân hôn mê do xuất huyết não",
+    "Ko và cộng sự", "Stroke", 2011, ["Oxy mô não", "Tự điều hòa và CPPopt"],
+    "18 bệnh nhân xuất huyết não hôn mê theo dõi ICP, PbtO2, vi thẩm phân (trung vị 164 giờ). Xác suất thiếu oxy mô não tăng từ 21% lên 58% khi CPP giảm từ > 90 xuống < 50 mmHg; CPP < 60 mmHg (OR 1,8) và 70–80 mmHg (OR 1,5) đều tăng nguy cơ so với > 100 mmHg. Người sống có PRx 0,05 so với 0,32 và ICP 7,8 so với 16,4 mmHg ở người tử vong.",
+    "PbtO2 giúp xác định đích CPP cho từng bệnh nhân xuất huyết não; khi không có theo dõi đa phương thức, duy trì CPP > 80 mmHg có thể giảm thiếu oxy mô não. Nghiên cứu thăm dò, cỡ mẫu nhỏ.",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3202076/")
+bai("shaw-2022-ioh-akd", "Tụt huyết áp trong mổ liên quan bệnh thận cấp kéo dài sau mổ ngoài tim: thuần tập đa trung tâm",
+    "Shaw và cộng sự", "British Journal of Anaesthesia", 2022, ["Huyết động", "Gây mê"],
+    "112.912 ca mổ ngoài tim (cơ sở dữ liệu Optum, 2008–2017). Bệnh thận cấp kéo dài (0,6%) liên quan tụt huyết áp trong mổ ở ngưỡng MAP 55 mmHg theo trung bình trọng số thời gian (HR 1,13). Tỷ lệ tái nhập viện 30 ngày 33,5% ở nhóm bệnh thận cấp kéo dài so với 8,5% ở nhóm không bệnh thận.",
+    "Tụt huyết áp trong mổ không chỉ gắn với tổn thương thận cấp mà cả rối loạn thận kéo dài và tăng sử dụng dịch vụ y tế; chủ động phòng tụt huyết áp là cơ hội giảm biến chứng và chi phí. Quan sát.",
+    "https://doi.org/10.1016/j.bja.2022.03.027")
+bai("tang-2019-ioh-aki-tre", "Tụt huyết áp trong mổ và tổn thương thận cấp sau mổ ngoài tim ở bệnh nhân dưới 60 tuổi",
+    "Tang và cộng sự", "Kidney and Blood Pressure Research", 2019, ["Huyết động", "Gây mê"],
+    "Hồi cứu 4.952 bệnh nhân 18–60 tuổi; tổn thương thận cấp 3,76%. MAP < 55 mmHg kéo dài trên 20 phút liên quan mạnh tổn thương thận cấp (OR hiệu chỉnh 14,11; KTC 95% 5,02–39,69); trên 10 phút liên quan tổn thương thận giai đoạn I, trên 20 phút liên quan giai đoạn II–III.",
+    "Ngay cả bệnh nhân trẻ cũng cần kiểm soát huyết áp chặt trong mổ. Một trung tâm, hồi cứu; ngưỡng thời gian trình bày chưa thống nhất giữa tóm tắt và toàn văn.",
+    "https://doi.org/10.1159/000498990")
+
+# ---------- Đợt 15 ----------
+bai("kovacs-2021-cpp-theo-pbto2", "CPP tối ưu hướng dẫn bằng đo áp lực oxy mô não",
+    "Kovacs và cộng sự", "Frontiers in Neurology", 2021, ["Oxy mô não", "Tự điều hòa và CPPopt"],
+    "53 bệnh nhân tổn thương não cấp tại Erasme. Ngày 1, nâng CPP từng bậc 73 → 83 → 92 mmHg làm PbtO2 tăng 20 → 22 → 24 mmHg (p < 0,001); CPP trung vị để đạt PbtO2 ≥ 20 mmHg là 79 mmHg, ổn định ở các ngày 2–5 (khoảng 80 mmHg). 47% bệnh nhân đáp ứng, nhóm này có PbtO2 nền thấp hơn (17 so với 22 mmHg).",
+    "PbtO2 giúp cá thể hóa đích CPP, thường cao hơn mức > 60 mmHg chung, nhất là khi PbtO2 nền thấp. Một trung tâm, cỡ mẫu nhỏ.",
+    "https://doi.org/10.3389/fneur.2021.732830")
+bai("lund-2024-thieu-oxy-icp-binh-thuong", "Thiếu oxy não và khủng hoảng chuyển hóa thường gặp ở tổn thương não cấp dù ICP bình thường",
+    "Lund và cộng sự", "Scientific Reports", 2024, ["Oxy mô não", "Áp lực nội sọ"],
+    "Hồi cứu 94 bệnh nhân (52 xuất huyết dưới nhện, 42 chấn thương sọ não) tại Copenhagen. Khi ICP bình thường vẫn có thiếu oxy não (PbtO2 < 20 mmHg) ở 40% số đo xuất huyết dưới nhện và 31% chấn thương sọ não; khủng hoảng chuyển hóa ở 8% và 16%. CPP < 60 mmHg tăng nguy cơ thiếu oxy (OR 2,13); thời gian PbtO2 < 20 mmHg liên quan kết cục 6 tháng ở phân tích chung.",
+    "Theo dõi ICP/CPP thông thường không phát hiện hết các đợt nguy hiểm cho não; theo dõi đa phương thức giúp phát hiện thiếu máu ẩn và cá thể hóa điều trị. Hồi cứu một trung tâm, liên quan kết cục chưa rõ ở từng nhóm bệnh.",
+    "https://doi.org/10.1038/s41598-024-75129-2")
+bai("ferreira-2025-pediasat", "Điều trị theo đích với theo dõi ScvO2 liên tục trong mổ tim trẻ em: thử nghiệm ngẫu nhiên PediaSat",
+    "Ferreira và cộng sự", "Brazilian Journal of Anesthesiology", 2025, ["Huyết động", "Nhi khoa"],
+    "65 trẻ mổ tim bẩm sinh có chạy tuần hoàn ngoài cơ thể tại São Paulo (32 theo dõi ScvO2 liên tục bằng catheter PediaSat). Kết cục chính (thanh thải lactate 24 giờ > 30%) không khác biệt (59,4% so với 60,6%); nhóm PediaSat thở máy ngắn hơn (22 so với 64 giờ), dùng vận mạch ngắn hơn và nằm ICU ngắn hơn (6 so với 8 ngày).",
+    "Theo dõi ScvO2 liên tục có thể rút ngắn thở máy và nằm ICU sau mổ tim trẻ em, dù không thay đổi thanh thải lactate. Một trung tâm, không mù; một số số liệu trong bảng chưa nhất quán.",
+    "https://doi.org/10.1016/j.bjane.2025.844614")
+bai("lee-2014-hvx-nhi-ngung-tim", "Nghiên cứu thí điểm phản ứng mạch não sau ngừng tim ở trẻ em",
+    "Lee và cộng sự", "Resuscitation", 2014, ["Tự điều hòa và CPPopt", "Oxy mô não", "Nhi khoa"],
+    "36 trẻ sau ngừng tim tại PICU Johns Hopkins, tự điều hòa đánh giá bằng chỉ số HVx từ NIRS. Ở trẻ không ECMO, diện tích dưới MAP tối ưu lớn hơn liên quan tử vong do thần kinh (giờ 0–48, p = 0,04) và cần mở khí quản/mở dạ dày (giờ 24–48); MAP tối ưu xác định được ở mọi trẻ, tăng theo tuổi và thường khác bách phân vị 50 theo tuổi.",
+    "Thời gian huyết áp dưới khoảng tối ưu cá thể có thể dự báo kết cục thần kinh xấu sau ngừng tim ở trẻ em; gợi ý cá thể hóa đích huyết áp. Thí điểm nhỏ, lực thống kê thấp.",
+    "https://doi.org/10.1016/j.resuscitation.2014.07.006")
+bai("veldeman-2025-dci-hoi-phuc", "Đặc điểm chuyển hóa và tự điều hòa của thiếu máu não muộn có hồi phục sau xuất huyết dưới nhện: thuần tập theo dõi đa phương thức",
+    "Veldeman và cộng sự", "Critical Care", 2025, ["Tự điều hòa và CPPopt", "Oxy mô não"],
+    "Thuần tập tiến cứu 268 bệnh nhân, 126 bệnh nhân hôn mê được theo dõi ICP, PbtO2 và/hoặc vi thẩm phân; phân tích 63 bệnh nhân có giảm tưới máu trên CT. PRx thấp hơn (OR 2,70) và tỷ lệ lactate/pyruvate thấp hơn (OR 1,02) liên quan độc lập với đáp ứng điều trị và tránh nhồi máu, ghi nhận trước giảm tưới máu hơn 24 giờ.",
+    "Mất phản ứng mạch não và rối loạn chuyển hóa xuất hiện trước giảm tưới máu; theo dõi thần kinh xâm lấn giúp nhận diện bệnh nhân có khả năng đáp ứng điều trị thiếu máu não muộn. Cỡ mẫu nhỏ, vi thẩm phân mang tính khu trú.",
+    "https://doi.org/10.1186/s13054-025-05460-1")
+bai("owen-2022-prx-orx-sah", "Tự điều hòa não liên quan kết cục và khử cực lan tỏa trong xuất huyết dưới nhện do vỡ phình",
+    "Owen và cộng sự", "Stroke", 2022, ["Tự điều hòa và CPPopt", "Oxy mô não"],
+    "19 bệnh nhân mổ kẹp phình có theo dõi khử cực lan tỏa, tổng 4.102 giờ. PRx từ đầu dò nhu mô (cửa sổ 30 phút) ở ngưỡng 0,3 phân tách hoàn toàn kết cục tốt và xấu 90 ngày; ORx (chỉ số phản ứng oxy) cũng liên quan kết cục xấu (OR 1,208). PRx và ORx liên quan sự xuất hiện khử cực lan tỏa, ngưỡng phân biệt chủ yếu 0,3–0,5.",
+    "PRx và ORx là các chỉ số tự điều hòa hữu ích nhất trong dự báo kết cục xuất huyết dưới nhện; khử cực lan tỏa có thể là cơ chế của thiếu máu não muộn. Một trung tâm, cỡ mẫu nhỏ.",
+    "https://doi.org/10.1161/STROKEAHA.121.037184")
+bai("ikeda-2014-foresight-sjvo2", "Độ chính xác của máy đo oxy não NIRS và giá trị ước tính bão hòa oxy tĩnh mạch cảnh",
+    "Ikeda và cộng sự", "Anesthesia & Analgesia", 2014, ["Oxy mô não"],
+    "18 người tình nguyện khỏe mạnh qua quy trình gây thiếu oxy có kiểm soát (246 mẫu động mạch, 253 mẫu tĩnh mạch cảnh). SctO2 của FORE-SIGHT so với giá trị tham chiếu: sai số 0,09%, độ lệch chuẩn 2,92%, hệ số tương hợp 0,83. SnvO2 tính không xâm lấn so với SjvO2 đo máu: sai số 0,20%, hệ số tương hợp 0,79, độ dốc 0,98.",
+    "FORE-SIGHT đo chính xác bão hòa oxy mô não thùy trán và có thể ước tính không xâm lấn bão hòa oxy tĩnh mạch cảnh. Nghiên cứu trên người khỏe, do nhà sản xuất tài trợ; cần xác định giá trị lâm sàng.",
+    "https://doi.org/10.1213/ANE.0000000000000463")
+bai("nasr-2018-foresight-elite-nhi", "Kiểm định máy NIRS thế hệ hai ở trẻ em bệnh tim bẩm sinh",
+    "Nasr và cộng sự", "Anesthesia & Analgesia", 2018, ["Oxy mô não", "Nhi khoa"],
+    "61 trẻ (trung bình 4,5 tuổi, 17 kg) thông tim, so sánh SctO2 của FORE-SIGHT Elite (cảm biến cỡ trung) với tham chiếu 0,3 × SaO2 + 0,7 × SjbO2. Sai số −0,30% (giới hạn đồng thuận −10,56% đến 9,95%), hệ số tương hợp 0,873, độ dốc hồi quy Deming 0,966; tương quan hai bên trán r = 0,91.",
+    "FORE-SIGHT Elite đo chính xác bão hòa oxy não tuyệt đối ở trẻ em bệnh tim bẩm sinh. Nghiên cứu có tài trợ của nhà sản xuất.",
+    "https://b2b.sigmaaldrich.com/KR/ko/tech-docs/paper/1216954")
+bai("purins-2014-pto-vi-tham-phan", "Oxy mô não và kiểu chuyển hóa não trong chấn thương sọ não khu trú và lan tỏa",
+    "Purins và cộng sự", "Frontiers in Neurology", 2014, ["Oxy mô não"],
+    "23 bệnh nhân chấn thương sọ não nặng tại Uppsala theo dõi bằng đầu dò Neurovent-PTO (ICP, PbtO2, nhiệt độ) kèm vi thẩm phân, trung bình 199 giờ. Khi PbtO2 < 5 mmHg, đáp ứng chuyển hóa khác nhau theo loại tổn thương và vị trí đầu dò: glutamate tăng rõ nhất ở tổn thương sợi trục lan tỏa (78,2 µmol/L); PbtO2 < 10 mmHg chiếm khoảng 5,8–11,4% số mẫu tùy nhóm.",
+    "Theo dõi PbtO2 bổ sung thông tin quan trọng cho ICP và CPP, và bổ trợ chứ không thay thế vi thẩm phân. Cỡ mẫu nhỏ, chưa phân tích đa biến.",
+    "https://doi.org/10.3389/fneur.2014.00064")
