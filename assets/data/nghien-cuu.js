@@ -2885,7 +2885,7 @@ window.CATRUC_NGHIEN_CUU = [
   ],
   "ket_qua": "Dữ liệu 22 trung tâm chấn thương bang New York, 2001–2009. Tử vong 2 tuần do chấn thương sọ não nặng giảm từ 22% xuống 13%, song song với tăng tuân thủ hướng dẫn, đặc biệt các khuyến cáo theo dõi ICP và quản lý CPP. Tỷ lệ bệnh nhân có ICP trên 25 mmHg giảm từ 42% xuống 29% (p = 0,0001).",
   "y_nghia": "Tuân thủ hướng dẫn, trong đó theo dõi ICP và quản lý CPP là trọng tâm, đi kèm giảm mạnh tử vong; ủng hộ triển khai phác đồ có theo dõi áp lực nội sọ. Nghiên cứu xu hướng theo thời gian, không chứng minh được quan hệ nhân quả.",
-  "link": "https://doi.org/10.3171/2013.8.JNS13276",
+  "link": "https://vivo.weill.cornell.edu/display/pubid24098983",
   "viet_nam": false,
   "nhap": false,
   "ai": true
@@ -2980,7 +2980,7 @@ window.CATRUC_NGHIEN_CUU = [
    "Oxy mô não"
   ],
   "ket_qua": "Tổng quan các nghiên cứu 1993–2010 so sánh điều trị theo ICP/CPP kết hợp PbtO2 với ICP/CPP đơn thuần; 4 nghiên cứu với 491 bệnh nhân vào phân tích cuối. Kết cục thuận lợi 61,2% ở nhóm có PbtO2 so với 41,9% ở nhóm chỉ ICP/CPP; điều trị dựa trên PbtO2 liên quan kết cục thuận lợi (OR 2,1; KTC 95% 1,4–3,1).",
-  "y_nghia": "Phối hợp PbtO2 với ICP/CPP gắn với kết cục tốt hơn; mức lợi ích tiềm năng lớn là cơ sở cho các thử nghiệm ngẫu nhiên BOOST-3, OXY-TC và BONANZA. Dữ liệu từ nghiên cứu quan sát với chứng lịch sử hoặc đồng thời.",
+  "y_nghia": "Phối hợp PbtO2 với ICP/CPP gắn với kết cục tốt hơn; mức lợi ích tiềm năng lớn là cơ sở cho các thử nghiệm ngẫu nhiên lớn như BOOST-3 và BONANZA. Dữ liệu từ nghiên cứu quan sát với chứng lịch sử hoặc đồng thời.",
   "link": "https://doi.org/10.1007/s12028-011-9621-9",
   "viet_nam": false,
   "nhap": false,
