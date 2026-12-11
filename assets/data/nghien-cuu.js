@@ -723,6 +723,56 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "kranawetter-2024-cppopt-nang-huyet-ap",
+  "ten": "CPP tối ưu khi nâng huyết áp điều trị và ảnh hưởng lên nhồi máu muộn, kết cục sau xuất huyết dưới nhện",
+  "tac_gia": "Kranawetter, Malinova và cộng sự",
+  "nguon": "Scientific Reports",
+  "nam": 2024,
+  "chu_de": [
+   "Tự điều hòa và CPPopt"
+  ],
+  "ket_qua": "93 bệnh nhân xuất huyết dưới nhện có theo dõi ICP và huyết áp xâm lấn (58 được nâng huyết áp điều trị). Xác định được CPPopt dạng đường cong lõm ở 76,9% trường hợp; CPPopt trung vị khi nâng huyết áp 103 mmHg. Bệnh nhân nhồi máu muộn có 57% thời gian nâng huyết áp với CPP dưới CPPopt, so với 33% ở nhóm không nhồi máu; thời gian dưới CPPopt tương quan với nhồi máu (r = 0,39) và độ lệch CPP − CPPopt tương quan với mRS.",
+  "y_nghia": "CPPopt có thể dẫn đường cho liệu pháp nâng huyết áp trong co thắt mạch: nâng chưa tới CPPopt gắn với nhồi máu muộn nhiều hơn. Hồi cứu, một trung tâm, chỉ định nâng huyết áp không theo phác đồ cố định.",
+  "link": "https://doi.org/10.1038/s41598-024-82507-3",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "yoshikawa-2024-hpi-vs-flotrac",
+  "ten": "HPI so với điều trị huyết động theo đích kinh điển để giảm tụt huyết áp trong mổ ngoài tim: thử nghiệm ngẫu nhiên",
+  "tac_gia": "Yoshikawa và cộng sự",
+  "nguon": "Journal of Clinical Anesthesia",
+  "nam": 2024,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "Thử nghiệm ngẫu nhiên một trung tâm tại Sapporo, 64 người lớn mổ lớn ngoài tim; nhóm chứng điều trị theo đích bằng FloTrac, nhóm can thiệp thêm HPI (loại trừ dP/dt và Eadyn khỏi phác đồ để đánh giá riêng tác dụng của HPI). TWA vùng dưới ngưỡng 0,19 so với 0,66 mmHg (chênh trung vị −0,41; KTC 95% −0,69 đến −0,10; p = 0,005). Nhóm HPI dùng noradrenaline sớm hơn (40% so với 17%); lượng dịch và chế phẩm máu không khác biệt.",
+  "y_nghia": "HPI tự nó giảm gánh nặng tụt huyết áp so với điều trị theo đích đơn thuần, chủ yếu nhờ dùng thuốc co mạch sớm. Một trung tâm, cỡ mẫu nhỏ, chưa đánh giá kết cục lâm sàng.",
+  "link": "https://doi.org/10.1016/j.jclinane.2023.111348",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "szrama-2024-hpi-mo-bung",
+  "ten": "Tần suất tụt huyết áp chu phẫu trong mổ bụng lớn khi theo dõi bằng phân tích sóng động mạch và HPI: phân tích hồi cứu",
+  "tac_gia": "Szrama và cộng sự",
+  "nguon": "Journal of Personalized Medicine",
+  "nam": 2024,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "123 bệnh nhân mổ bụng lớn tại Ba Lan: 61 theo dõi cung lượng tim qua sóng động mạch (FloTrac) và 62 có thêm thuật toán HPI. Thời gian tụt huyết áp trung bình 8,1 phút ở nhóm HPI so với 27,9 phút ở nhóm FloTrac (p = 0,000023); TWA tụt huyết áp cũng thấp hơn có ý nghĩa (p = 0,000009).",
+  "y_nghia": "Trong thực hành thường quy, bổ sung HPI vào theo dõi sóng động mạch giảm cả tần suất lẫn thời gian tụt huyết áp chu phẫu. Hồi cứu, một trung tâm, không ngẫu nhiên.",
+  "link": "https://doi.org/10.3390/jpm14020174",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "tl010",
   "ten": "Lệch CPP so với CPPopt và oxy mô não sau chảy máu dưới nhện",
   "tac_gia": "Megjhani và cộng sự",
@@ -1601,6 +1651,23 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "tsoumpa-2021-hpi-gdht",
+  "ten": "HPI tích hợp trong phác đồ điều trị huyết động theo đích ở phẫu thuật nguy cơ trung bình và cao",
+  "tac_gia": "Tsoumpa và cộng sự",
+  "nguon": "Journal of Clinical Medicine",
+  "nam": 2021,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "Thử nghiệm ngẫu nhiên một trung tâm tại Athens, 99 bệnh nhân phân tích (49 HPI, 50 chứng), chủ yếu mổ tiêu hóa và gan mật. TWA của MAP dưới 65 mmHg 0,16 so với 0,50 mmHg (p = 0,0003); thời gian tụt huyết áp 8,7 so với 24,2 phút; số cơn tụt huyết áp 26 so với 73. Bác sĩ xử trí theo 91% cảnh báo HPI; lượng dịch tương đương; biến chứng, thời gian nằm viện và tử vong không khác biệt.",
+  "y_nghia": "Đưa HPI vào phác đồ huyết động theo đích giảm khoảng hai phần ba gánh nặng tụt huyết áp trong mổ. Nhóm HPI có thời gian tăng huyết áp dài hơn, tác giả cho là do xử trí quá mức và khuyến nghị tinh chỉnh phác đồ; một trung tâm, không đủ lực cho kết cục lâm sàng.",
+  "link": "https://doi.org/10.3390/jcm10245884",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "hype",
   "ten": "HYPE: cảnh báo sớm tụt huyết áp bằng HPI trong mổ ngoài tim",
   "tac_gia": "Wijnberge và cộng sự",
@@ -2393,6 +2460,23 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "malbouisson-2017-ppv-da-trung-tam",
+  "ten": "Bù dịch theo đích dựa trên biến thiên áp lực mạch trong phẫu thuật nguy cơ cao: nghiên cứu thực hành đa trung tâm",
+  "tac_gia": "Malbouisson và cộng sự",
+  "nguon": "BMC Anesthesiology",
+  "nam": 2017,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "Nghiên cứu trước – sau tại 3 bệnh viện Brazil, 256 bệnh nhân (ghép điểm xu hướng 84 mỗi nhóm), ngưỡng PPV 10%. Thời gian nằm viện sau mổ 8 so với 11 ngày (HR 0,6); biến chứng và tử vong gộp OR 0,59; tỷ lệ truyền máu 24 giờ đầu 13,1% so với 32,1%; còn thở máy ở giờ 24: 3,2% so với 9,7%; dịch tinh thể trong mổ ít hơn (4.500 so với 5.000 mL).",
+  "y_nghia": "Áp dụng PPV vào thực hành thường quy ở nhiều trung tâm vẫn rút ngắn nằm viện và giảm biến chứng, đồng thời không làm tăng lượng dịch. Không ngẫu nhiên, không làm mù; tử vong không khác biệt có ý nghĩa.",
+  "link": "https://doi.org/10.1186/s12871-017-0356-9",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "tl024",
   "ten": "Guideline Brain Trauma Foundation phiên bản 4",
   "tac_gia": "Brain Trauma Foundation",
@@ -2724,6 +2808,23 @@ window.CATRUC_NGHIEN_CUU = [
   "ai": true
  },
  {
+  "id": "benes-2014-gdft-dong-meta",
+  "ten": "Hiệu quả của bù dịch theo đích dựa trên chỉ số động lên kết cục sau mổ: phân tích gộp các thử nghiệm ngẫu nhiên",
+  "tac_gia": "Benes, Giglio, Brienza, Michard",
+  "nguon": "Critical Care",
+  "nam": 2014,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "14 thử nghiệm ngẫu nhiên, 961 bệnh nhân phẫu thuật; chỉ số dùng gồm SVV (8 nghiên cứu), PPV (4), SPV và PVI, ngưỡng kích hoạt khoảng 9–13%. Bù dịch theo chỉ số động giảm biến chứng chung (OR 0,51; KTC 95% 0,34–0,75), biến chứng nhiễm trùng (OR 0,45), tim mạch (OR 0,55), tiêu hóa – gan (OR 0,56) và rút ngắn nằm ICU 0,75 ngày.",
+  "y_nghia": "Dùng SVV/PPV để quyết định truyền dịch trong mổ giảm khoảng một nửa nguy cơ biến chứng; chỉ số động có thể thay thế các phác đồ dựa trên lưu lượng. Thử nghiệm nhỏ, dị biệt về phác đồ; một số tác giả có liên quan nhà sản xuất thiết bị.",
+  "link": "https://doi.org/10.1186/s13054-014-0584-z",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
   "id": "cecconi-2013-gdt",
   "ten": "Điều trị theo đích ở bệnh nhân phẫu thuật: hiệu quả theo nhóm nguy cơ",
   "tac_gia": "Cecconi và cộng sự",
@@ -2752,6 +2853,39 @@ window.CATRUC_NGHIEN_CUU = [
   "ket_qua": "Tổng quan hệ thống 11 nghiên cứu, 272 bệnh nhân, 15 phép so sánh. Chênh lệch trung bình nhiệt độ não trừ nhiệt độ trung tâm dao động khoảng −0,8 °C đến +1,4 °C; chênh lệch lớn nhất khi hạ thân nhiệt.",
   "y_nghia": "Nhiệt độ trung tâm không thay thế tin cậy cho nhiệt độ não; đo trực tiếp nhiệt độ não là cách tốt nhất, nhất là khi kiểm soát thân nhiệt. Các nghiên cứu gốc nhỏ, mô tả.",
   "link": "https://doi.org/10.1186/cc11892",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "alali-2013-icp-tqip",
+  "ten": "Theo dõi áp lực nội sọ trong chấn thương sọ não nặng: kết quả từ chương trình TQIP của Hội Phẫu thuật viên Hoa Kỳ",
+  "tac_gia": "Alali và cộng sự",
+  "nguon": "Journal of Neurotrauma",
+  "nam": 2013,
+  "chu_de": [
+   "Áp lực nội sọ"
+  ],
+  "ket_qua": "10.628 người lớn chấn thương sọ não nặng (GCS ≤ 8 có tổn thương nội sọ cấp) tại 155 trung tâm chấn thương Mỹ và Canada, 2009–2011; 17,6% được theo dõi ICP. Theo dõi ICP liên quan tử vong trong viện thấp hơn (OR hiệu chỉnh 0,44; KTC 95% 0,31–0,63). Ở cấp bệnh viện, nhóm bệnh viện dùng theo dõi ICP nhiều nhất có tử vong thấp hơn nhóm dùng ít nhất (OR 0,52).",
+  "y_nghia": "Dữ liệu sổ bộ lớn ủng hộ mở rộng theo dõi ICP ở chấn thương sọ não nặng. Hồi cứu, có thể còn nhiễu và sai lệch chọn bệnh; chỉ đánh giá tử vong trong viện, thiếu dữ liệu đồng tử.",
+  "link": "https://doi.org/10.1089/neu.2012.2802",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "gerber-2013-btf-tu-vong",
+  "ten": "Giảm rõ rệt tử vong ở bệnh nhân chấn thương sọ não nặng khi tuân thủ hướng dẫn Brain Trauma Foundation",
+  "tac_gia": "Gerber, Chiu, Carney, Härtl, Ghajar",
+  "nguon": "Journal of Neurosurgery",
+  "nam": 2013,
+  "chu_de": [
+   "Áp lực nội sọ",
+   "Guideline"
+  ],
+  "ket_qua": "Dữ liệu 22 trung tâm chấn thương bang New York, 2001–2009. Tử vong 2 tuần do chấn thương sọ não nặng giảm từ 22% xuống 13%, song song với tăng tuân thủ hướng dẫn, đặc biệt các khuyến cáo theo dõi ICP và quản lý CPP. Tỷ lệ bệnh nhân có ICP trên 25 mmHg giảm từ 42% xuống 29% (p = 0,0001).",
+  "y_nghia": "Tuân thủ hướng dẫn, trong đó theo dõi ICP và quản lý CPP là trọng tâm, đi kèm giảm mạnh tử vong; ủng hộ triển khai phác đồ có theo dõi áp lực nội sọ. Nghiên cứu xu hướng theo thời gian, không chứng minh được quan hệ nhân quả.",
+  "link": "https://doi.org/10.3171/2013.8.JNS13276",
   "viet_nam": false,
   "nhap": false,
   "ai": true
@@ -2832,6 +2966,22 @@ window.CATRUC_NGHIEN_CUU = [
   "ket_qua": "Cơ sở dữ liệu Cambridge, 459 bệnh nhân. Ngưỡng phân tách tốt nhất: PRx 0,25 cho sống/tử vong và 0,05 cho kết cục thuận lợi; CPP 70 mmHg và ICP 22 mmHg cho cả hai kết cục. Ngưỡng ICP cho kết cục thuận lợi thấp hơn (18 mmHg) ở nữ và người trên 55 tuổi. Tuổi, GCS, ICP và PRx liên quan độc lập với tử vong và kết cục xấu.",
   "y_nghia": "Nghiên cứu nền cho các ngưỡng PRx dùng rộng rãi hiện nay (0,25 và 0,05) và cho ngưỡng ICP 22 mmHg của BTF 2016; gợi ý nhóm cao tuổi và nữ dễ tổn thương hơn với tăng ICP. Một trung tâm, hồi cứu.",
   "link": "https://doi.org/10.1007/s12028-011-9630-8",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
+ },
+ {
+  "id": "nangunoori-2012-pbto2-tong-quan",
+  "ten": "Điều trị dựa trên oxy mô não và kết cục sau chấn thương sọ não nặng: tổng quan hệ thống",
+  "tac_gia": "Nangunoori, Maloney-Wilensky, Stiefel và cộng sự",
+  "nguon": "Neurocritical Care",
+  "nam": 2012,
+  "chu_de": [
+   "Oxy mô não"
+  ],
+  "ket_qua": "Tổng quan các nghiên cứu 1993–2010 so sánh điều trị theo ICP/CPP kết hợp PbtO2 với ICP/CPP đơn thuần; 4 nghiên cứu với 491 bệnh nhân vào phân tích cuối. Kết cục thuận lợi 61,2% ở nhóm có PbtO2 so với 41,9% ở nhóm chỉ ICP/CPP; điều trị dựa trên PbtO2 liên quan kết cục thuận lợi (OR 2,1; KTC 95% 1,4–3,1).",
+  "y_nghia": "Phối hợp PbtO2 với ICP/CPP gắn với kết cục tốt hơn; mức lợi ích tiềm năng lớn là cơ sở cho các thử nghiệm ngẫu nhiên BOOST-3, OXY-TC và BONANZA. Dữ liệu từ nghiên cứu quan sát với chứng lịch sử hoặc đồng thời.",
+  "link": "https://doi.org/10.1007/s12028-011-9621-9",
   "viet_nam": false,
   "nhap": false,
   "ai": true
@@ -2936,6 +3086,23 @@ window.CATRUC_NGHIEN_CUU = [
   "nhap": false,
   "ai": true,
   "nam": 2007
+ },
+ {
+  "id": "lopes-2007-ppv-gdt",
+  "ten": "Bù dịch theo đích dựa trên biến thiên áp lực mạch trong phẫu thuật nguy cơ cao: thử nghiệm ngẫu nhiên thí điểm",
+  "tac_gia": "Lopes và cộng sự",
+  "nguon": "Critical Care",
+  "nam": 2007,
+  "chu_de": [
+   "Huyết động",
+   "Gây mê"
+  ],
+  "ket_qua": "33 bệnh nhân phẫu thuật nguy cơ cao (17 can thiệp, 16 chứng). Nhóm can thiệp truyền dịch để đưa ΔPP từ 22% xuống dưới 10%. Biến chứng mỗi bệnh nhân 1,4 so với 3,9 (p = 0,015); tỷ lệ có biến chứng 41% so với 75%; thời gian thở máy trung vị 1 so với 5 ngày, nằm ICU 3 so với 9 ngày, nằm viện 7 so với 17 ngày (p < 0,01).",
+  "y_nghia": "Thử nghiệm kinh điển cho thấy tối ưu dịch theo PPV trong mổ có thể giảm mạnh biến chứng và thời gian nằm viện. Cỡ mẫu nhỏ, dừng sớm sau phân tích giữa kỳ nên có thể phóng đại hiệu quả; nhóm chứng không theo phác đồ dịch chuẩn.",
+  "link": "https://doi.org/10.1186/cc6117",
+  "viet_nam": false,
+  "nhap": false,
+  "ai": true
  },
  {
   "id": "lealnoval-2006-truyen-mau-pbto2",

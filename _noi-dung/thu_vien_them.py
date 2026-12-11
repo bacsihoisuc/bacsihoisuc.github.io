@@ -838,3 +838,59 @@ bai("ziai-2019-icp-ivh-clear3", "Tăng áp lực nội sọ và giảm CPP ở x
     "Phân tích định trước từ thử nghiệm CLEAR III, 499 bệnh nhân dẫn lưu não thất tại 73 trung tâm. 72,8% bệnh nhân có ít nhất một lần ICP trên 20 mmHg. ICP trên 20 mmHg liên quan tử vong ngày 30 (OR 1,48) và ICP trên 30 mmHg (OR 2,47); CPP dưới 60 mmHg liên quan tử vong ngày 30 (OR 2,82), CPP dưới 65 mmHg liên quan tử vong và mRS xấu ngày 180. Cả mức độ và thời gian của các tổn thương này đều liên quan tử vong.",
     "Tăng ICP và giảm CPP thường gặp ở xuất huyết não thất nặng và liên quan kết cục, trong đó gánh nặng CPP thấp có thể quan trọng hơn ICP; ủng hộ theo dõi liên tục cả ICP lẫn CPP. Quan sát, số đo ngắt quãng mỗi 4 giờ, tác giả xem là kết quả tạo giả thuyết.",
     "https://doi.org/10.1097/CCM.0000000000003848")
+
+# ---------- Đợt 22: chỉ số động (PPV/SVV) dẫn đường bù dịch, CPPopt khi nâng huyết áp ----------
+bai("benes-2014-gdft-dong-meta", "Hiệu quả của bù dịch theo đích dựa trên chỉ số động lên kết cục sau mổ: phân tích gộp các thử nghiệm ngẫu nhiên",
+    "Benes, Giglio, Brienza, Michard", "Critical Care", 2014, ["Huyết động", "Gây mê"],
+    "14 thử nghiệm ngẫu nhiên, 961 bệnh nhân phẫu thuật; chỉ số dùng gồm SVV (8 nghiên cứu), PPV (4), SPV và PVI, ngưỡng kích hoạt khoảng 9–13%. Bù dịch theo chỉ số động giảm biến chứng chung (OR 0,51; KTC 95% 0,34–0,75), biến chứng nhiễm trùng (OR 0,45), tim mạch (OR 0,55), tiêu hóa – gan (OR 0,56) và rút ngắn nằm ICU 0,75 ngày.",
+    "Dùng SVV/PPV để quyết định truyền dịch trong mổ giảm khoảng một nửa nguy cơ biến chứng; chỉ số động có thể thay thế các phác đồ dựa trên lưu lượng. Thử nghiệm nhỏ, dị biệt về phác đồ; một số tác giả có liên quan nhà sản xuất thiết bị.",
+    "https://doi.org/10.1186/s13054-014-0584-z")
+bai("lopes-2007-ppv-gdt", "Bù dịch theo đích dựa trên biến thiên áp lực mạch trong phẫu thuật nguy cơ cao: thử nghiệm ngẫu nhiên thí điểm",
+    "Lopes và cộng sự", "Critical Care", 2007, ["Huyết động", "Gây mê"],
+    "33 bệnh nhân phẫu thuật nguy cơ cao (17 can thiệp, 16 chứng). Nhóm can thiệp truyền dịch để đưa ΔPP từ 22% xuống dưới 10%. Biến chứng mỗi bệnh nhân 1,4 so với 3,9 (p = 0,015); tỷ lệ có biến chứng 41% so với 75%; thời gian thở máy trung vị 1 so với 5 ngày, nằm ICU 3 so với 9 ngày, nằm viện 7 so với 17 ngày (p < 0,01).",
+    "Thử nghiệm kinh điển cho thấy tối ưu dịch theo PPV trong mổ có thể giảm mạnh biến chứng và thời gian nằm viện. Cỡ mẫu nhỏ, dừng sớm sau phân tích giữa kỳ nên có thể phóng đại hiệu quả; nhóm chứng không theo phác đồ dịch chuẩn.",
+    "https://doi.org/10.1186/cc6117")
+bai("malbouisson-2017-ppv-da-trung-tam", "Bù dịch theo đích dựa trên biến thiên áp lực mạch trong phẫu thuật nguy cơ cao: nghiên cứu thực hành đa trung tâm",
+    "Malbouisson và cộng sự", "BMC Anesthesiology", 2017, ["Huyết động", "Gây mê"],
+    "Nghiên cứu trước – sau tại 3 bệnh viện Brazil, 256 bệnh nhân (ghép điểm xu hướng 84 mỗi nhóm), ngưỡng PPV 10%. Thời gian nằm viện sau mổ 8 so với 11 ngày (HR 0,6); biến chứng và tử vong gộp OR 0,59; tỷ lệ truyền máu 24 giờ đầu 13,1% so với 32,1%; còn thở máy ở giờ 24: 3,2% so với 9,7%; dịch tinh thể trong mổ ít hơn (4.500 so với 5.000 mL).",
+    "Áp dụng PPV vào thực hành thường quy ở nhiều trung tâm vẫn rút ngắn nằm viện và giảm biến chứng, đồng thời không làm tăng lượng dịch. Không ngẫu nhiên, không làm mù; tử vong không khác biệt có ý nghĩa.",
+    "https://doi.org/10.1186/s12871-017-0356-9")
+bai("kranawetter-2024-cppopt-nang-huyet-ap", "CPP tối ưu khi nâng huyết áp điều trị và ảnh hưởng lên nhồi máu muộn, kết cục sau xuất huyết dưới nhện",
+    "Kranawetter, Malinova và cộng sự", "Scientific Reports", 2024, ["Tự điều hòa và CPPopt"],
+    "93 bệnh nhân xuất huyết dưới nhện có theo dõi ICP và huyết áp xâm lấn (58 được nâng huyết áp điều trị). Xác định được CPPopt dạng đường cong lõm ở 76,9% trường hợp; CPPopt trung vị khi nâng huyết áp 103 mmHg. Bệnh nhân nhồi máu muộn có 57% thời gian nâng huyết áp với CPP dưới CPPopt, so với 33% ở nhóm không nhồi máu; thời gian dưới CPPopt tương quan với nhồi máu (r = 0,39) và độ lệch CPP − CPPopt tương quan với mRS.",
+    "CPPopt có thể dẫn đường cho liệu pháp nâng huyết áp trong co thắt mạch: nâng chưa tới CPPopt gắn với nhồi máu muộn nhiều hơn. Hồi cứu, một trung tâm, chỉ định nâng huyết áp không theo phác đồ cố định.",
+    "https://doi.org/10.1038/s41598-024-82507-3")
+
+# ---------- Đợt 23: HPI dẫn đường điều trị ----------
+bai("tsoumpa-2021-hpi-gdht", "HPI tích hợp trong phác đồ điều trị huyết động theo đích ở phẫu thuật nguy cơ trung bình và cao",
+    "Tsoumpa và cộng sự", "Journal of Clinical Medicine", 2021, ["Huyết động", "Gây mê"],
+    "Thử nghiệm ngẫu nhiên một trung tâm tại Athens, 99 bệnh nhân phân tích (49 HPI, 50 chứng), chủ yếu mổ tiêu hóa và gan mật. TWA của MAP dưới 65 mmHg 0,16 so với 0,50 mmHg (p = 0,0003); thời gian tụt huyết áp 8,7 so với 24,2 phút; số cơn tụt huyết áp 26 so với 73. Bác sĩ xử trí theo 91% cảnh báo HPI; lượng dịch tương đương; biến chứng, thời gian nằm viện và tử vong không khác biệt.",
+    "Đưa HPI vào phác đồ huyết động theo đích giảm khoảng hai phần ba gánh nặng tụt huyết áp trong mổ. Nhóm HPI có thời gian tăng huyết áp dài hơn, tác giả cho là do xử trí quá mức và khuyến nghị tinh chỉnh phác đồ; một trung tâm, không đủ lực cho kết cục lâm sàng.",
+    "https://doi.org/10.3390/jcm10245884")
+bai("yoshikawa-2024-hpi-vs-flotrac", "HPI so với điều trị huyết động theo đích kinh điển để giảm tụt huyết áp trong mổ ngoài tim: thử nghiệm ngẫu nhiên",
+    "Yoshikawa và cộng sự", "Journal of Clinical Anesthesia", 2024, ["Huyết động", "Gây mê"],
+    "Thử nghiệm ngẫu nhiên một trung tâm tại Sapporo, 64 người lớn mổ lớn ngoài tim; nhóm chứng điều trị theo đích bằng FloTrac, nhóm can thiệp thêm HPI (loại trừ dP/dt và Eadyn khỏi phác đồ để đánh giá riêng tác dụng của HPI). TWA vùng dưới ngưỡng 0,19 so với 0,66 mmHg (chênh trung vị −0,41; KTC 95% −0,69 đến −0,10; p = 0,005). Nhóm HPI dùng noradrenaline sớm hơn (40% so với 17%); lượng dịch và chế phẩm máu không khác biệt.",
+    "HPI tự nó giảm gánh nặng tụt huyết áp so với điều trị theo đích đơn thuần, chủ yếu nhờ dùng thuốc co mạch sớm. Một trung tâm, cỡ mẫu nhỏ, chưa đánh giá kết cục lâm sàng.",
+    "https://doi.org/10.1016/j.jclinane.2023.111348")
+bai("szrama-2024-hpi-mo-bung", "Tần suất tụt huyết áp chu phẫu trong mổ bụng lớn khi theo dõi bằng phân tích sóng động mạch và HPI: phân tích hồi cứu",
+    "Szrama và cộng sự", "Journal of Personalized Medicine", 2024, ["Huyết động", "Gây mê"],
+    "123 bệnh nhân mổ bụng lớn tại Ba Lan: 61 theo dõi cung lượng tim qua sóng động mạch (FloTrac) và 62 có thêm thuật toán HPI. Thời gian tụt huyết áp trung bình 8,1 phút ở nhóm HPI so với 27,9 phút ở nhóm FloTrac (p = 0,000023); TWA tụt huyết áp cũng thấp hơn có ý nghĩa (p = 0,000009).",
+    "Trong thực hành thường quy, bổ sung HPI vào theo dõi sóng động mạch giảm cả tần suất lẫn thời gian tụt huyết áp chu phẫu. Hồi cứu, một trung tâm, không ngẫu nhiên.",
+    "https://doi.org/10.3390/jpm14020174")
+
+# ---------- Đợt 24: theo dõi ICP/PbtO2 và tử vong ở quy mô lớn ----------
+bai("alali-2013-icp-tqip", "Theo dõi áp lực nội sọ trong chấn thương sọ não nặng: kết quả từ chương trình TQIP của Hội Phẫu thuật viên Hoa Kỳ",
+    "Alali và cộng sự", "Journal of Neurotrauma", 2013, ["Áp lực nội sọ"],
+    "10.628 người lớn chấn thương sọ não nặng (GCS ≤ 8 có tổn thương nội sọ cấp) tại 155 trung tâm chấn thương Mỹ và Canada, 2009–2011; 17,6% được theo dõi ICP. Theo dõi ICP liên quan tử vong trong viện thấp hơn (OR hiệu chỉnh 0,44; KTC 95% 0,31–0,63). Ở cấp bệnh viện, nhóm bệnh viện dùng theo dõi ICP nhiều nhất có tử vong thấp hơn nhóm dùng ít nhất (OR 0,52).",
+    "Dữ liệu sổ bộ lớn ủng hộ mở rộng theo dõi ICP ở chấn thương sọ não nặng. Hồi cứu, có thể còn nhiễu và sai lệch chọn bệnh; chỉ đánh giá tử vong trong viện, thiếu dữ liệu đồng tử.",
+    "https://doi.org/10.1089/neu.2012.2802")
+bai("nangunoori-2012-pbto2-tong-quan", "Điều trị dựa trên oxy mô não và kết cục sau chấn thương sọ não nặng: tổng quan hệ thống",
+    "Nangunoori, Maloney-Wilensky, Stiefel và cộng sự", "Neurocritical Care", 2012, ["Oxy mô não"],
+    "Tổng quan các nghiên cứu 1993–2010 so sánh điều trị theo ICP/CPP kết hợp PbtO2 với ICP/CPP đơn thuần; 4 nghiên cứu với 491 bệnh nhân vào phân tích cuối. Kết cục thuận lợi 61,2% ở nhóm có PbtO2 so với 41,9% ở nhóm chỉ ICP/CPP; điều trị dựa trên PbtO2 liên quan kết cục thuận lợi (OR 2,1; KTC 95% 1,4–3,1).",
+    "Phối hợp PbtO2 với ICP/CPP gắn với kết cục tốt hơn; mức lợi ích tiềm năng lớn là cơ sở cho các thử nghiệm ngẫu nhiên BOOST-3, OXY-TC và BONANZA. Dữ liệu từ nghiên cứu quan sát với chứng lịch sử hoặc đồng thời.",
+    "https://doi.org/10.1007/s12028-011-9621-9")
+bai("gerber-2013-btf-tu-vong", "Giảm rõ rệt tử vong ở bệnh nhân chấn thương sọ não nặng khi tuân thủ hướng dẫn Brain Trauma Foundation",
+    "Gerber, Chiu, Carney, Härtl, Ghajar", "Journal of Neurosurgery", 2013, ["Áp lực nội sọ", "Guideline"],
+    "Dữ liệu 22 trung tâm chấn thương bang New York, 2001–2009. Tử vong 2 tuần do chấn thương sọ não nặng giảm từ 22% xuống 13%, song song với tăng tuân thủ hướng dẫn, đặc biệt các khuyến cáo theo dõi ICP và quản lý CPP. Tỷ lệ bệnh nhân có ICP trên 25 mmHg giảm từ 42% xuống 29% (p = 0,0001).",
+    "Tuân thủ hướng dẫn, trong đó theo dõi ICP và quản lý CPP là trọng tâm, đi kèm giảm mạnh tử vong; ủng hộ triển khai phác đồ có theo dõi áp lực nội sọ. Nghiên cứu xu hướng theo thời gian, không chứng minh được quan hệ nhân quả.",
+    "https://doi.org/10.3171/2013.8.JNS13276")
