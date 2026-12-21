@@ -9,6 +9,8 @@
   var GREEN = "#54c45e", YEL = "#f2d21b", RED = "#e0262d", WHITE = "#ffffff", GRAY = "#8a8f96",
       BLUE = "#2a7fff", PURPLE = "#9b59b6", INK = "#e9eef1", DIM = "#c9ced4", LINE = "#55585e";
   var FF = 'font-family="Arial, Helvetica, sans-serif"';
+  // điểm mở rộng cho hem1-tools.js
+  var EXT = { params: [], init: [], step: [], sample: [], tick: [], status: [], tileExtra: [], info: [], screens: {}, pops: {}, menuTabs: {}, tools: {}, toolEnabled: null, views: {}, navCo: null, keys: [] };
 
   /* ---------------- tiện ích vẽ ---------------- */
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -145,6 +147,7 @@
       dvc: null, goalInt: 5, msgI: 0, explain: false, flash: 0, hpiView: "rel", miniTrends: false
     };
     M = { t: 0, base: Date.now(), sc: sc, scStart: 0, x: { pr: 78, svr: 1120, d: 0.15, c: 1 }, mod: { svr: 0, d: 0, c: 0, pr: 0 }, plrUntil: -1e9, hist: [], acc: 0, cur: null, rng: 12345 };
+    EXT.init.forEach(function (f) { f(S, M); });
     prefill();
   }
 
@@ -190,7 +193,11 @@
     var k = 0.32 * (75 - now3) - 0.28 * (now3 - back) + 0.05 * (v.SVV - 12);
     var hraw = 100 / (1 + Math.exp(-k)), hprev = hl ? M.hist[hl - 1].v.HPI : hraw;
     v.HPI = clamp(Math.round(hprev == null ? hraw : 0.4 * hprev + 0.6 * hraw), 1, 100);
-    if (S.mode === "inv" && !S.coRun) { ["CO", "CI", "SV", "SVI", "SVR", "SVRI", "EDV", "EDVI", "RVEF"].forEach(function (q) { v[q] = null; }); }
+    var coWait = S.mode === "inv" && S.coRun && M.t - (S.coStart || -9999) < 360;
+    if (S.mode === "inv" && (!S.coRun || coWait)) { ["CO", "CI", "SV", "SVI", "SVR", "SVRI", "EDV", "EDVI", "RVEF"].forEach(function (q) { v[q] = null; }); }
+    if (S.nonPuls || (S.mode === "noninv" && S.csStop)) { ["CO", "CI", "SV", "SVI", "SVR", "SVRI", "SVV", "PPV", "EDV", "EDVI", "RVEF", "HPI", "Ea", "dPdt"].forEach(function (q) { v[q] = null; }); }
+    if (S.mode === "noninv" && S.csStop) { ["SYSART", "DIAART", "MAP", "PR"].forEach(function (q) { v[q] = null; }); }
+    EXT.step.forEach(function (f) { f(v, x, b); });
     return v;
   }
   function prefill() {
@@ -238,13 +245,20 @@
     return esc(l[0]) + (l[1] ? '<tspan font-size="' + Math.round(size * 0.62) + '" dy="' + Math.round(size * 0.22) + '">' + esc(l[1]) + "</tspan>" : "");
   }
   function labTxt(p) { var l = P[p].lab; return l[1] && !/^\d$/.test(l[1]) && l[0] !== "Ea" ? l[0] + " " + l[1] : l.join(""); }
-  function avail(p) { return MODES[S.mode].params.indexOf(p) >= 0; }
+  function params() {
+    var b = MODES[S.mode].params.slice();
+    EXT.params.forEach(function (f) { b = f(b, S) || b; });
+    return b;
+  }
+  function avail(p) { return params().indexOf(p) >= 0; }
 
   /* ---------------- thời gian ---------------- */
   function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function fDate(ms) { var d = new Date(ms); return pad(d.getMonth() + 1) + "/" + pad(d.getDate()) + "/" + String(d.getFullYear()).slice(2); }
+  function fDate(ms) { var d = new Date(ms); if (S && S.dfmt === "dmy") return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear(); return pad(d.getMonth() + 1) + "/" + pad(d.getDate()) + "/" + String(d.getFullYear()).slice(2); }
   function fTime(ms, sec, up) {
-    var d = new Date(ms), h = d.getHours(), ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12;
+    var d = new Date(ms), h = d.getHours(), ap = h >= 12 ? "pm" : "am";
+    if (S && S.t24) return pad(h) + ":" + pad(d.getMinutes()) + (sec ? ":" + pad(d.getSeconds()) : "");
+    h = h % 12 || 12;
     return h + ":" + pad(d.getMinutes()) + (sec ? ":" + pad(d.getSeconds()) : "") + " " + (up ? ap.toUpperCase() : ap);
   }
   function tAt(t) { return M.base + t * 1000; }
@@ -253,7 +267,7 @@
   /* ---------------- báo động ---------------- */
   function activeAlarms() {
     var out = [];
-    var shown = MODES[S.mode].params;
+    var shown = params();
     shown.forEach(function (p) {
       if (!S.al[p] || p === "HPI") return;
       var v = val(p); if (v == null) return;
@@ -268,11 +282,16 @@
     var m = activeAlarms().map(function (a) { return { c: a.hi ? "red" : "yellow", t: a.msg }; });
     if (S.zero.busy || S.zero.busy2) m.push({ c: "blue", t: "Zeroing – keep stopcock open to air" });
     if (S.mode === "inv" && !S.coRun) m.push({ c: "blue", t: "CO monitoring stopped – touch Start CO" });
+    if (S.mode === "inv" && S.coRun && M.t - (S.coStart || -9999) < 360) m.push({ c: "blue", t: "Cardiac output calculation in progress" });
+    if (S.nonPuls) m.push({ c: "yellow", t: "Non-Pulsatile Mode – CO monitoring paused" });
+    if (S.mode === "noninv" && S.csStop) m.push({ c: "blue", t: "ClearSight monitoring stopped – touch start monitoring" });
     if (S.gdt && S.gdt.paused) m.push({ c: "blue", t: "GDT tracking paused" });
     if (S.frt.ph === "baseline" || S.frt.ph === "challenge" || S.frt.ph === "count5") m.push({ c: "blue", t: "Fluid Responsiveness Test in progress" });
+    EXT.status.forEach(function (f) { f(m); });
     return m;
   }
   function onSample() {
+    EXT.sample.forEach(function (f) { f(); });
     // HPI: > 85 hai lần cập nhật liên tiếp hoặc = 100 thì bật popup
     if (MODES[S.mode].hpi) {
       var h = val("HPI");
@@ -331,7 +350,11 @@
       case "gdt": return '<g transform="translate(' + (cx - 22) + "," + (cy - 22) + ')"><line x1="2" y1="42" x2="42" y2="2" stroke="#e9eef1" stroke-width="2"/><circle cx="15" cy="15" r="9" stroke="#e9eef1" stroke-width="2" fill="none"/><circle cx="15" cy="15" r="3" fill="' + (S.gdt ? BLUE : GREEN) + '"/><path d="M15 3 v5 M15 22 v5 M3 15 h5 M22 15 h5" stroke="#e9eef1" stroke-width="2"/><path d="M32 22 q-7 9 0 13 q7 -4 0 -13 Z" fill="#2a7fff"/></g>';
       case "interv": return '<g transform="translate(' + (cx - 22) + "," + (cy - 22) + ')"><path d="M5 30 A18 18 0 1 1 39 30" stroke="#e9eef1" stroke-width="2.6" fill="none"/><line x1="22" y1="26" x2="31" y2="12" stroke="#e9eef1" stroke-width="2.6"/><path d="M15 32 h14 l-7 10 Z" stroke="#e9eef1" stroke-width="2.2" fill="none"/></g>';
       case "wave": return '<g transform="translate(' + (cx - 24) + "," + (cy - 20) + ')"><path d="M2 36 C6 36 7 12 11 12 C15 12 15 28 19 28 C23 28 23 12 27 12 C31 12 32 30 36 30 C40 30 40 14 44 14" stroke="' + (S.wave ? "#ff6a3d" : "#e9eef1") + '" stroke-width="2.4" fill="none"/><path d="M24 0 v10' + (S.wave ? "" : " M19 5 h10") + '" stroke="#e9eef1" stroke-width="2.4"/>' + (S.wave ? '<path d="M19 5 h10" stroke="#e9eef1" stroke-width="2.4"/>' : "") + "</g>";
-      case "co": return '<g transform="translate(' + (cx - 22) + "," + (cy - 20) + ')"><circle cx="22" cy="20" r="18" fill="' + (S.coRun ? "#d9262f" : "#2fae3c") + '"/>' + (S.coRun ? '<rect x="15" y="13" width="14" height="14" fill="#fff"/>' : '<path d="M16 11 L30 20 L16 29 Z" fill="#fff"/>') + "</g>";
+      case "co": case "cs":
+        var run = k === "co" ? S.coRun : !S.csStop, el = M.t - (S.coStart || -9999), cd = "";
+        if (k === "co" && run) cd = el < 360 ? mmss(360 - el) : mmss(60 - (el % 60));
+        return '<g transform="translate(' + (cx - 22) + "," + (cy - 24) + ')"><circle cx="22" cy="20" r="18" fill="' + (run ? "#d9262f" : "#2fae3c") + '"/>' + (run ? '<rect x="15" y="13" width="14" height="14" fill="#fff"/>' : '<path d="M16 11 L30 20 L16 29 Z" fill="#fff"/>') + "</g>" + (cd ? txt(cx, cy + 30, cd, { s: 12, a: "middle", w: 700 }) : "");
+      case "resume": return '<g transform="translate(' + (cx - 22) + "," + (cy - 24) + ')"><circle cx="22" cy="20" r="18" fill="#2fae3c"/><path d="M16 11 L30 20 L16 29 Z" fill="#fff"/></g>' + txt(cx, cy + 30, mmss(M.t - S.nonPuls.t0), { s: 12, a: "middle", w: 700, c: YEL });
       case "patient": return '<g transform="translate(' + (cx - 16) + "," + (cy - 20) + ')" fill="#e9eef1"><circle cx="16" cy="10" r="9"/><path d="M0 40 C0 24 32 24 32 40 Z"/></g>';
       case "home": return '<g transform="translate(' + (cx - 20) + "," + (cy - 20) + ')" fill="#e9eef1"><path d="M20 2 L40 20 H34 V38 H24 V27 H16 V38 H6 V20 H0 Z"/></g>';
       case "settings":
@@ -351,15 +374,16 @@
   }
   function renderNav() {
     var s = '<rect x="0" y="0" width="' + NAV + '" height="' + H + '" fill="url(#gNav)"/>';
-    var items = [["mode", 8], [S.mode === "inv" ? "co" : null, 78], ["zero", 148], ["interv", 218], ["wave", 288], ["gdt", 358], ["patient", 428], ["home", 556], ["settings", 626], ["silence", 694]];
+    var items = [["mode", 8], [S.mode === "inv" ? "co" : S.mode === "noninv" ? "cs" : null, 78], ["zero", 148], ["interv", 218], ["wave", 288], ["gdt", 358], ["patient", 428], [S.nonPuls ? "resume" : null, 490], ["home", 556], ["settings", 626], ["silence", 694]];
     items.forEach(function (it) {
       var y = it[1];
       s += '<line x1="6" y1="' + (y + 66) + '" x2="' + (NAV - 6) + '" y2="' + (y + 66) + '" stroke="#55585e"/>';
       if (!it[0]) return;
-      var act = { mode: "nav.mode", co: "nav.co", zero: "nav.zero", interv: "nav.interv", wave: "nav.wave", gdt: "nav.gdt", patient: "nav.patient", home: "nav.home", settings: "nav.settings", silence: "nav.silence" }[it[0]];
+      var act = { mode: "nav.mode", co: "nav.co", cs: "nav.cs", resume: "nav.resume", zero: "nav.zero", interv: "nav.interv", wave: "nav.wave", gdt: "nav.gdt", patient: "nav.patient", home: "nav.home", settings: "nav.settings", silence: "nav.silence" }[it[0]];
       var active = (it[0] === "settings" && S.screen && S.screen.k === "menu") || (it[0] === "zero" && S.screen && S.screen.k === "zero") || (it[0] === "gdt" && S.screen && S.screen.k === "gdtmenu");
       if (active) s += '<rect x="4" y="' + (y + 2) + '" width="' + (NAV - 8) + '" height="62" rx="6" fill="#4d78a6" opacity="0.55"/>';
-      s += '<g data-a="' + act + '" class="hb"><rect x="2" y="' + y + '" width="' + (NAV - 4) + '" height="66" fill="transparent"/>' + navIcon(it[0], NAV / 2, y + 33) + "</g>";
+      var ic = (EXT.navIcon && EXT.navIcon(it[0], NAV / 2, y + 33)) || navIcon(it[0], NAV / 2, y + 33);
+      s += '<g data-a="' + act + '" class="hb"><rect x="2" y="' + y + '" width="' + (NAV - 4) + '" height="66" fill="transparent"/>' + ic + "</g>";
     });
     return s;
   }
@@ -389,6 +413,7 @@
     s += '<g data-a="info.help" class="hb"><rect x="' + (x0 + 252) + '" y="0" width="26" height="30" fill="transparent"/><g transform="translate(' + (x0 + 265) + ',15)"><circle r="9" stroke="#e9eef1" stroke-width="2" fill="none"/>' + txt(0, 5, "i", { s: 13, a: "middle", w: 700, c: INK }) + "</g></g>";
     // event review
     s += '<g data-a="info.events" class="hb"><rect x="' + (x0 + 280) + '" y="0" width="30" height="30" fill="transparent"/><g transform="translate(' + (x0 + 286) + ',6)" fill="#e9eef1"><rect x="0" y="1" width="3" height="3"/><rect x="6" y="1" width="14" height="3"/><rect x="0" y="8" width="3" height="3"/><rect x="6" y="8" width="14" height="3"/><rect x="0" y="15" width="3" height="3"/><rect x="6" y="15" width="14" height="3"/></g></g>';
+    EXT.info.forEach(function (f) { s += f() || ""; });
     // dòng trạng thái
     s += '<rect x="' + NAV + '" y="31" width="' + (W - NAV) + '" height="26" fill="#000"/>';
     var msgs = statusMsgs();
@@ -434,7 +459,7 @@
       [a.v[0], a.v[3]].forEach(function (lim) { if (lim > lo && lim < hi) s += '<path d="M' + (x0 + 2) + " " + f1(yOf(lim, lo, hi, y0, y1)) + ' l7 -4 v8 Z" fill="' + RED + '"/>'; });
     }
     // can thiệp
-    var tmin = o.tmin || S.tmin, tEnd = M.t, tStart = tEnd - tmin * 60;
+    var tmin = o.tmin || S.tmin, tEnd = M.t - (o.scroll ? S.trOff || 0 : 0), tStart = tEnd - tmin * 60;
     S.events.forEach(function (e) {
       if (!e.col || e.tt < tStart) return;
       var xx = x0 + (x1 - x0) * (e.tt - tStart) / (tEnd - tStart);
@@ -450,7 +475,7 @@
       if (v == null) { prev = null; continue; }
       var X = x0 + (x1 - x0) * (arr[i].t - tStart) / (tEnd - tStart), Y = yOf(v, lo, hi, y0, y1);
       if (prev) {
-        var st = status(p, v), c = p === "HPI" ? (v > 85 ? RED : WHITE) : gd && gd.val != null ? (S.gdt.paused ? "#bbbbbb" : WHITE) : scol(st);
+        var st = status(p, v), c = p === "HPI" ? (v > 85 ? RED : WHITE) : gd && gd.val != null ? (S.gdt.paused ? "#bbbbbb" : WHITE) : S.plotTarget === false ? WHITE : scol(st);
         s += '<line x1="' + f1(prev[0]) + '" y1="' + f1(prev[1]) + '" x2="' + f1(X) + '" y2="' + f1(Y) + '" stroke="' + c + '" stroke-width="2"/>';
       }
       prev = [X, Y];
@@ -462,11 +487,12 @@
       s += '<g transform="translate(' + (x1 - 28) + "," + (y0 + 14) + ')"><circle r="10" fill="none" stroke="#333" stroke-width="5"/><circle r="10" fill="none" stroke="#29a8ff" stroke-width="5" stroke-dasharray="' + f1(62.8 * pc / 100) + ' 62.8" transform="rotate(-90)"/>' + txt(0, 26, pc + "%", { s: 11, a: "middle", w: 700 }) + "</g>";
     }
     if (o.click !== false) s += hit("scale.open", p, x0 - 40, y0, 40, y1 - y0);
+    if (EXT.plotExtra) s += EXT.plotExtra(p, x0, y0, x1, y1, tStart, tEnd) || "";
     if (o.pick) s += hit("gdt.pick", p, x0, y0, x1 - x0, y1 - y0, ' data-lo="' + lo + '" data-hi="' + hi + '" data-y0="' + y0 + '" data-y1="' + y1 + '"');
     return s;
   }
-  function timeAxis(x0, x1, y, tmin) {
-    var s = "", tEnd = M.t, step = x1 - x0 < 420 ? 2 : 1;
+  function timeAxis(x0, x1, y, tmin, scroll) {
+    var s = "", tEnd = M.t - (scroll ? S.trOff || 0 : 0), step = x1 - x0 < 420 ? 2 : 1;
     for (var k = 0; k <= 4; k += step) {
       var t = tEnd - tmin * 60 * (1 - k / 4), x = x0 + (x1 - x0) * k / 4;
       s += txt(x, y, fTime(tAt(t), true, true), { s: 10, a: k === 0 ? "start" : k === 4 ? "end" : "middle", c: DIM });
@@ -489,6 +515,7 @@
     var sy = val("SYSART"), dy = val("DIAART"), mp = val("MAP");
     s += txt(x1 - 66, y0 + (y1 - y0) / 2 + 2, fmt("SYSART", sy) + "/" + fmt("DIAART", dy), { s: 26, a: "middle", w: 700, c: "#ff6a5f" });
     s += txt(x1 - 66, y1 - 8, "(" + fmt("MAP", mp) + ") mmHg", { s: 13, a: "middle", c: "#ff6a5f" });
+    if (EXT.waveExtra) s += EXT.waveExtra(x0, y0, x1, y1) || "";
     return s;
   }
 
@@ -514,11 +541,17 @@
     var fs = big ? 64 : 52;
     s += txt(x + w / 2, y + (big ? h * 0.62 : 82), fmt(p, v) + (p === "HPI" ? "" : ""), { s: fs, a: "middle", c: st === "alarm" ? RED : WHITE, cls: st === "alarm" ? "blink" : "", st: st === "alarm" ? blinkStyle() : "" });
     var uy = big ? h * 0.62 + 22 : 92;
-    s += '<line x1="' + (x + 50) + '" y1="' + (y + uy) + '" x2="' + (x + w - 50) + '" y2="' + (y + uy) + '" stroke="' + LINE + '"/>' + txt(x + w / 2, y + uy + 15, P[p].u, { s: 11, a: "middle", c: DIM });
-    if (p === "SVR" || p === "SVRI") s += txt(x + 8, y + h - 8, "CVP " + fmt("CVP", val("CVP")) + " mmHg", { s: 10, c: DIM });
-    if (big) {
-      var d = valAgo(p, 300);
-      if (v != null && d != null && d !== 0) { var pc = Math.round((v - d) / Math.abs(d) * 100); s += txt(x + w / 2, y + h - 12, (pc >= 0 ? "↑" : "↓") + Math.abs(pc) + "% (5 min)", { s: 12, a: "middle", c: DIM }); }
+    s += '<line x1="' + (x + 50) + '" y1="' + (y + uy) + '" x2="' + (x + w - 50) + '" y2="' + (y + uy) + '" stroke="' + LINE + '"/>' + (big ? txt(x + w / 2, y + uy + 15, P[p].u, { s: 11, a: "middle", c: DIM }) : txt(x + w / 2 - 6, y + uy + 14, P[p].u, { s: 10, a: "end", c: DIM }));
+    if (p === "SVR" || p === "SVRI") s += big ? txt(x + 8, y + h - 8, "CVP " + fmt("CVP", val("CVP")) + " mmHg", { s: 10, c: DIM }) : txt(x + 6, y + 46, "CVP " + fmt("CVP", val("CVP")), { s: 9, c: DIM });
+    EXT.tileExtra.forEach(function (f) { s += f(p, x, y, w, h, big) || ""; });
+    var ch = S.chg || { mode: "pct", int: 5 };
+    if (ch.int && v != null && p !== "HPI") {
+      var d = ch.int === "ref" ? (S.chgRef && S.chgRef[p] != null ? S.chgRef[p] : valAgo(p, 3600)) : valAgo(p, ch.int * 60);
+      if (d != null && d !== 0) {
+        var lbl = ch.int === "ref" ? "ref" : ch.int + " min";
+        var tx = ch.mode === "pct" ? (v >= d ? "↑" : "↓") + Math.abs(Math.round((v - d) / Math.abs(d) * 100)) + "%" : (v >= d ? "+" : "−") + fmt(p, Math.abs(v - d));
+        s += big ? txt(x + w / 2, y + h - 12, tx + " (" + lbl + ")", { s: 12, a: "middle", c: DIM }) : txt(x + w / 2 + 6, y + uy + 14, tx + " (" + lbl + ")", { s: 10, c: DIM });
+      }
     }
     return s + "</g>";
   }
@@ -590,8 +623,12 @@
     if (S.gdt && !yy0) keys = S.gdt.items.map(function (it) { return it.p; });
     var ph = (bottom - top) / keys.length, y = top;
     s += vGrid(x0, x1, top, bottom);
-    keys.forEach(function (p) { s += trendPlot(p, x0, y + 8, x1, y + ph - 8, { flags: true, pick: pick && (p === "SV" || p === "SVI") }); y += ph; });
-    s += timeAxis(x0, x1, bottom + 16, S.tmin);
+    keys.forEach(function (p) { s += trendPlot(p, x0, y + 8, x1, y + ph - 8, { flags: true, scroll: !yy0, pick: pick && (p === "SV" || p === "SVI") }); y += ph; });
+    s += timeAxis(x0, x1, bottom + 16, S.tmin, !yy0);
+    if (!yy0) {
+      s += btn(CX0 + 2, bottom + 4, 32, 20, "◀", "tr.scroll", 1, "dark", { s: 11 }) + btn(CX1 - 34, bottom + 4, 32, 20, "▶", "tr.scroll", -1, S.trOff ? "dark" : "dis", { s: 11 });
+      if (S.trOff) s += txt((x0 + x1) / 2, top + 14, "Scroll mode · −" + Math.round(S.trOff / 60) + " min", { s: 12, a: "middle", c: YEL });
+    }
     return s;
   }
   function vTabular(x0, x1, y0, cols) {
@@ -676,9 +713,13 @@
     var ox = S.mode === "inv" ? "SvO2" : avail("ScvO2") ? "ScvO2" : null;
     s += ln(440, 134, 250, 214) + ln(440, 134, 630, 214) + ln(250, 248, 160, 334) + ln(250, 248, 340, 334) + ln(160, 368, 160, 454) + ln(340, 368, 340, 454) + ln(630, 248, 630, 334) + ln(630, 248, 540, 454) + ln(630, 248, 720, 454) + ln(340, 488, 270, 574) + ln(340, 488, 410, 574);
     s += ox ? node(440, 100, ox) : node(440, 100, null, "ScvO2", "--", "no oximetry");
-    s += node(250, 230, null, "DO₂", "--", "enter HGB, SaO₂") + node(630, 230, null, "VO₂", "--", "enter values");
-    s += node(160, 350, null, "SaO₂", "--") + node(340, 350, S.indexed ? "CI" : "CO") + node(630, 350, null, "HGB", "12.0", "entered " + fTime(M.base - 3600000, false));
-    s += node(160, 470, null, "PaO₂", "--") + node(340, 470, S.indexed ? "SVI" : "SV") + node(540, 470, "PR") + node(720, 470, S.indexed ? "SVRI" : "SVR");
+    var rv = S.relv || (S.relv = { HGB: 12.0, SaO2: null, PaO2: null }), co = val("CO"), ovv = ox ? val(ox) : null;
+    var cao2 = rv.SaO2 != null ? 1.38 * rv.HGB * rv.SaO2 / 100 + 0.0031 * (rv.PaO2 || 0) : null;
+    var do2 = cao2 != null && co != null ? Math.round(cao2 * co * 10) : null, vo2 = cao2 != null && co != null && ovv != null ? Math.round((cao2 - 1.38 * rv.HGB * ovv / 100) * co * 10) : null;
+    function en(k, x, y, lab, d) { return '<g data-a="rel.enter" data-g="' + k + '" class="hb">' + node(x, y, null, lab, rv[k] == null ? "--" : rv[k].toFixed(d), "touch to enter") + "</g>"; }
+    s += node(250, 230, null, "DO₂", do2 == null ? "--" : String(do2), do2 == null ? "enter SaO₂" : "mL O₂/min") + node(630, 230, null, "VO₂", vo2 == null ? "--" : String(vo2), vo2 == null ? "needs SaO₂ + ScvO₂/SvO₂" : "mL O₂/min");
+    s += en("SaO2", 160, 350, "SaO₂", 0) + node(340, 350, S.indexed ? "CI" : "CO") + en("HGB", 630, 350, "HGB", 1);
+    s += en("PaO2", 160, 470, "PaO₂", 0) + node(340, 470, S.indexed ? "SVI" : "SV") + node(540, 470, "PR") + node(720, 470, S.indexed ? "SVRI" : "SVR");
     s += node(270, 590, S.mode === "inv" ? "EDV" : "SVV") + node(410, 590, S.mode === "inv" ? "RVEF" : "MAP");
     s += txt(CX0 + 10, 740, "Continuous mode · intermittent and derived values are shown as -- until entered", { s: 12, c: DIM });
     return s;
@@ -798,6 +839,7 @@
     return s;
   }
   function toolEnabled(k) {
+    if (EXT.toolEnabled) { var r = EXT.toolEnabled(k); if (r != null) return r; }
     if (k === "hpi") return MODES[S.mode].hpi;
     if (k === "ico" || k === "ccotest") return S.mode === "inv";
     if (k === "oxcal") return avail("ScvO2") || avail("SvO2");
@@ -867,13 +909,13 @@
     s += txt((CX0 + CX1) / 2, CY0 + 36, sc.gauge ? "Select gauge parameter " + (sc.slot + 1) : "Select key parameter " + (sc.slot + 1), { s: 20, a: "middle", w: 700 });
     s += iconBtn(CX0 + 36, CY0 + 30, "return", "home.close");
     var cur = sc.gauge ? S.gauges[sc.slot] : S.keys[sc.slot];
-    var cats = CATS.filter(function (c) { return MODES[S.mode].params.some(function (p) { return P[p].cat === c; }); });
+    var cats = CATS.filter(function (c) { return params().some(function (p) { return P[p].cat === c; }); });
     var cw = (CX1 - CX0 - 20) / cats.length;
     cats.forEach(function (c, i) {
       var x = CX0 + 10 + i * cw;
       s += '<rect x="' + (x + 3) + '" y="' + (CY0 + 64) + '" width="' + (cw - 6) + '" height="' + (CY1 - CY0 - 140) + '" rx="6" fill="#1b1c1f" stroke="#44474d"/>';
       s += txt(x + cw / 2, CY0 + 88, c, { s: 13, a: "middle", w: 700, c: DIM });
-      MODES[S.mode].params.filter(function (p) { return P[p].cat === c; }).forEach(function (p, j) {
+      params().filter(function (p) { return P[p].cat === c; }).forEach(function (p, j) {
         var on = p === cur, used = !on && (S.keys.indexOf(p) >= 0 || S.gauges.indexOf(p) >= 0);
         s += '<g data-a="psel.pick" data-g="' + p + '" class="hb"><rect x="' + (x + 10) + '" y="' + (CY0 + 102 + j * 58) + '" width="' + (cw - 20) + '" height="48" rx="5" fill="' + (on ? "url(#gSel)" : used ? "#3e4a57" : "#4c6a8a") + '" stroke="' + (on ? "#7fc4ff" : "#1d1f22") + '" stroke-width="2"/>' +
           '<text x="' + (x + cw / 2) + '" y="' + (CY0 + 133 + j * 58) + '" text-anchor="middle" font-size="18" font-weight="700" fill="' + (on ? "#0d2236" : WHITE) + '" ' + FF + ">" + labSvg(p, 18) + "</text></g>";
@@ -889,6 +931,11 @@
     var sc = S.screen, p = sc.p, d = sc.draft, s = '<rect x="' + CX0 + '" y="' + CY0 + '" width="' + (CX1 - CX0) + '" height="' + (CY1 - CY0) + '" fill="#26282c"/>';
     s += '<text x="' + ((CX0 + CX1) / 2) + '" y="' + (CY0 + 40) + '" text-anchor="middle" font-size="24" font-weight="700" fill="' + WHITE + '" ' + FF + ">" + labSvg(p, 24) + " " + esc("Alarms / Targets") + "</text>";
     s += iconBtn(CX0 + 36, CY0 + 34, "return", sc.from === "all" ? "al.all" : "home.close");
+    if (sc.from !== "all") {
+      var tabs = [["alarm", "Alarms / Targets"], ["intv", "Intervals / Averaging"]].concat(EXT.tileTabs ? EXT.tileTabs(p) : []);
+      tabs.forEach(function (t, i) { s += btn(CX0 + 90 + i * 178, CY0 + 56, 172, 30, t[1], "tile.tab", t[0], (sc.tab || "alarm") === t[0] ? "sel" : "dark", { s: 12 }); });
+      if (sc.tab && sc.tab !== "alarm") return s + (EXT.screens["tile." + sc.tab] ? EXT.screens["tile." + sc.tab](sc) : "");
+    }
     if (P[p].fixed || P[p].noAlarm) {
       s += txt((CX0 + CX1) / 2, CY0 + 200, p === "HPI" ? "HPI alarm limit (85) is not adjustable." : "This parameter has no alarm/target settings.", { s: 18, a: "middle" });
       s += txt((CX0 + CX1) / 2, CY0 + 232, p === "HPI" ? "HPI has no target range (Edwards default, not configurable)." : "Eadyn is a non-alarming parameter.", { s: 15, a: "middle", c: DIM });
@@ -917,7 +964,7 @@
     return s;
   }
   function scrAlarmAll() {
-    var sc = S.screen, list = MODES[S.mode].params.filter(function (p) { return S.al[p]; }), per = 8, pages = Math.ceil(list.length / per), pg = sc.page || 0;
+    var sc = S.screen, list = params().filter(function (p) { return S.al[p]; }), per = 8, pages = Math.ceil(list.length / per), pg = sc.page || 0;
     var s = menuFrame("settings", "Alarms / Targets", ["menu.tab", "settings"]);
     var x0 = CX0 + 16, y0 = CY0 + 110, cols = [x0 + 10, x0 + 150, x0 + 260, x0 + 370, x0 + 480, x0 + 590];
     ["Parameter", "Low alarm", "Low target", "High target", "High alarm", "Target"].forEach(function (h, i) { s += txt(cols[i], y0, h, { s: 13, w: 700, c: DIM }); });
@@ -960,6 +1007,7 @@
   /* ---------------- Zero & Waveform ---------------- */
   function scrZero() {
     var s = menuFrame("tools", "Zero & Waveform", ["menu.tab", "tools"]);
+    if (S.mode === "noninv" && EXT.zeroNoninv) return s + EXT.zeroNoninv();
     if (S.mode === "noninv") {
       s += txt((CX0 + CX1) / 2, CY0 + 220, "Non-Invasive: ClearSight không cần zero cảm biến áp lực.", { s: 17, a: "middle" });
       s += txt((CX0 + CX1) / 2, CY0 + 252, "Dùng HRS Calibration (cảm biến tham chiếu tim) trong Clinical Tools.", { s: 15, a: "middle", c: DIM });
@@ -979,11 +1027,12 @@
     s += btn(x0 + 350, y0 + 172, 120, 42, z.busy ? "zeroing…" : "- 0 -", "zero.do", 1, z.busy ? "dis" : "gray", { s: 18 });
     // Port 2
     s += txt(x0 + 16, y0 + 258, "Port 2: " + (z.p2 ? "Pressure Transducer" : "None"), { s: 17, w: 700, c: z.p2 ? WHITE : GRAY });
-    s += btn(x0 + 16, y0 + 272, 110, 38, z.p2 ? "CVP >" : "None >", "zero.p2", null, z.p2 ? "blue" : "gray", { s: 15 });
+    s += btn(x0 + 16, y0 + 272, 110, 38, z.p2 ? z.p2 + " >" : "None >", "zero.p2", null, z.p2 ? "blue" : "gray", { s: 15 });
     s += '<rect x="' + (x0 + 16) + '" y="' + (y0 + 320) + '" width="320" height="86" fill="' + (z.p2 ? "#000" : "#2a2b2f") + '"/>';
     if (z.p2) {
-      s += txt(x0 + 20, y0 + 333, "CVP", { s: 9 }) + wavePath("w-zero2", x0 + 20, y0 + 332, x0 + 332, y0 + 402, z.busy2 ? "flat" : "cvp", -2, 22);
-      s += '<rect x="' + (x0 + 350) + '" y="' + (y0 + 320) + '" width="120" height="40" rx="4" fill="#000"/>' + txt(x0 + 410, y0 + 346, z.busy2 ? "0" : fmt("CVP", val("CVP")), { s: 20, a: "middle", w: 700 });
+      var isPap = z.p2 === "PAP";
+      s += txt(x0 + 20, y0 + 333, z.p2, { s: 9 }) + wavePath("w-zero2", x0 + 20, y0 + 332, x0 + 332, y0 + 402, z.busy2 ? "flat" : isPap ? "pap" : "cvp", isPap ? 0 : -2, isPap ? 40 : 22);
+      s += '<rect x="' + (x0 + 350) + '" y="' + (y0 + 320) + '" width="120" height="40" rx="4" fill="#000"/>' + txt(x0 + 410, y0 + 346, z.busy2 ? "0" : isPap ? fmt("SYSPAP", val("SYSPAP")) + "/" + fmt("DIAPAP", val("DIAPAP")) : fmt("CVP", val("CVP")), { s: 20, a: "middle", w: 700 });
       s += btn(x0 + 350, y0 + 364, 120, 42, z.busy2 ? "zeroing…" : "- 0 -", "zero.do", 2, z.busy2 ? "dis" : "gray", { s: 18 });
       s += z.at2 ? txt(x0 + 438, y0 + 256, "Zeroed " + fTime(tAt(z.at2), false), { s: 12, a: "middle" }) : txt(x0 + 438, y0 + 256, "Not zeroed", { s: 12, a: "middle", c: YEL });
     }
@@ -1006,7 +1055,7 @@
     s += '<rect x="' + NAV + '" y="0" width="' + (W - NAV) + '" height="' + H + '" fill="#000" opacity="0.45"/>';
     s += panel(x0, y0, w, h, { fill: "#3a3c41", rx: 10 });
     s += txt(x0 + w / 2, y0 + 28, k.title, { s: 15, a: "middle", w: 700 });
-    s += '<rect x="' + (x0 + 16) + '" y="' + (y0 + 42) + '" width="' + (w - 32) + '" height="48" rx="4" fill="#26282c" stroke="#77797f"/>' + txt(x0 + w - 28, y0 + 74, (k.op ? k.op + " " : "") + (k.str || "") + "  " + (k.unit || ""), { s: 20, a: "end", w: 700 });
+    s += '<rect x="' + (x0 + 16) + '" y="' + (y0 + 42) + '" width="' + (w - 32) + '" height="48" rx="4" fill="#26282c" stroke="#77797f"/>' + txt(x0 + w - 28, y0 + 74, (k.op ? k.op + " " : "") + (k.mask ? (k.str || "").replace(/./g, "•") : (k.str || "")) + "  " + (k.unit || ""), { s: 20, a: "end", w: 700 });
     var keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", k.ops ? "<" : "", "0", k.ops ? ">" : ".", k.ops ? "≤" : "", k.ops ? "." : "", k.ops ? "≥" : "", "C", "⌫", "OK"];
     for (var i = 0; i < keys.length; i++) {
       var c = i % 3, r = Math.floor(i / 3), x = x0 + 20 + c * 88, y = y0 + 104 + r * 58;
@@ -1187,7 +1236,7 @@
     s += '<rect x="' + px + '" y="' + py + '" width="' + pw + '" height="560" rx="8" fill="#2b2d31" stroke="#55585e"/>';
     s += btn(px + 6, py + 6, pw / 2 - 9, 38, "Recents", "gdt.tab", "rec", g.tab === "rec" ? "sel" : "dark", { s: 14 }) + btn(px + pw / 2 + 3, py + 6, pw / 2 - 9, 38, "Parameters", "gdt.tab", "par", g.tab === "par" ? "sel" : "dark", { s: 14 });
     if (g.tab === "par") {
-      var list = MODES[S.mode].params.filter(function (p) { return p !== "HPI" && p !== "Ea"; }).concat(["None"]);
+      var list = params().filter(function (p) { return p !== "HPI" && p !== "Ea"; }).concat(["None"]);
       list.forEach(function (p, j) {
         var c = j % 3, r = Math.floor(j / 3), bw = (pw - 30) / 3, x = px + 10 + c * (bw + 5), y = py + 56 + r * 52;
         if (p === "None") s += btn(px + 10, y, pw - 20, 44, "None", "gdt.par", "None", "blue", { s: 16 });
@@ -1315,6 +1364,7 @@
   function renderPop() {
     var p = S.pop, b, s = "";
     if (p.k === "hpiAlert") return popHPIAlert();
+    if (EXT.pops[p.k]) return EXT.pops[p.k](p);
     if (p.k === "lock") {
       b = popBox("Lock Screen", 420, 330); s = b.s;
       [["1", "1 min"], ["10", "10 min"], ["20", "20 min"], ["-1", "Remain Locked"]].forEach(function (o, i) { s += btn(b.x + 60, b.y + 60 + i * 60, 300, 50, o[1], "lock.set", o[0], "gray", { s: 17 }); });
@@ -1423,19 +1473,21 @@
     var sc = S.screen, focused = S.view.charAt(0) === "f";
     var content = "";
     if (sc) {
-      var fn = { menu: function () { return { tools: scrTools, screens: scrScreens, settings: scrSettings, help: scrHelp }[sc.tab](); }, psel: scrParamSel, alarm1: scrAlarm1, alarmAll: scrAlarmAll, mode: scrMode, zero: scrZero, patient: scrPatient, dvc: scrDVC, events: scrEvents, hpi: scrHPI, hpiset: scrHPISettings, gdtmenu: scrGdtMenu, frt: scrFRT }[sc.k];
+      var fn = { menu: function () { return (EXT.menuTabs[sc.tab] || { tools: scrTools, screens: scrScreens, settings: scrSettings, help: scrHelp }[sc.tab])(); }, psel: scrParamSel, alarm1: scrAlarm1, alarmAll: scrAlarmAll, mode: scrMode, zero: scrZero, patient: scrPatient, dvc: scrDVC, events: scrEvents, hpi: scrHPI, hpiset: scrHPISettings, gdtmenu: scrGdtMenu, frt: scrFRT }[sc.k] || EXT.screens[sc.k];
       content = fn() + renderTiles(true);
     } else if (focused) content = vFocused(S.view);
     else {
       var v = S.view;
       if (S.gdt && v !== "main" && v !== "trend") v = "trend";
-      content = (v === "main" ? vMain() : v === "trend" ? vTrend(null, null, null, null, true) : v === "tabular" ? vTabular() : v === "split" ? vSplit() : v === "physio" ? vPhysio() : v === "cockpit" ? vCockpit() : v === "relation" ? vRelation() : vGoal());
+      content = (v === "main" ? vMain() : v === "trend" ? vTrend(null, null, null, null, true) : v === "tabular" ? vTabular() : v === "split" ? vSplit() : v === "physio" ? (EXT.views.physio && EXT.views.physio()) || vPhysio() : v === "cockpit" ? vCockpit() : v === "relation" ? vRelation() : vGoal());
       content += renderTiles(v !== "main");
       if (S.gdt) content += gdtPanel();
+      (EXT.overlay || []).forEach(function (f) { content += f(v) || ""; });
     }
     s += content + renderInfo() + renderNav();
     if (S.pop) s += renderPop();
     if (S.kp) s += renderKeypad();
+    if (EXT.cover) s += EXT.cover() || "";
     if (S.flash > Date.now()) s += '<rect width="' + W + '" height="' + H + '" fill="#fff" opacity="0.6"/>';
     s += '<g id="hl"></g></svg>';
     root.innerHTML = s;
@@ -1493,7 +1545,9 @@
     "home.close": function () { S.screen = null; S.pop = null; },
     "nav.settings": function () { if (S.screen && S.screen.k === "menu") S.screen = null; else openMenu("tools"); },
     "nav.mode": function () { S.pop = null; S.screen = { k: "mode" }; },
-    "nav.co": function () { S.coRun = !S.coRun; logEv(S.coRun ? "CO monitoring started" : "CO monitoring stopped"); },
+    "nav.co": function () { S.coRun = !S.coRun; if (S.coRun) S.coStart = M.t; logEv(S.coRun ? "CO monitoring started" : "CO monitoring stopped"); },
+    "nav.cs": function () { S.csStop = !S.csStop; logEv(S.csStop ? "ClearSight monitoring stopped" : "ClearSight monitoring started"); },
+    "nav.resume": function () { S.nonPuls = null; logEv("Non-Pulsatile Mode Exited"); },
     "nav.zero": function () { S.pop = null; S.screen = { k: "zero" }; },
     "nav.interv": function () { S.pop = { k: "interv" }; },
     "nav.wave": function () { S.wave = !S.wave; },
@@ -1516,6 +1570,7 @@
       if (g === "events") { S.screen = { k: "events", tab: "ev", page: 0 }; return; }
       if (g === "frt") { if (S.frt.ph === "result") S.frt.ph = "setup"; S.screen = { k: "frt" }; return; }
       if (g === "hpi") return A["hpi.open"]();
+      if (EXT.tools[g]) return EXT.tools[g]();
       var ti = TOOLINFO[g]; if (ti) msg(ti[0], ti[1]);
     },
     "scr.n": function (g) { S.nKeys = +g; },
@@ -1528,7 +1583,8 @@
       if (i1 >= 0) arr[i1] = old; else if (i2 >= 0) other[i2] = old;
       arr[sc.slot] = g; S.screen = null;
     },
-    "tile.value": function (g) { if (!S.al[g] && !P[g].noAlarm) return; S.pop = null; S.screen = { k: "alarm1", p: g, draft: { v: (S.al[g] ? S.al[g].v.slice() : []), target: S.al[g] ? S.al[g].target : false, audible: S.al[g] ? S.al[g].audible : false } }; },
+    "tile.value": function (g) { if (!P[g]) return; S.pop = null; S.screen = { k: "alarm1", p: g, draft: { v: (S.al[g] ? S.al[g].v.slice() : []), target: S.al[g] ? S.al[g].target : false, audible: S.al[g] ? S.al[g].audible : false } }; },
+    "tile.tab": function (g) { S.screen.tab = g; },
     "al.tgt": function () { var d = S.screen.draft; d.target = !d.target; },
     "al.aud": function () { var d = S.screen.draft; d.audible = !d.audible; },
     "al.inc": function (g) { alStep(+g, 1); }, "al.dec": function (g) { alStep(+g, -1); },
@@ -1540,7 +1596,7 @@
     "al.defall": function () { S.al = freshAlarms(); logEv("Alarms/Targets restored to Edwards default"); },
     "mode.pick": function (g) { if (g === S.mode) { S.screen = null; return; } S.pop = { k: "mode", m: g }; },
     "mode.ok": function (g) {
-      S.mode = g; var m = MODES[g]; S.keys = m.keys.slice(); S.gauges = m.gauges.slice(); S.pop = null; S.screen = null; S.gdt = null; S.coRun = true;
+      S.mode = g; var m = MODES[g]; S.keys = m.keys.slice(); S.gauges = m.gauges.slice(); S.pop = null; S.screen = null; S.gdt = null; S.coRun = true; S.coStart = M.t; S.csStop = false; S.nonPuls = null;
       if (S.indexed) toIndex(true);
       M.cur = step20(); M.hist[M.hist.length - 1].v = M.cur; logEv("Monitoring mode: " + m.name);
     },
@@ -1595,6 +1651,8 @@
     "pop.close": function () { S.pop = null; },
     "tscale.open": function () { S.pop = { k: "tscale" }; }, "tscale.set": function (g) { S.tmin = +g; S.pop = null; },
     "tab.inc": function () { S.pop = { k: "tabinc" }; }, "tabinc.set": function (g) { S.tabInc = +g; S.pop = null; },
+    "rel.enter": function (g) { var o = { SaO2: ["SaO2", "%", 0, 100, 0], PaO2: ["PaO2", "mmHg", 0, 700, 0], HGB: ["HGB", "g/dL", 4, 20, 1] }[g]; openKP({ title: o[0], unit: o[1], min: o[2], max: o[3], dp: o[4], cb: "rel", key: g, str: S.relv[g] != null ? String(S.relv[g]) : "" }); },
+    "tr.scroll": function (g) { S.trOff = Math.max(0, Math.min(8000, (S.trOff || 0) + +g * S.tmin * 30)); },
     "tab.scroll": function (g) { S.tabOff = Math.max(0, S.tabOff + +g); },
     "scale.open": function (g) { S.pop = { k: "scale", p: g, draft: S.scales[g].slice() }; },
     "scale.inc": function (g) { scStep(+g, 1); }, "scale.dec": function (g) { scStep(+g, -1); },
@@ -1672,6 +1730,7 @@
     "ev.show": function (g) { var e = S.events.filter(function (x) { return String(x.tt) === String(g) && x.col; })[0]; if (e) S.pop = { k: "ev", e: e }; }
   };
   var KPCB = {
+    rel: function (v, k) { S.relv[k.key] = v; },
     cvp: function (v) { S.cvp = Math.round(v); logEv("CVP entered: " + S.cvp + " mmHg"); },
     pt: function (v, k) { S.patient[k.key] = Math.round(v); },
     dvc: function (v, k) { S.dvc.v[k.key] = v; S.dvc.out = null; },
@@ -1732,14 +1791,17 @@
     if (S.zero.busy2 && now > S.zero.busy2) { S.zero.busy2 = 0; S.zero.at2 = M.t; logEv("CVP transducer zeroed (Port 2)"); }
     if (!S.paused) advance(dt * (S.speed || 5));
     frtTick();
+    EXT.tick.forEach(function (f) { f(now); });
     if (S.lock > 0 && S.lock <= M.t) S.lock = 0;
     if (now - lastMsg > 2000) { S.msgI++; lastMsg = now; }
-    if (S.silence <= M.t && activeAlarms().some(function (a) { return S.al[a.p] ? S.al[a.p].audible : true; })) beep();
+    if (!S.alarmsOff && !S.demo && S.silence <= M.t && activeAlarms().some(function (a) { return S.al[a.p] ? S.al[a.p].audible : true; })) beep();
     if (!S.hold) render();
     if (hooks.tick) hooks.tick();
   }
 
+  var silT = null, silLong = false;
   function onClick(ev) {
+    if (silLong) { silLong = false; return; }
     var el = ev.target.closest ? ev.target.closest("[data-a]") : null;
     if (!el || !root.contains(el)) return;
     var a = el.getAttribute("data-a"), g = el.getAttribute("data-g");
@@ -1758,14 +1820,23 @@
     mount: function (el) {
       root = el; reset(false); S.speed = 5; S.sound = false;
       el.addEventListener("click", onClick);
-      el.addEventListener("pointerdown", function () { if (S) S.hold = true; });
+      el.addEventListener("pointerdown", function (ev) {
+        if (S) S.hold = true;
+        var sl = ev.target.closest ? ev.target.closest('[data-a="nav.silence"]') : null;
+        if (sl && !S.explain) { silLong = false; clearTimeout(silT); silT = setTimeout(function () { silLong = true; S.pop = { k: "silexp" }; render(); if (hooks.action) hooks.action("nav.silencelong"); }, 5000); }
+      });
+      window.addEventListener("pointerup", function () { clearTimeout(silT); if (silLong) setTimeout(function () { silLong = false; }, 400); });
       window.addEventListener("pointerup", function () { setTimeout(function () { if (S) S.hold = false; }, 30); });
       window.addEventListener("pointercancel", function () { if (S) S.hold = false; });
       render(); setInterval(tick, 1000); requestAnimationFrame(waveLoop);
     },
     hooks: hooks, A: A, P: P, MODES: MODES, SCEN: SCEN,
     get S() { return S; }, get M() { return M; },
-    render: render, labTxt: labTxt, val: val, fmt: fmt, status: status,
+    render: render, labTxt: labTxt, val: val, fmt: fmt, status: status, EXT: EXT,
+    X: { txt: txt, btn: btn, iconBtn: iconBtn, panel: panel, hit: hit, checkbox: checkbox, toggleSw: toggleSw, menuFrame: menuFrame, labSvg: labSvg, labTxt: labTxt, fmt: fmt, status: status, scol: scol,
+      val: val, valAgo: valAgo, logEv: logEv, msg: msg, openKP: openKP, trendPlot: trendPlot, timeAxis: timeAxis, arcPath: arcPath, simNow: simNow, fTime: fTime, fDate: fDate, tAt: tAt, mmss: mmss,
+      avail: avail, params: params, bsa: bsa, gauge: gauge, popBox: popBox, KPCB: KPCB, INTV: INTV, applyIntervention: applyIntervention, vPhysio: vPhysio, closeAll: closeAll, openMenu: openMenu,
+      clamp: clamp, f1: f1, esc: esc, nz: nz, step20: step20, C: { W: W, H: H, NAV: NAV, CX0: CX0, CX1: CX1, CY0: CY0, CY1: CY1, TX: TX, TW: TW, GREEN: GREEN, YEL: YEL, RED: RED, WHITE: WHITE, GRAY: GRAY, BLUE: BLUE, DIM: DIM, INK: INK, PURPLE: PURPLE, FF: FF } },
     setScenario: function (k) { M.sc = k; M.scStart = M.t; M.mod = { svr: 0, d: 0, c: 0, pr: 0 }; logEv("Scenario: " + SCEN[k].name); render(); },
     setSpeed: function (x) { S.speed = x; },
     setSound: function (on) { S.sound = on; if (on) { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { } } },

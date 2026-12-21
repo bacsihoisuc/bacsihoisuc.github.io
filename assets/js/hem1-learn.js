@@ -29,7 +29,16 @@
     EDV: "Thể tích cuối tâm trương thất phải (mL), từ module Swan-Ganz với catheter CCOmbo V và tín hiệu ECG.",
     EDVI: "EDV / BSA.",
     RVEF: "Phân suất tống máu thất phải (%), từ module Swan-Ganz.",
-    MPAP: "Áp lực động mạch phổi trung bình.", SYSPAP: "Áp lực động mạch phổi tâm thu.", DIAPAP: "Áp lực động mạch phổi tâm trương."
+    MPAP: "Áp lực động mạch phổi trung bình.", SYSPAP: "Áp lực động mạch phổi tâm thu.", DIAPAP: "Áp lực động mạch phổi tâm trương.",
+    iCO: "Cung lượng tim ngắt quãng, đo bằng bolus nhiệt pha loãng: bơm 3–6 lần dịch lạnh/nhiệt độ phòng qua cổng nhĩ phải, máy lấy trung bình các đường cong được chọn.",
+    iCI: "iCO / BSA.", iSVR: "SVR tính từ iCO, MAP và CVP tại thời điểm chấp nhận bộ bolus.", iSVRI: "iSVR × BSA.",
+    sCO: "STAT CO: giá trị CO nhanh (khoảng 60 giây một lần), phản ánh thay đổi sớm hơn CO trung bình. Chỉ có khi đo CO liên tục bằng Swan-Ganz.",
+    sCI: "STAT CI = sCO / BSA.", sEDV: "STAT EDV: thể tích cuối tâm trương thất phải nhanh, cần tín hiệu ECG (HRavg).", sRVEF: "STAT RVEF.",
+    CO20s: "CO 20 giây: tính từ sóng áp lực động mạch phổi (PAP) kết hợp CCO, cập nhật mỗi 20 giây. Cần cáp áp lực đo PAP ở cổng 2 và catheter CCOmbo V.",
+    CI20s: "CI 20 giây = CO20s / BSA.", SV20s: "SV 20 giây.", SVI20s: "SVI 20 giây.",
+    HRavg: "Nhịp tim trung bình lấy từ ECG monitor đầu giường (cáp ECG analog). Cần cho EDV và RVEF.",
+    StO2A1: "Độ bão hòa oxy mô (tissue oximetry) đo bằng cảm biến ForeSight trên cáp A, kênh 1. Đích/báo động mặc định 50 / 60 – 85 / 90%. Chạm biểu tượng người để chọn vị trí đặt cảm biến.",
+    StO2A2: "StO2 cáp A, kênh 2.", StO2B1: "StO2 cáp B, kênh 1.", StO2B2: "StO2 cáp B, kênh 2."
   };
 
   /* ---------- "Đây là gì?" ---------- */
@@ -89,7 +98,32 @@
     "gdt.addtgt": ["SV Optimization", "Bấm rồi chạm vào trend SV tại giá trị tối ưu; máy đặt đích = 90% giá trị đó (đường đứt 10% dưới con trỏ)."],
     "frt.base": ["Start Baseline", "Đo giá trị nền (trung bình nhiều lần đo, 1 phút). Bệnh nhân nằm yên, cùng tư thế."],
     "frt.start": ["START", "PLR: đặt bệnh nhân nằm ngửa, nâng chân 45° trong 5 giây. Bolus: bấm khi bắt đầu truyền."],
-    "iv.ok": ["Enter", "Đánh dấu can thiệp tại thời điểm hiện tại."]
+    "iv.ok": ["Enter", "Đánh dấu can thiệp tại thời điểm hiện tại."],
+    "tool.open:ico": ["iCO (Bolus CO)", "Đo cung lượng tim bằng bolus nhiệt pha loãng qua catheter Swan-Ganz: chọn thể tích dịch, cỡ catheter, hằng số tính toán (Comp Constant), chế độ Auto/Manual rồi bơm 3–6 lần."],
+    "tool.open:ccotest": ["Patient CCO Cable Test", "Kiểm tra cáp CCO bệnh nhân trước khi nối catheter: cắm 2 đầu cáp vào cổng test của module Swan-Ganz."],
+    "tool.open:oxcal": ["Venous Oximetry Calibration", "Hiệu chuẩn oxy máu tĩnh mạch: in vitro (trước khi đặt catheter), in vivo (theo mẫu khí máu), HGB Update, Recall, Cable Reset, New Catheter."],
+    "tool.open:bpcal": ["BP Calibration", "Hiệu chuẩn huyết áp ClearSight theo một huyết áp tham chiếu (ví dụ catheter động mạch). Chỉ có khi dùng 1 bao ngón."],
+    "tool.open:hrs": ["HRS Calibration", "Hiệu chuẩn cảm biến tham chiếu tim (Heart Reference Sensor): để 2 đầu HRS ngang nhau, giữ yên rồi bấm Calibrate."],
+    "tool.open:cthb": ["ctHb Tools", "Đặt lại mốc ΔctHb (thay đổi hemoglobin toàn phần tại mô) về 0 cho mọi kênh ForeSight."],
+    "ox.open": ["Biểu tượng giọt máu", "Mở nhanh màn hiệu chuẩn oxy máu tĩnh mạch. Giọt đỏ: chưa hiệu chuẩn."],
+    "sto2.cfg": ["Biểu tượng vị trí cảm biến", "Chọn vị trí đặt cảm biến ForeSight (não trái/phải, vai, cánh tay, sườn, bụng, đùi, bắp chân), người lớn/trẻ em, nhắc kiểm tra da, thời gian lấy trung bình, ΔctHb."],
+    "nav.cs": ["Start / Stop ClearSight", "Chế độ Non-Invasive: bắt đầu hoặc dừng đo huyết áp liên tục qua bao ngón tay. Một số cài đặt ClearSight chỉ đổi được khi đã dừng đo."],
+    "nav.resume": ["Resume Monitoring", "Thoát Non-Pulsatile Mode, đo CO trở lại."],
+    "sil.perm": ["Silence All Alarms Permanently", "Tắt vĩnh viễn mọi âm báo động (cần mật khẩu Super User). Chỉ dùng khi thật cần, ví dụ trong lúc chạy tuần hoàn ngoài cơ thể có người trực máy."],
+    "np.ask": ["Non-Pulsatile Mode", "Tạm dừng tính CO khi không có mạch đập (chạy tuần hoàn ngoài cơ thể). Huyết áp vẫn hiển thị và báo động."],
+    "set.general": ["General Monitor Settings", "Ngôn ngữ, định dạng ngày giờ, Indexed/Non-Indexed, tô trend theo màu đích, âm lượng."],
+    "set.adv": ["Advanced Setup", "Cần mật khẩu Super User: cài thông số (báo động, thang, SVV/PPV, 20 giây, CVP, analog input). Các mục khác cần Secure User hoặc Edwards User."],
+    "set.exp": ["Export Data", "Cần mật khẩu: tải dữ liệu theo dõi ra USB, báo cáo ca bệnh, báo cáo GDT, xuất dữ liệu chẩn đoán."],
+    "set.demo2": ["Demo Mode", "Hiển thị dữ liệu mô phỏng để đào tạo, không có âm báo động."],
+    "set.cs": ["ClearSight", "Cài đặt bao ngón (đơn/đôi, chu kỳ xả áp, chu kỳ đổi bao), HRS tùy chọn, trạng thái cảm biến, hiệu chuẩn HRS."],
+    "afm.setup": ["AFM Settings", "Assisted Fluid Management: Surgery Mode, Fluid Strategy 10/15/20%, cách theo dõi dịch (Manual/Fluid Meter), Max Case Vol."],
+    "afm.accept": ["Accept", "Chấp nhận gợi ý bolus: chọn loại dịch và thể tích rồi bấm Start khi bắt đầu truyền."],
+    "afm.decline": ["Decline", "Từ chối gợi ý; AFM không gợi ý lại trong 5 phút."],
+    "afm.user": ["User Bolus", "Báo cho AFM một bolus do bác sĩ tự quyết định, để AFM vẫn phân tích đáp ứng."],
+    "afm.stop": ["Stop Bolus", "Bấm khi truyền xong. Ở chế độ Manual nhập thể tích đã truyền."],
+    "pt.new": ["New Patient", "Kết thúc phiên hiện tại, nhập dữ liệu bệnh nhân mới."],
+    "su.cont": ["Continue Same Patient", "Tiếp tục với dữ liệu bệnh nhân trước khi tắt máy (trong vòng 12 giờ)."],
+    "pt.newboot": ["New Patient", "Bắt đầu bệnh nhân mới sau khi bật máy."]
   };
   var SCREENHELP = {
     monitor: "Màn hình theo dõi. Chạm tên thông số để đổi, chạm số để chỉnh báo động/đích, chạm trục để đổi thang. Settings → Select Screens để đổi kiểu màn hình.",
@@ -105,7 +139,21 @@
     hpi: "Màn hình phụ HPI: Relationship view và Smart Trends. Nhóm tô đỏ là nhóm có thể là nguyên nhân (tiền tải, hậu tải, co bóp).",
     hpiset: "Cài đặt popup HPI và Smart Trends.",
     gdtmenu: "Menu GDT: chọn thông số (nửa trên) và đích (nửa dưới), OK để bắt đầu.",
-    frt: "Fluid Responsiveness Test: đo baseline, làm thử thách (PLR hoặc bolus), xem % thay đổi."
+    frt: "Fluid Responsiveness Test: đo baseline, làm thử thách (PLR hoặc bolus), xem % thay đổi.",
+    ico: "iCO: cài đặt bolus, bơm, xem đường cong, loại đường cong xấu, chấp nhận bộ để có iCO, iCI, iSVR, iSVRI.",
+    ccotest: "Patient CCO Cable Test.",
+    oxcal: "Hiệu chuẩn oxy máu tĩnh mạch. Chọn ScvO2 hoặc SvO2 trước, rồi chọn kiểu hiệu chuẩn.",
+    bpcal: "BP Calibration: Add Measurement, nhập SYS/DIA tham chiếu trong 5 phút, bấm Calibrate.",
+    clearsight: "Cài đặt ClearSight: Options, Sensor Status, HRS Calibration.",
+    "tile.sensor": "Sensor Configuration của kênh ForeSight.",
+    cthb: "ctHb Tools: đặt lại mốc ΔctHb.",
+    general: "Cài đặt chung của máy.",
+    adv: "Advanced Setup (Super User).",
+    export: "Export Data.",
+    demo: "Demo Mode.",
+    newpt: "Nhập dữ liệu bệnh nhân mới. Tuổi, giới, chiều cao, cân nặng là bắt buộc để tính BSA.",
+    startup: "Màn khởi động: bệnh nhân mới hay tiếp tục bệnh nhân cũ.",
+    afmset: "Cài đặt Assisted Fluid Management."
   };
 
   /* ---------- bài hướng dẫn ---------- */
@@ -166,6 +214,54 @@
       { t: "Bấm nút Accept để xác nhận đích SV.", tg: sel("gdt.accept"), done: { a: "gdt.accept" } },
       { t: "Kết thúc phiên: bấm lại GDT Tracking trên thanh điều hướng rồi OK.", tg: function (S) { return S.pop ? sel("gdt.stop") : sel("nav.gdt"); }, check: function (S) { return !S.gdt; } },
       { t: "Xong. Phiên vừa rồi nằm trong thẻ Recents của menu GDT.", end: true }
+    ] },
+    { id: "l7", title: "Đo iCO bằng bolus nhiệt pha loãng", steps: [
+      { t: "Cần chế độ Invasive (module Swan-Ganz). Bấm nút bên phải để chuyển chế độ.", btn: ["Chuyển sang Invasive", function () { E.A["mode.ok"]("inv"); E.S.screen = null; }], check: function (S) { return S.mode === "inv"; } },
+      { t: "Mở Settings → Clinical Tools → iCO.", tg: function (S) { return !S.screen ? sel("nav.settings") : S.screen.k === "menu" && S.screen.tab !== "tools" ? sel("menu.tab", "tools") : sel("tool.open", "ico"); }, check: function (S) { return S.screen && S.screen.k === "ico"; } },
+      { t: "Kiểm tra cài đặt: 10 mL, catheter 7.5F, Comp Constant 0.599 (đầu dò in-line, nhiệt độ phòng), chế độ Auto. Bấm Start Set.", tg: sel("ico.start"), check: function (S) { return S.ico.ph === "run" || (S.pop && S.pop.ok === "ico.go"); } },
+      { t: "Máy hỏi tạm dừng đo CO liên tục. Bấm OK.", tg: sel("ico.go"), check: function (S) { return S.ico.ph === "run"; } },
+      { t: "Chờ chữ Inject chuyển xanh lá, rồi bấm ô mô phỏng để bơm nhanh, đều (dưới 4 giây).", tg: sel("ico.push"), done: { a: "ico.push" } },
+      { t: "Máy đang tính (Computing). Đường cong lý tưởng: lên nhanh, xuống từ từ về nền. Làm tiếp 2 lần nữa (tổng 3 lần).", tg: function (S) { return S.ico.stage === "inject" ? sel("ico.push") : null; }, check: function (S) { return S.ico.inj.length >= 3; } },
+      { t: "Bấm Review để xem lại các đường cong.", tg: sel("ico.review"), done: { a: "ico.review" } },
+      { t: "Đường cong có dấu ! là đường cong bất thường: chạm vào để loại khỏi trung bình (không bắt buộc). Bấm Accept.", tg: sel("ico.accept"), done: { a: "ico.accept" } },
+      { t: "Màn tổng kết cho iCO, iCI, iSVR, iSVRI kèm nhiệt độ máu, MAP, CVP. Các giá trị này cũng có thể đặt lên ô thông số. Muốn đo CO liên tục lại: bấm Start CO trên thanh điều hướng.", end: true }
+    ] },
+    { id: "l8", title: "Hiệu chuẩn oxy máu tĩnh mạch in vivo", steps: [
+      { t: "Mở Settings → Clinical Tools → Venous Oximetry Calibration. (Khi ScvO2 nằm trên ô thông số, có thể chạm nhanh biểu tượng giọt máu trên ô.)", tg: function (S) { return S.keys.slice(0, S.nKeys).indexOf(S.ox.type) >= 0 && !S.screen ? sel("ox.open") : !S.screen ? sel("nav.settings") : S.screen.k === "menu" && S.screen.tab !== "tools" ? sel("menu.tab", "tools") : sel("tool.open", "oxcal"); }, check: function (S) { return S.screen && S.screen.k === "oxcal"; } },
+      { t: "Bấm In vivo Calibration.", tg: sel("ox.vivo"), done: { a: "ox.vivo" } },
+      { t: "Máy đang lập baseline. Nếu báo “Wall Artifact or Wedge Detected”: hút rồi bơm rửa lòng catheter, chỉnh vị trí.", check: function (S) { return S.screen && (S.screen.step === "draw" || S.screen.step === "warn"); } },
+      { t: "Bấm Draw rồi rút chậm 2 mL máu bỏ, sau đó rút mẫu gửi co-oximeter.", tg: function (S) { return S.screen && S.screen.step === "warn" ? sel("ox.vivodraw") : sel("ox.drawn"); }, done: { a: "ox.drawn" } },
+      { t: "Nhập ScvO2 xét nghiệm (dùng số mô phỏng ghi bên dưới) và HGB, rồi bấm Calibrate.", tg: function (S) { return S.kp ? sel("kp.ok") : S.screen && S.screen.lab == null ? sel("ox.kp", "lab") : sel("ox.vivocal"); }, check: function (S) { return S.screen && S.screen.k === "oxcal" && S.screen.ph === "menu" && S.ox.cal === "vivo"; } },
+      { t: "Xong. Hiệu chuẩn lại khi giá trị lệch xét nghiệm, ít nhất mỗi 24 giờ; dùng HGB Update khi Hct đổi ≥ 6% hoặc HGB đổi ≥ 1.8 g/dL.", end: true }
+    ] },
+    { id: "l9", title: "ClearSight: hiệu chuẩn HRS và huyết áp", steps: [
+      { t: "Chuyển sang chế độ Non-Invasive (ClearSight).", btn: ["Chuyển sang Non-Invasive", function () { E.A["mode.ok"]("noninv"); E.S.screen = null; E.S.cs.hrsCal = false; E.S.cs.hrsVal = 10; }], check: function (S) { return S.mode === "noninv"; } },
+      { t: "Mở Settings → Clinical Tools → HRS Calibration.", tg: function (S) { return !S.screen ? sel("nav.settings") : S.screen.k === "menu" && S.screen.tab !== "tools" ? sel("menu.tab", "tools") : sel("tool.open", "hrs"); }, check: function (S) { return S.screen && S.screen.k === "clearsight"; } },
+      { t: "HRS đang lệch 10 mmHg (thanh trạng thái báo “Calibrate HRS”). Đặt 2 đầu HRS ngang nhau, giữ yên, bấm Calibrate.", tg: sel("cs.hrscal"), check: function (S) { return S.cs.hrsCal && !S.hrsBusy && S.screen.k === "clearsight"; } },
+      { t: "Gắn đầu tim HRS ngang trục tĩnh mạch, đầu kia vào bao ngón. Giờ mở BP Calibration: Settings → Clinical Tools → BP Calibration.", tg: function (S) { return S.screen && S.screen.k === "menu" ? (S.screen.tab !== "tools" ? sel("menu.tab", "tools") : sel("tool.open", "bpcal")) : sel("nav.settings"); }, check: function (S) { return S.screen && S.screen.k === "bpcal"; } },
+      { t: "Bấm Add Measurement khi đo huyết áp tham chiếu (động mạch quay hoặc băng quấn).", tg: sel("bp.add"), done: { a: "bp.add" } },
+      { t: "Nhập Reference SYS và DIA (dòng mô phỏng ở dưới cho biết huyết áp tham chiếu). Phải nhập trong 5 phút.", tg: function (S) { return S.kp ? sel("kp.ok") : S.cs.add && S.cs.add.rs == null ? sel("bp.kp", "rs") : sel("bp.kp", "rd"); }, check: function (S) { return S.cs.add && S.cs.add.rs != null && S.cs.add.rd != null; } },
+      { t: "Bấm Calibrate.", tg: sel("bp.cal"), done: { a: "bp.cal" } },
+      { t: "Huyết áp trên ô hiện chữ CAL. Chỉ hiệu chuẩn khi huyết áp ổn định; bỏ hiệu chuẩn bằng Clear BP Calibration. Bao đơn xả áp mỗi 30 phút (đổi trong Settings → ClearSight khi dừng đo).", end: true }
+    ] },
+    { id: "l10", title: "ForeSight: đặt vị trí cảm biến StO2", steps: [
+      { t: "Đặt StO2 lên ô: chạm tên thông số ở ô thứ 4.", tg: sel("tile.label", "3"), done: { a: "tile.label" } },
+      { t: "Chọn StO2 A1.", tg: sel("psel.pick", "StO2A1"), done: { a: "psel.pick" } },
+      { t: "Chạm biểu tượng người ở góc ô StO2 A1 để mở Sensor Configuration.", tg: sel("sto2.cfg", "StO2A1"), check: function (S) { return S.screen && S.screen.tab === "sensor"; } },
+      { t: "Chọn vị trí Brain (left) cho cảm biến trán trái, rồi bật ΔctHb value.", tg: function (S) { return S.fore.ch.A1 !== "brainL" ? sel("fs.loc", "brainL") : sel("fs.ctv"); }, check: function (S) { return S.fore.ch.A1 === "brainL" && S.fore.ctV; } },
+      { t: "Mở màn Physiology để xem các kênh trên hình người: Home rồi Settings → Select Screens → Physiology.", tg: function (S) { return !S.screen ? sel("nav.settings") : S.screen.k === "menu" ? (S.screen.tab !== "screens" ? sel("menu.tab", "screens") : sel("scr.view", "physio")) : sel("nav.home"); }, check: function (S) { return S.view === "physio" && !S.screen; } },
+      { t: "Xong. Kiểm tra da dưới cảm biến ít nhất mỗi 12 giờ (Skin Check Reminder).", end: true }
+    ] },
+    { id: "l11", title: "AFM: quản lý dịch có hỗ trợ", steps: [
+      { t: "AFM cần cảm biến Acumen IQ (Minimally-Invasive). Bật kịch bản thiếu dịch, tốc độ 20×.", btn: ["Chuẩn bị", function () { E.A["mode.ok"]("mini"); E.S.screen = null; E.setScenario("hypovol"); E.setSpeed(20); syncCtl(); }], check: function (S) { return S.mode === "mini" && E.M.sc === "hypovol"; } },
+      { t: "Bấm GDT Tracking/AFM trên thanh điều hướng, chọn Assisted Fluid Management.", tg: function (S) { return S.pop && S.pop.k === "gdtchoice" ? sel("afm.setup") : sel("nav.gdt"); }, check: function (S) { return S.screen && S.screen.k === "afmset"; } },
+      { t: "Giữ Open, 15%, Manual. Nhập Max Case Vol. 2000 mL.", tg: function (S) { return S.kp ? sel("kp.ok") : sel("afm.max"); }, check: function (S) { return S.afm.set.max; } },
+      { t: "Bấm Start AFM.", tg: sel("afm.start"), done: { a: "afm.start" } },
+      { t: "Chờ AFM gợi ý (Test Bolus Suggested khi SVV cao và chưa có bolus nào). Bấm Accept.", tg: sel("afm.accept"), done: { a: "afm.accept" } },
+      { t: "Chọn loại dịch, thể tích 250 mL, bấm Start khi bắt đầu truyền.", tg: sel("afmb.start"), done: { a: "afmb.start" } },
+      { t: "Bolus in Progress. Khi truyền xong bấm Stop Bolus, nhập thể tích thật đã truyền.", tg: function (S) { return S.kp ? sel("kp.ok") : sel("afm.stop"); }, check: function (S) { return S.pop && S.pop.k === "afmana"; } },
+      { t: "Bolus 100–500 mL, tốc độ 1–10 L/giờ thì AFM phân tích được. Bấm YES.", tg: sel("afma.yes"), done: { a: "afma.yes" } },
+      { t: "AFM phân tích đáp ứng SV trong 5 phút. Gợi ý tiếp theo dựa vào kết quả này. Luôn đánh giá bệnh nhân trước khi làm theo gợi ý; AFM không thay quyết định lâm sàng.", end: true }
     ] }
   ];
 
@@ -176,6 +272,7 @@
     '<label class="ctl-l" for="hm-scen">Kịch bản dữ liệu bệnh nhân</label><select id="hm-scen" class="ctl-sel">' + scenKeys.map(function (k) { return '<option value="' + k + '">' + E.SCEN[k].name + "</option>"; }).join("") + "</select>" +
     '<span class="ctl-l">Tốc độ thời gian</span><div class="ctl-seg" id="hm-speed">' + [1, 5, 20, 60].map(function (x) { return '<button type="button" data-x="' + x + '">' + x + "×</button>"; }).join("") + "</div>" +
     '<div class="ctl-row"><button type="button" class="ctl-b" id="hm-sound" aria-pressed="false">Âm báo động: tắt</button><button type="button" class="ctl-b" id="hm-skip">Tua 5 phút</button><button type="button" class="ctl-b" id="hm-reset">Đặt lại máy</button><button type="button" class="ctl-b" id="hm-full">Toàn màn hình</button></div>' +
+    '<span class="ctl-l">Cáp và cảm biến</span><div class="ctl-row" id="hm-dev"><button type="button" class="ctl-b" data-d="ox">Cáp oxy</button><button type="button" class="ctl-b" data-d="fore">ForeSight</button><button type="button" class="ctl-b" data-d="ecg">ECG</button><button type="button" class="ctl-b" id="hm-pwr">Tắt máy</button></div>' +
     '<p class="port-note">1× là thời gian thật, máy cập nhật số mỗi 20 giây. Can thiệp (vận mạch, dịch, nâng chân) làm số thay đổi theo mô hình đơn giản.</p></div>' +
     '<div class="hem1-card"><span class="side-kicker">Cách học</span><div class="ctl-seg" id="hm-mode"><button type="button" data-m="0">Thực hành</button><button type="button" data-m="1">Đây là gì?</button></div>' +
     '<div class="hm-explain" id="hm-explain" aria-live="polite"><b>Thực hành:</b> bấm trực tiếp lên màn hình như máy thật.<br><b>Đây là gì?:</b> bấm vào bất kỳ vùng nào để đọc giải thích, máy không thực hiện lệnh.</div></div>' +
@@ -187,12 +284,19 @@
     $("hm-scen").value = E.M.sc;
     [].forEach.call($("hm-speed").children, function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-x") === S.speed)); });
     [].forEach.call($("hm-mode").children, function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-m") === "1") === !!S.explain)); });
+    [].forEach.call($("hm-dev").querySelectorAll("[data-d]"), function (b) { var k = b.getAttribute("data-d"), on = k === "ox" ? S.oxConn : k === "fore" ? S.fore.on : S.ecg; b.setAttribute("aria-pressed", String(!!on)); b.textContent = { ox: "Cáp oxy", fore: "ForeSight", ecg: "ECG" }[k] + ": " + (on ? "nối" : "rút"); });
+    $("hm-pwr").textContent = S.power === "off" ? "Bật máy" : "Tắt máy";
     $("hm-sound").setAttribute("aria-pressed", String(!!S.sound)); $("hm-sound").textContent = "Âm báo động: " + (S.sound ? "bật" : "tắt");
   }
   $("hm-scen").addEventListener("change", function () { E.setScenario(this.value); });
   $("hm-speed").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { E.setSpeed(+b.getAttribute("data-x")); syncCtl(); } });
   $("hm-mode").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; E.S.explain = b.getAttribute("data-m") === "1"; screenEl.classList.toggle("explain", E.S.explain); syncCtl(); if (E.S.explain) explainBox("Đây là gì?", "Bấm vào một vùng trên màn hình máy để xem giải thích."); });
   $("hm-sound").addEventListener("click", function () { E.setSound(!E.S.sound); syncCtl(); });
+  $("hm-dev").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-d]"), S = E.S;
+    if (b) { var k = b.getAttribute("data-d"), on = k === "ox" ? S.oxConn : k === "fore" ? S.fore.on : S.ecg; E.setDevice(k, !on); syncCtl(); return; }
+    if (e.target.closest("#hm-pwr")) { E.power(S.power === "off"); syncCtl(); setTimeout(syncCtl, 3200); }
+  });
   $("hm-skip").addEventListener("click", function () { E.skip(300); });
   $("hm-full").addEventListener("click", function () {
     var dev = screenEl.closest(".hem1-device") || screenEl;
@@ -283,7 +387,7 @@
   if (ref) {
     var P = E.P, rows = Object.keys(P).map(function (k) {
       var p = P[k], al = p.al;
-      var modes = Object.keys(E.MODES).filter(function (m) { return E.MODES[m].params.indexOf(k) >= 0; }).map(function (m) { return { inv: "Inv", mini: "Mini", noninv: "Non" }[m]; }).join(", ");
+      var modes = p.modes || Object.keys(E.MODES).filter(function (m) { return E.MODES[m].params.indexOf(k) >= 0; }).map(function (m) { return { inv: "Inv", mini: "Mini", noninv: "Non" }[m]; }).join(", ");
       function f(v) { return v == null ? "N/A" : v; }
       return "<tr><th scope=\"row\">" + p.lab.join("") + "</th><td>" + (p.u || "–") + "</td><td>" + p.rng[0] + "–" + p.rng[1] + "</td><td>" + p.sc[0] + "–" + p.sc[1] + "</td><td>" + (al ? f(al[0]) + " / " + f(al[1]) + " – " + f(al[2]) + " / " + f(al[3]) : "không báo động") + "</td><td>" + modes + "</td><td class=\"ref-d\">" + esc(PINFO[k] || "") + "</td></tr>";
     }).join("");
