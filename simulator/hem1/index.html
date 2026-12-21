@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulator HemoSphere HEM1 · Bác sĩ Hồi sức</title>
-<meta name="description" content="Mô phỏng HemoSphere Advanced Monitor (HEM1): màn hình Main monitoring view, cổng kết nối 4 mặt máy, module và cáp. Dựng theo hướng dẫn sử dụng bản 7.7.">
+<meta name="description" content="Mô phỏng HemoSphere Advanced Monitor (HEM1) bấm được: 11 kiểu màn hình, báo động/đích, Zero, HPI, GDT, test đáp ứng dịch, bài hướng dẫn, bảng tra thông số và thông báo lỗi. Dựng theo HDSD bản 7.7.">
 <link rel="canonical" href="https://bacsihoisuc.github.io/simulator/hem1/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bác sĩ Hồi sức">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:title" content="Simulator HemoSphere HEM1 · Bác sĩ Hồi sức">
-<meta property="og:description" content="Màn hình và cổng kết nối HemoSphere Advanced Monitor (HEM1), dựng theo hướng dẫn sử dụng.">
+<meta property="og:description" content="Màn hình HemoSphere HEM1 bấm được, kèm bài hướng dẫn, bảng tra thông số và thông báo lỗi. Dựng theo hướng dẫn sử dụng.">
 <meta property="og:url" content="https://bacsihoisuc.github.io/simulator/hem1/">
 <meta property="og:image" content="https://bacsihoisuc.github.io/assets/img/og/chung.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Literata:opsz,wght@7..72,500;7..72,700;7..72,800&display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css?v=20261221a">
 <link rel="stylesheet" href="../../assets/css/simulator.css?v=20261221a">
-<link rel="stylesheet" href="../../assets/css/sim-hem1.css?v=20261221a">
+<link rel="stylesheet" href="../../assets/css/sim-hem1.css?v=20261221b">
 </head>
 <body data-device="hem1">
 <header id="site-header"></header>
@@ -43,34 +43,23 @@
     </div>
 
     <nav class="hem1-subnav" aria-label="Mục hướng dẫn sử dụng">
-      <button type="button" data-hem1-sub="man-hinh" aria-current="page">Màn hình máy</button>
+      <button type="button" data-hem1-sub="man-hinh" aria-current="page">Màn hình máy (bấm được)</button>
       <button type="button" data-hem1-sub="ket-noi" aria-current="false">Kết nối và lắp đặt</button>
-      <button type="button" disabled>Bài hướng dẫn<span class="soon">Sắp có</span></button>
-      <button type="button" disabled>Bảng tra thông số<span class="soon">Sắp có</span></button>
-      <button type="button" disabled>Thông báo lỗi<span class="soon">Sắp có</span></button>
+      <button type="button" data-hem1-sub="thong-so" aria-current="false">Bảng tra thông số</button>
+      <button type="button" data-hem1-sub="thong-bao" aria-current="false">Thông báo lỗi</button>
     </nav>
 
     <section data-hem1-panel="man-hinh" aria-label="Màn hình máy">
       <div class="hem1-grid">
-        <div class="hem1-device">
-          <div class="hem1-bezel">
-            <img src="../../assets/img/sim/hem1-main.svg" width="1024" height="768" alt="Màn hình HemoSphere HEM1, Main monitoring view, chế độ Minimally-Invasive với cảm biến Acumen IQ: trend CO, SVR, MAP, SVV; ô thông số CO 7.2, SVR 700, MAP 83, SVV 6; đồng hồ SvO2, SYS ART, SVRI, SV.">
+        <div>
+          <div class="hem1-device">
+            <div class="hem1-bezel">
+              <div id="hem1-screen" class="hem1-screen"><noscript>Cần bật JavaScript để dùng màn hình mô phỏng.</noscript></div>
+            </div>
           </div>
+          <p class="port-note" style="margin-top:0.6rem">Bấm trực tiếp lên màn hình như máy thật: thanh trái để điều hướng, chạm tên thông số để đổi, chạm số để chỉnh báo động và đích, chạm trục để đổi thang. Số liệu sinh từ mô hình huyết động đơn giản, cập nhật mỗi 20 giây theo thời gian mô phỏng.</p>
         </div>
-        <aside class="hem1-side">
-          <div class="hem1-card">
-            <span class="side-kicker">Main monitoring view · Minimally-Invasive</span>
-            <h3>Các vùng trên màn hình</h3>
-            <ol class="legend">
-              <li><span class="n">1</span><span><b>Thanh điều hướng</b>Cạnh trái: chế độ theo dõi, Zero &amp; Waveform, GDT Tracking, Intervention Analysis, sóng huyết áp, Settings, Silence Audible Alarms.</span></li>
-              <li><span class="n">2</span><span><b>Thanh thông tin và thanh trạng thái</b>Trên cùng: công nghệ cảm biến, pin, chụp màn hình, độ sáng, âm lượng, khóa, ngày giờ; HPI và thời gian trung bình (20 sec); dòng thông báo báo động.</span></li>
-              <li><span class="n">3</span><span><b>Graphical trend</b>Diễn tiến các thông số chính, vùng xanh là vùng mục tiêu.</span></li>
-              <li><span class="n">4</span><span><b>Ô thông số</b>Bên phải: viền vàng là ngoài mục tiêu, ô vuông nhỏ cạnh tên là chỉ báo trạng thái.</span></li>
-              <li><span class="n">5</span><span><b>Đồng hồ bán nguyệt</b>Phía dưới: thêm tối đa 4 thông số chính, kim chỉ giá trị trên các vùng đỏ, vàng, xanh.</span></li>
-            </ol>
-            <p class="port-note">Màn hình tĩnh, số lấy theo hình minh họa trong HDSD. Bản bấm được và các màn Cockpit, Physiology, Split đang xây dựng.</p>
-          </div>
-        </aside>
+        <aside class="hem1-side" id="hem1-side" aria-label="Bảng điều khiển và bài hướng dẫn"></aside>
       </div>
     </section>
 
@@ -91,11 +80,28 @@
       </div>
     </section>
 
+    <section data-hem1-panel="thong-so" aria-label="Bảng tra thông số" hidden>
+      <div id="hem1-ref"></div>
+    </section>
+
+    <section data-hem1-panel="thong-bao" aria-label="Thông báo lỗi" hidden>
+      <div class="err-head">
+        <input type="search" id="err-q" class="ctl-sel" placeholder="Tìm thông báo, ví dụ: Arterial, Oximetry, Finger Cuff" aria-label="Tìm thông báo lỗi">
+        <div class="ctl-seg" id="err-f"><button type="button" data-f="" aria-pressed="true">Tất cả</button><button type="button" data-f="Fault">Fault</button><button type="button" data-f="Alert">Alert</button><button type="button" data-f="Alarm">Alarm</button></div>
+      </div>
+      <div id="err-list" class="err-list"></div>
+      <p class="port-note">Chọn lọc từ chương 15 (Troubleshooting) và phụ lục D của HDSD HEM1 v7.7, tóm tắt tiếng Việt. Thông báo trên máy giữ nguyên tiếng Anh. Khi không xử lý được, liên hệ hỗ trợ kỹ thuật.</p>
+    </section>
+
     <div class="page-block" style="margin-top: 2rem"><div class="note"><strong>Lưu ý:</strong> mô phỏng để đào tạo, không dùng cho bệnh nhân. Không phải phần mềm của hãng. Hình máy và màn hình được vẽ lại theo hướng dẫn sử dụng.</div></div>
   </div>
 </main>
 <footer id="site-footer"></footer>
 <script src="../../assets/js/site.js?v=20261221a"></script>
-<script src="../../assets/js/sim-hem1.js?v=20261221a"></script>
+<script src="../../assets/js/sim-hem1.js?v=20261221b"></script>
+<script src="../../assets/js/hem1-screen.js?v=20261221b"></script>
+<script>HEM1S.mount(document.getElementById("hem1-screen"));</script>
+<script src="../../assets/js/hem1-learn.js?v=20261221b"></script>
+<script src="../../assets/js/hem1-errors.js?v=20261221b"></script>
 </body>
 </html>
