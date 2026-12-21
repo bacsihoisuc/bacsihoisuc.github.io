@@ -41,6 +41,7 @@
     { id: "simulator", label: "Simulation", children: [
       { href: "simulator/neurosmart/index.html", label: "NeuroSmart logO" },
       { href: "simulator/hemosphere/index.html", label: "HemoSphere Alta" },
+      { href: "simulator/hem1/index.html", label: "HemoSphere HEM1" },
       { sep: true },
       { href: "simulator/index.html", label: "Tất cả simulator" },
       { href: "video/index.html", label: "Video & webinar" }

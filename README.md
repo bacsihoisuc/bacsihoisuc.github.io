@@ -1,6 +1,6 @@
 # Bác sĩ Hồi sức
 
-Website học tập cho bác sĩ hồi sức: simulator màn hình NeuroSmart logO và HemoSphere Alta, và thư viện tóm tắt nghiên cứu tiếng Việt.
+Website học tập cho bác sĩ hồi sức: simulator màn hình NeuroSmart logO, HemoSphere Alta và HemoSphere HEM1, và thư viện tóm tắt nghiên cứu tiếng Việt.
 
 Địa chỉ: https://bacsihoisuc.github.io
 
@@ -14,13 +14,14 @@ Menu: Trang chủ · Tin tức · Sản phẩm · Thư viện nghiên cứu · S
 | `tin-tuc/` | Danh sách tin, lọc theo chuyên mục (`?loai=nghien-cuu`…) |
 | `san-pham/` | Danh mục; `neurosmart-logo/`, `mpr2-logo/`, `hemosphere-alta/` là trang từng sản phẩm |
 | `guideline/`, `nghien-cuu/`, `quy-trinh/` | Thư viện: Guideline, Nghiên cứu dịch, Quy trình – phác đồ |
-| `simulator/` | Trang chọn simulator; `neurosmart/`, `hemosphere/` |
+| `simulator/` | Trang chọn simulator; `neurosmart/`, `hemosphere/` (Alta), `hem1/` (HemoSphere HEM1) |
 | `lien-he/` | Liên hệ |
 | `assets/data/tin-tuc.js` | **Dữ liệu tin tức** – thêm tin mới ở đây |
 | `assets/data/nghien-cuu.js` | **Dữ liệu thư viện nghiên cứu** – thêm bài mới ở đây |
 | `assets/js/site.js` | Menu, chân trang, **thông tin liên hệ** (`LIEN_HE`) |
 | `assets/js/hinh.js` | Hình minh họa tự vẽ dùng cho tin |
-| `assets/js/simulator.js`, `sim-alta.js`, `sim-page.js` | Simulator |
+| `assets/js/simulator.js`, `sim-alta.js`, `sim-page.js` | Simulator NeuroSmart, Alta |
+| `assets/js/sim-hem1.js`, `assets/css/sim-hem1.css`, `assets/img/sim/hem1-main.svg` | Simulator HemoSphere HEM1 (màn hình, cổng kết nối 4 mặt máy) |
 | `assets/css/style.css` | Giao diện chung |
 
 ## Thêm một tin

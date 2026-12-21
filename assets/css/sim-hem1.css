@@ -1,0 +1,54 @@
+/* Bác sĩ Hồi sức — simulator HemoSphere HEM1 */
+.hem1-parts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.hem1-parts .seg button { min-height: 46px; padding: 0.55rem 1.1rem; }
+.hem1-parts .seg button[disabled] { cursor: not-allowed; opacity: 0.75; }
+.soon { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.1rem 0.45rem; border-radius: 999px; background: var(--soft); color: var(--muted); margin-left: 0.35rem; vertical-align: middle; }
+
+.hem1-subnav { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 0; margin: 1rem 0 1.5rem; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+.hem1-subnav button { font: inherit; font-size: 0.92rem; font-weight: 600; min-height: 42px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.hem1-subnav button[aria-current="page"] { background: var(--ink-dark); border-color: var(--ink-dark); color: #ffffff; }
+.hem1-subnav button[disabled] { color: var(--muted); background: var(--paper); cursor: not-allowed; }
+
+.hem1-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 1.5rem; align-items: start; }
+@media (max-width: 980px) { .hem1-grid { grid-template-columns: 1fr; } }
+.hem1-side { display: grid; gap: 1rem; min-width: 0; }
+.hem1-card { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 14px; padding: 1rem 1.1rem; display: grid; gap: 0.6rem; }
+.hem1-card h3 { font-family: var(--font-head); font-size: 1.25rem; line-height: 1.25; margin: 0; }
+.hem1-card p { margin: 0; font-size: 15px; line-height: 1.55; }
+.hem1-card.on { border-color: #9cc9db; box-shadow: 0 10px 24px -18px rgba(10,111,147,0.6); }
+.side-kicker, .pd-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.pd-kicker { color: var(--accent); }
+.pd-code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+
+/* Máy HEM1 */
+.hem1-device { background: #dfe3e6; border-radius: 26px; padding: 22px 22px 34px; position: relative; box-shadow: inset 0 0 0 1px #c4cbd1, 0 18px 40px -26px rgba(11,22,32,0.7); }
+.hem1-device::before { content: ""; position: absolute; left: 50%; top: 6px; width: 16%; height: 7px; margin-left: -8%; border-radius: 3px; background: #e0525a; opacity: 0.85; }
+.hem1-device::after { content: ""; position: absolute; left: 50%; bottom: 10px; width: 14px; height: 14px; margin-left: -7px; border-radius: 999px; border: 2px solid #8a949c; }
+.hem1-bezel { background: #1c1d1f; border-radius: 14px; padding: 16px; }
+.hem1-bezel img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #000; border-radius: 3px; }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.legend li { display: grid; grid-template-columns: 26px 1fr; gap: 0.6rem; font-size: 14.5px; line-height: 1.45; }
+.legend b { display: block; }
+.legend .n { width: 26px; height: 26px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+
+/* Cổng kết nối */
+.port-box { background: var(--surface); border: 1px solid var(--line-soft); border-radius: 16px; padding: 1rem 1rem 1.1rem; display: grid; gap: 0.9rem; }
+.port-stage { background: var(--paper); border-radius: 12px; padding: 1.2rem 0.75rem; }
+.port-view { position: relative; margin: 0 auto; }
+.port-view svg { display: block; width: 100%; height: auto; }
+.port-hot { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 999px; border: 2px solid rgba(10,111,147,0.6); background: rgba(255,255,255,0.01); padding: 0; cursor: pointer; }
+.port-hot:hover { border-color: var(--accent); background: rgba(10,111,147,0.12); }
+.port-hot.on { border: 3px solid var(--accent); background: rgba(10,111,147,0.18); box-shadow: 0 0 0 6px rgba(10,111,147,0.18); }
+.port-hot span { position: absolute; right: -11px; top: -11px; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: var(--ink); color: #fff; font: 700 11px/20px var(--font-body); }
+.port-hot.on span { background: var(--accent); }
+.port-note { font-size: 13px; color: var(--muted); }
+.port-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.port-list button { font: inherit; width: 100%; text-align: left; display: flex; gap: 0.6rem; align-items: center; min-height: 44px; padding: 0.35rem 0.5rem; border: 0; border-radius: 10px; background: transparent; color: var(--ink); cursor: pointer; font-size: 14.5px; }
+.port-list button:hover { background: var(--paper); }
+.port-list button[aria-pressed="true"] { background: #eef6f9; font-weight: 700; }
+.pl-n { flex: 0 0 26px; height: 26px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.port-list button[aria-pressed="true"] .pl-n { background: var(--accent); }
+@media (max-width: 600px) {
+  .port-hot { width: 20px; height: 20px; margin: -10px 0 0 -10px; border-width: 2px; }
+  .port-hot span { right: -9px; top: -9px; min-width: 16px; height: 16px; font-size: 10px; line-height: 16px; padding: 0 3px; }
+}

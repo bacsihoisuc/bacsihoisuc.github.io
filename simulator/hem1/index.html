@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi" data-root="../../" data-page="simulator">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulator HemoSphere HEM1 · Bác sĩ Hồi sức</title>
+<meta name="description" content="Mô phỏng HemoSphere Advanced Monitor (HEM1): màn hình Main monitoring view, cổng kết nối 4 mặt máy, module và cáp. Dựng theo hướng dẫn sử dụng bản 7.7.">
+<link rel="canonical" href="https://bacsihoisuc.github.io/simulator/hem1/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bác sĩ Hồi sức">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Simulator HemoSphere HEM1 · Bác sĩ Hồi sức">
+<meta property="og:description" content="Màn hình và cổng kết nối HemoSphere Advanced Monitor (HEM1), dựng theo hướng dẫn sử dụng.">
+<meta property="og:url" content="https://bacsihoisuc.github.io/simulator/hem1/">
+<meta property="og:image" content="https://bacsihoisuc.github.io/assets/img/og/chung.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1620">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Literata:opsz,wght@7..72,500;7..72,700;7..72,800&display=swap">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261221a">
+<link rel="stylesheet" href="../../assets/css/simulator.css?v=20261221a">
+<link rel="stylesheet" href="../../assets/css/sim-hem1.css?v=20261221a">
+</head>
+<body data-device="hem1">
+<header id="site-header"></header>
+<main>
+  <div class="wrap page-head">
+    <span class="kicker k-simulation">Simulator · HemoSphere Advanced Monitor</span>
+    <h1>HemoSphere HEM1</h1>
+    <p class="lead">Giao diện tiếng Anh như máy thật, dựng theo hướng dẫn sử dụng bản 7.7 (DOC-0241320A). Phần Hướng dẫn sử dụng giới thiệu toàn bộ chỉ số và tính năng của máy, không phục vụ giảng dạy lâm sàng.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="hem1-parts">
+      <div class="seg" role="tablist" aria-label="Hai phần của simulator">
+        <button type="button" role="tab" aria-selected="true">Hướng dẫn sử dụng</button>
+        <button type="button" role="tab" aria-selected="false" disabled>Tình huống lâm sàng<span class="soon">Sắp có</span></button>
+      </div>
+    </div>
+
+    <nav class="hem1-subnav" aria-label="Mục hướng dẫn sử dụng">
+      <button type="button" data-hem1-sub="man-hinh" aria-current="page">Màn hình máy</button>
+      <button type="button" data-hem1-sub="ket-noi" aria-current="false">Kết nối và lắp đặt</button>
+      <button type="button" disabled>Bài hướng dẫn<span class="soon">Sắp có</span></button>
+      <button type="button" disabled>Bảng tra thông số<span class="soon">Sắp có</span></button>
+      <button type="button" disabled>Thông báo lỗi<span class="soon">Sắp có</span></button>
+    </nav>
+
+    <section data-hem1-panel="man-hinh" aria-label="Màn hình máy">
+      <div class="hem1-grid">
+        <div class="hem1-device">
+          <div class="hem1-bezel">
+            <img src="../../assets/img/sim/hem1-main.svg" width="1024" height="768" alt="Màn hình HemoSphere HEM1, Main monitoring view, chế độ Minimally-Invasive với cảm biến Acumen IQ: trend CO, SVR, MAP, SVV; ô thông số CO 7.2, SVR 700, MAP 83, SVV 6; đồng hồ SvO2, SYS ART, SVRI, SV.">
+          </div>
+        </div>
+        <aside class="hem1-side">
+          <div class="hem1-card">
+            <span class="side-kicker">Main monitoring view · Minimally-Invasive</span>
+            <h3>Các vùng trên màn hình</h3>
+            <ol class="legend">
+              <li><span class="n">1</span><span><b>Thanh điều hướng</b>Cạnh trái: chế độ theo dõi, Zero &amp; Waveform, GDT Tracking, Intervention Analysis, sóng huyết áp, Settings, Silence Audible Alarms.</span></li>
+              <li><span class="n">2</span><span><b>Thanh thông tin và thanh trạng thái</b>Trên cùng: công nghệ cảm biến, pin, chụp màn hình, độ sáng, âm lượng, khóa, ngày giờ; HPI và thời gian trung bình (20 sec); dòng thông báo báo động.</span></li>
+              <li><span class="n">3</span><span><b>Graphical trend</b>Diễn tiến các thông số chính, vùng xanh là vùng mục tiêu.</span></li>
+              <li><span class="n">4</span><span><b>Ô thông số</b>Bên phải: viền vàng là ngoài mục tiêu, ô vuông nhỏ cạnh tên là chỉ báo trạng thái.</span></li>
+              <li><span class="n">5</span><span><b>Đồng hồ bán nguyệt</b>Phía dưới: thêm tối đa 4 thông số chính, kim chỉ giá trị trên các vùng đỏ, vàng, xanh.</span></li>
+            </ol>
+            <p class="port-note">Màn hình tĩnh, số lấy theo hình minh họa trong HDSD. Bản bấm được và các màn Cockpit, Physiology, Split đang xây dựng.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section data-hem1-panel="ket-noi" aria-label="Kết nối và lắp đặt" hidden>
+      <div class="hem1-grid">
+        <div class="port-box">
+          <div class="seg" role="tablist" aria-label="Mặt máy" id="port-tabs"></div>
+          <div class="port-stage" id="port-stage"></div>
+          <span class="port-note">Vẽ lại theo <span id="port-fig">hình 3-2</span> của HDSD HEM1 bản 7.7. Chạm vào cổng hoặc số để xem.</span>
+        </div>
+        <aside class="hem1-side">
+          <div class="hem1-card on" id="port-detail" aria-live="polite"></div>
+          <div class="hem1-card">
+            <span class="side-kicker" id="port-list-title">Tất cả</span>
+            <ol class="port-list" id="port-list"></ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="page-block" style="margin-top: 2rem"><div class="note"><strong>Lưu ý:</strong> mô phỏng để đào tạo, không dùng cho bệnh nhân. Không phải phần mềm của hãng. Hình máy và màn hình được vẽ lại theo hướng dẫn sử dụng.</div></div>
+  </div>
+</main>
+<footer id="site-footer"></footer>
+<script src="../../assets/js/site.js?v=20261221a"></script>
+<script src="../../assets/js/sim-hem1.js?v=20261221a"></script>
+</body>
+</html>
