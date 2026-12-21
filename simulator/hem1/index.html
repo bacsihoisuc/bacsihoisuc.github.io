@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Literata:opsz,wght@7..72,500;7..72,700;7..72,800&display=swap">
 <link rel="stylesheet" href="../../assets/css/style.css?v=20261221a">
 <link rel="stylesheet" href="../../assets/css/simulator.css?v=20261221a">
-<link rel="stylesheet" href="../../assets/css/sim-hem1.css?v=20261221d">
+<link rel="stylesheet" href="../../assets/css/sim-hem1.css?v=20261221i">
 </head>
 <body data-device="hem1">
 <header id="site-header"></header>
@@ -45,6 +45,7 @@
     <nav class="hem1-subnav" aria-label="Mục hướng dẫn sử dụng">
       <button type="button" data-hem1-sub="man-hinh" aria-current="page">Màn hình máy (bấm được)</button>
       <button type="button" data-hem1-sub="ket-noi" aria-current="false">Kết nối và lắp đặt</button>
+      <button type="button" data-hem1-sub="lap-dat" aria-current="false">Lắp cáp (kéo-thả)</button>
       <button type="button" data-hem1-sub="thong-so" aria-current="false">Bảng tra thông số</button>
       <button type="button" data-hem1-sub="thong-bao" aria-current="false">Thông báo lỗi</button>
     </nav>
@@ -80,6 +81,18 @@
       </div>
     </section>
 
+    <section data-hem1-panel="lap-dat" aria-label="Lắp cáp kéo-thả" hidden>
+      <div class="hem1-grid">
+        <div class="port-box">
+          <div class="setup-stage" id="setup-stage"></div>
+          <p class="st-inline" id="st-inline" aria-hidden="true"></p>
+          <div class="setup-tray" id="setup-tray" aria-label="Khay linh kiện"></div>
+          <span class="port-note">Sơ đồ đơn giản hóa mặt trái (khe module, cổng cáp) và mặt sau của HEM1, theo chương 3, 4, 9, 11, 13, 14 HDSD bản 7.7. Khay linh kiện nằm dưới hình; ô cam là linh kiện cần cho bước hiện tại.</span>
+        </div>
+        <aside class="hem1-side" id="setup-side" aria-label="Bài lắp đặt"></aside>
+      </div>
+    </section>
+
     <section data-hem1-panel="thong-so" aria-label="Bảng tra thông số" hidden>
       <div id="hem1-ref"></div>
     </section>
@@ -104,5 +117,6 @@
 <script>HEM1S.mount(document.getElementById("hem1-screen"));</script>
 <script src="../../assets/js/hem1-learn.js?v=20261221e"></script>
 <script src="../../assets/js/hem1-errors.js?v=20261221e"></script>
+<script src="../../assets/js/hem1-setup.js?v=20261221i"></script>
 </body>
 </html>
