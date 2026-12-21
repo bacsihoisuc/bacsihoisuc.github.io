@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulator NeuroSmart logO · Bác sĩ Hồi sức</title>
-<meta name="description" content="Mô phỏng màn hình cảm ứng NeuroSmart logO: ICP, CPP, pO2 mô não, PRx và CPPopt, với kịch bản lâm sàng để giảng dạy và tự học.">
+<meta name="description" content="Mô phỏng NeuroSmart logO bấm được: hướng dẫn sử dụng đầy đủ (khởi động, zero, báo động, Live/Trend/CPPopt, chuyển tiếp áp lực, cài đặt), cổng kết nối, bảng tra, mã lỗi và tình huống lâm sàng.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Literata:opsz,wght@7..72,500;7..72,700;7..72,800&family=Roboto:wght@300;400;500;700&display=swap">
@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#0b1620">
 <link rel="stylesheet" href="../../assets/css/style.css?v=20261121a">
 <link rel="stylesheet" href="../../assets/css/simulator.css?v=20261121a">
+<link rel="stylesheet" href="../../assets/css/sim-hem1.css?v=20261221c">
 </head>
 <body data-device="neurosmart">
 <header id="site-header"></header>
@@ -19,9 +20,65 @@
   <div class="wrap page-head">
     <span class="kicker k-simulation">Simulator · Theo dõi thần kinh đa thông số</span>
     <h1>NeuroSmart logO</h1>
-    <p class="lead">Màn hình dựng theo hướng dẫn sử dụng của RAUMEDIC. Chọn kịch bản rồi chạm thẳng lên màn hình như trên máy thật.</p>
+    <p class="lead">Dựng theo hướng dẫn sử dụng RAUMEDIC (zwo-541 Rev 3, GUI g3.22). Phần Hướng dẫn sử dụng giới thiệu toàn bộ chỉ số và tính năng của máy; phần Tình huống lâm sàng là kịch bản để giảng dạy.</p>
   </div>
 
+  <div class="wrap">
+    <div class="hem1-parts">
+      <div class="seg" role="tablist" aria-label="Hai phần của mô phỏng">
+        <button type="button" role="tab" data-ns-part="hdsd" aria-selected="true">Hướng dẫn sử dụng</button>
+        <button type="button" role="tab" data-ns-part="lam-sang" aria-selected="false">Tình huống lâm sàng</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" data-ns-partpanel="hdsd">
+    <nav class="hem1-subnav" aria-label="Mục hướng dẫn sử dụng">
+      <button type="button" data-ns-sub="man-hinh" aria-current="page">Máy (bấm được)</button>
+      <button type="button" data-ns-sub="ket-noi" aria-current="false">Kết nối và lắp đặt</button>
+      <button type="button" data-ns-sub="thong-so" aria-current="false">Bảng tra thông số</button>
+      <button type="button" data-ns-sub="thong-bao" aria-current="false">Mã lỗi</button>
+    </nav>
+
+    <section data-ns-panel="man-hinh" aria-label="Máy NeuroSmart logO">
+      <div class="hem1-grid">
+        <div>
+          <div id="ns-screen" class="ns-screen"><noscript>Cần bật JavaScript để dùng máy mô phỏng.</noscript></div>
+          <p class="port-note" style="margin-top:0.6rem">Chạm lên màn hình và các phím cứng dưới màn hình như máy thật. Cột phải: Home, chuyển màn hình, chuyển tiếp áp lực, tạm tắt âm, cài đặt, thông báo. Số liệu sinh từ mô hình đơn giản theo thời gian mô phỏng.</p>
+        </div>
+        <aside class="hem1-side" id="ns-side" aria-label="Bảng điều khiển và bài hướng dẫn"></aside>
+      </div>
+    </section>
+
+    <section data-ns-panel="ket-noi" aria-label="Kết nối và lắp đặt" hidden>
+      <div class="hem1-grid">
+        <div class="port-box">
+          <div class="seg" role="tablist" aria-label="Mặt máy" id="ns-port-tabs"></div>
+          <div class="port-stage" id="ns-port-stage"></div>
+          <span class="port-note">Vẽ lại theo hình 1 và hình 2 của HDSD. Chạm vào cổng hoặc số để xem cáp và phụ kiện.</span>
+        </div>
+        <aside class="hem1-side">
+          <div class="hem1-card on" id="ns-port-detail" aria-live="polite"></div>
+          <div class="hem1-card"><span class="side-kicker">Danh sách</span><ol class="port-list" id="ns-port-list"></ol></div>
+        </aside>
+      </div>
+    </section>
+
+    <section data-ns-panel="thong-so" aria-label="Bảng tra thông số" hidden>
+      <div id="ns-ref"></div>
+    </section>
+
+    <section data-ns-panel="thong-bao" aria-label="Mã lỗi" hidden>
+      <div class="err-head">
+        <input type="search" id="ns-err-q" class="ctl-sel" placeholder="Tìm mã hoặc nội dung, ví dụ: T19, pin, Reader" aria-label="Tìm mã lỗi">
+        <div class="ctl-seg" id="ns-err-f"><button type="button" data-f="" aria-pressed="true">Tất cả</button><button type="button" data-f="P">P: sinh lý</button><button type="button" data-f="S">S: cảm biến</button><button type="button" data-f="T">T: kỹ thuật</button></div>
+      </div>
+      <div id="ns-err-list" class="err-list"></div>
+      <p class="port-note">Theo chương 4 HDSD (Bảng 18–20), tóm tắt tiếng Việt. Bấm bong bóng nhấp nháy trên máy để đọc thông báo. Khi cần hỗ trợ: Settings → Info → Device/PTO/P-tel để lấy số sê-ri và phiên bản phần mềm.</p>
+    </section>
+  </div>
+
+  <div data-ns-partpanel="lam-sang" hidden>
   <div class="wrap sim-layout">
     <section class="sim-main" aria-label="Màn hình mô phỏng">
       <div class="device">
@@ -88,6 +145,8 @@
     </aside>
   </div>
 
+  </div>
+
   <div class="wrap section">
     <div class="note"><strong>Lưu ý:</strong> Đây là mô phỏng để đào tạo, không dùng cho bệnh nhân. Bố cục màn hình dựng theo hướng dẫn sử dụng NeuroSmart logO của RAUMEDIC; số liệu và kịch bản là minh họa, đang chờ bác sĩ thẩm định. Ngưỡng ICP 22 mmHg và CPP 60 mmHg theo Brain Trauma Foundation 2016 và SIBICC 2019. Xem thêm <a href="../hemosphere/index.html">simulator HemoSphere Alta</a>.</div>
   </div>
@@ -96,5 +155,8 @@
 <script src="../../assets/js/site.js?v=20261221a"></script>
 <script src="../../assets/js/simulator.js?v=20261121a"></script>
 <script src="../../assets/js/sim-page.js?v=20261121a"></script>
+<script src="../../assets/js/ns-screen.js?v=20261221c"></script>
+<script>NSS.mount(document.getElementById("ns-screen"));</script>
+<script src="../../assets/js/ns-learn.js?v=20261221c"></script>
 </body>
 </html>

@@ -21,7 +21,9 @@ Menu: Trang chủ · Tin tức · Sản phẩm · Thư viện nghiên cứu · S
 | `assets/js/site.js` | Menu, chân trang, **thông tin liên hệ** (`LIEN_HE`) |
 | `assets/js/hinh.js` | Hình minh họa tự vẽ dùng cho tin |
 | `assets/js/simulator.js`, `sim-alta.js`, `sim-page.js` | Simulator NeuroSmart, Alta |
-| `assets/js/sim-hem1.js`, `assets/css/sim-hem1.css`, `assets/img/sim/hem1-main.svg` | Simulator HemoSphere HEM1 (màn hình, cổng kết nối 4 mặt máy) |
+| `assets/js/sim-hem1.js`, `assets/css/sim-hem1.css`, `assets/img/sim/hem1-main.svg` | Simulator HemoSphere HEM1 (cổng kết nối 4 mặt máy) |
+| `assets/js/hem1-screen.js`, `hem1-learn.js`, `hem1-errors.js` | HEM1 bấm được: engine màn hình, bài hướng dẫn, bảng tra, thông báo lỗi |
+| `assets/js/ns-screen.js`, `ns-learn.js` | NeuroSmart logO phần Hướng dẫn sử dụng: máy bấm được, bài hướng dẫn, cổng, bảng tra, mã lỗi |
 | `assets/css/style.css` | Giao diện chung |
 
 ## Thêm một tin
